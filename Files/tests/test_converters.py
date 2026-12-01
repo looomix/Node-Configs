@@ -31,12 +31,6 @@ def make_clash(node):
     return proxy
 
 
-def make_singbox(node):
-    outbound, reason = cv.sanitize_singbox_outbound(cv.singbox_outbound(node), node)
-    assert reason == '' or outbound is None, f'既返回了 outbound 又有 reason={reason}'
-    return outbound
-
-
 # --------------------------------------------------------------------------
 # 基础解析
 # --------------------------------------------------------------------------
@@ -66,7 +60,6 @@ def test_trojan_reality_keeps_keys():
 def test_invalid_reality_pbk_is_dropped():
     node = cv.parse_uri(make_vless('security=reality&pbk=not-a-32-byte-key'))
     assert make_clash(node) is None
-    assert make_singbox(node) is None
 
 
 @pytest.mark.parametrize('sid,expected', [
@@ -149,7 +142,6 @@ def test_ss_2022_key_length():
     bad_node = cv.parse_uri(f'ss://2022-blake3-aes-256-gcm:{short}@1.2.3.4:8388#x')
     assert bad_node is not None, '解析阶段不拦，交给出口闸'
     assert make_clash(bad_node) is None
-    assert make_singbox(bad_node) is None
 
     good_node = cv.parse_uri(f'ss://2022-blake3-aes-256-gcm:{good}@1.2.3.4:8388#x')
     assert make_clash(good_node) is not None
@@ -161,7 +153,6 @@ def test_ss_plugin_unknown_is_dropped():
     node = cv.parse_uri(uri)
     assert node['plugin'] == 'mystery-plugin'
     assert make_clash(node) is None
-    assert make_singbox(node) is None
 
 
 def test_ss_obfs_plugin_maps_to_clash():
@@ -170,15 +161,6 @@ def test_ss_obfs_plugin_maps_to_clash():
     proxy = make_clash(cv.parse_uri(uri))
     assert proxy['plugin'] == 'obfs'
     assert proxy['plugin-opts'] == {'mode': 'http', 'host': 'a.com'}
-
-
-def test_ssr_shadow_tls_not_written_to_singbox():
-    """sing-box 不认识 shadow-tls，写进去整份配置会校验失败。"""
-    uri = ('ss://' + b64('aes-256-gcm:pass') + '@1.2.3.4:8388'
-           '?plugin=shadow-tls;host=a.com;password=x#n')
-    node = cv.parse_uri(uri)
-    assert make_clash(node) is not None
-    assert make_singbox(node) is None
 
 
 # --------------------------------------------------------------------------
@@ -200,8 +182,6 @@ def test_xhttp_is_supported_by_clash_only():
     proxy = make_clash(node)
     assert proxy['network'] == 'xhttp'
     assert proxy['xhttp-opts'] == {'path': '/x', 'host': 'a.com', 'mode': 'auto'}
-    # sing-box 至今不支持 xhttp，必须继续过滤
-    assert make_singbox(node) is None
 
 
 @pytest.mark.parametrize('raw_mode,kept', [
@@ -244,16 +224,11 @@ def test_httpupgrade_maps_to_ws_in_clash():
     assert proxy['network'] == 'ws'
     assert proxy['ws-opts']['v2ray-http-upgrade'] is True
 
-    outbound = make_singbox(cv.parse_uri(make_vless(
-        'type=httpupgrade&path=%2Fup&host=a.com&security=tls')))
-    assert outbound['transport'] == {'type': 'httpupgrade', 'path': '/up', 'host': 'a.com'}
 
-
-def test_unsupported_network_dropped_on_both_sides():
+def test_unsupported_network_dropped():
     node = cv.parse_uri(make_vless('type=kcp&security=tls'))
     node['network'] = 'kcp'
     assert make_clash(node) is None
-    assert make_singbox(node) is None
 
 
 # --------------------------------------------------------------------------
@@ -276,16 +251,6 @@ def test_hysteria2_bad_obfs_dropped():
     node = cv.parse_uri(
         'hysteria2://pass@1.2.3.4:443?obfs=unknown&obfs-password=pw#h')
     assert 'obfs' not in make_clash(node)
-    assert 'obfs' not in make_singbox(node)
-
-
-def test_tuic_invalid_uuid_dropped_from_singbox():
-    """sing-box 会在 initialize outbound 阶段拒绝非法 uuid。"""
-    node = cv.parse_uri(f'tuic://{UUID}:pass@1.2.3.4:443?sni=a.com#t')
-    assert make_singbox(node) is not None
-
-    node['uuid'] = 'not-a-uuid'
-    assert make_singbox(node) is None
 
 
 def test_tuic_enums_are_pruned():
@@ -297,14 +262,13 @@ def test_tuic_enums_are_pruned():
     assert 'udp-relay-mode' not in proxy
 
 
-def test_ssr_type_is_not_written_to_singbox():
+def test_ssr_type_is_parseable():
     main = '1.2.3.4:8388:origin:aes-256-cfb:plain:%s' % b64('pass')
     query = '/?remarks=' + b64('ssr')
     uri = 'ssr://' + b64(main + query)
     node = cv.parse_uri(uri)
     assert node['type'] == 'ssr'
     assert make_clash(node) is not None
-    assert make_singbox(node) is None
 
 
 @pytest.mark.parametrize('protocol,obfs', [
@@ -339,39 +303,11 @@ def test_parse_uri_rejects_non_string():
     assert cv.parse_uri(123) is None
 
 
-# --------------------------------------------------------------------------
-# sing-box 专有约束
-# --------------------------------------------------------------------------
-
-def test_singbox_ss_type_name_is_shadowsocks():
-    node = cv.parse_uri('ss://' + b64('aes-256-gcm:pass') + '@1.2.3.4:8388#n')
-    outbound = make_singbox(node)
-    assert outbound['type'] == 'shadowsocks'
-
-
-def test_singbox_reality_always_has_utls():
-    node = cv.parse_uri(make_vless(f'security=reality&pbk={PBK}&sid=ab&sni=a.com'))
-    node['fp'] = ''          # 源站没给指纹
-    outbound = make_singbox(node)
-    assert outbound['tls']['utls']['enabled'] is True
-    assert outbound['tls']['utls']['fingerprint'] in cv.CLASH_FINGERPRINTS
-
-
-def test_singbox_unknown_fingerprint_is_removed():
-    node = cv.parse_uri(make_vless('security=tls&fp=hello_chrome_120&sni=a.com'))
-    assert make_singbox(node)['tls']['utls']['fingerprint'] == 'chrome'
-
-    node = cv.parse_uri(make_vless('security=tls&fp=definitely-not-a-fp&sni=a.com'))
-    outbound = make_singbox(node)
-    assert 'utls' not in outbound.get('tls', {})
-
-
 def test_vmess_security_unknown_falls_back_to_auto():
     payload = {'add': '1.2.3.4', 'port': '443', 'id': UUID,
                'scy': 'totally-unknown', 'net': 'tcp', 'tls': 'tls'}
     node = cv.parse_uri('vmess://' + b64(json.dumps(payload)))
     assert make_clash(node)['cipher'] == 'auto'
-    assert make_singbox(node)['security'] == 'auto'
 
 
 def test_flow_whitelist():
@@ -380,7 +316,6 @@ def test_flow_whitelist():
 
     node = cv.parse_uri(make_vless('security=tls&flow=unknown-flow&sni=a.com'))
     assert 'flow' not in make_clash(node)
-    assert 'flow' not in make_singbox(node)
 
 
 def test_empty_server_or_port_rejected():
@@ -394,6 +329,3 @@ def test_hysteria2_keeps_alpn_for_quic():
     node = cv.parse_uri('hysteria2://pass@1.2.3.4:443?sni=a.com&alpn=h3#h')
     proxy = make_clash(node)
     assert proxy['alpn'] == ['h3']
-
-    outbound = make_singbox(node)
-    assert outbound['tls']['alpn'] == ['h3']

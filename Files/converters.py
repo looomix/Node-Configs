@@ -1,4 +1,4 @@
-"""把分享链接（vmess/vless/trojan/ss/ssr/hysteria2/tuic）转换成 Clash 与 sing-box 配置。
+"""把分享链接（vmess/vless/trojan/ss/ssr/hysteria2/tuic）转换成 Clash 配置。
 
 只做纯函数转换，不依赖网络。无法解析的链接统一返回 None，由调用方统计丢弃。
 """
@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 # 各客户端真正认识的 Shadowsocks 加密方式。
 #
-# 这里必须逐字匹配客户端实现的枚举：名字写错时 mihomo / sing-box 不会「跳过这个
+# 这里必须逐字匹配客户端实现的枚举：名字写错时 mihomo 不会「跳过这个
 # 节点」，而是在**解析配置**阶段报错并拒绝整份文件，用户那边看到的就是
 # 「无法导入」。典型例子是 chacha20-poly1305 —— 这个名字 mihomo 不认识，
 # 正式名称是 chacha20-ietf-poly1305（机场/订阅里两种写法都很常见）。
@@ -25,21 +25,9 @@ CLASH_SS_CIPHERS = frozenset({
     'none',
 })
 
-# sing-box 支持的范围更窄一些（没有裸 chacha20）
-SINGBOX_SS_CIPHERS = frozenset({
-    'aes-128-gcm', 'aes-192-gcm', 'aes-256-gcm',
-    'aes-128-cfb', 'aes-192-cfb', 'aes-256-cfb',
-    'aes-128-ctr', 'aes-192-ctr', 'aes-256-ctr',
-    'rc4-md5', 'chacha20-ietf', 'xchacha20',
-    'chacha20-ietf-poly1305', 'xchacha20-ietf-poly1305',
-    '2022-blake3-aes-128-gcm', '2022-blake3-aes-256-gcm',
-    '2022-blake3-chacha20-poly1305',
-    'none',
-})
-
-# 解析阶段的可接受集合：只有两个客户端之一能认的才算「有用节点」，
-# 剩下的（bf-cfb / camellia / salsa20 / rc4 …）写进任何配置都会加载失败
-SS_CIPHERS = CLASH_SS_CIPHERS | SINGBOX_SS_CIPHERS
+# 解析阶段的可接受集合：客户端能认的加密方式，其余（bf-cfb / camellia / salsa20 / rc4 …）
+# 写进配置都会加载失败
+SS_CIPHERS = CLASH_SS_CIPHERS
 
 # 客户端互为别名/旧名的写法，统一收敛成规范名
 SS_CIPHER_ALIASES = {
@@ -56,7 +44,7 @@ SS_CIPHER_ALIASES = {
 
 SUPPORTED_TYPES = ('vmess', 'vless', 'trojan', 'ss', 'ssr', 'hysteria2', 'tuic')
 
-# mihomo 的 transport 白名单。Xray/sing-box 的写法跟 mihomo 不完全一致
+# mihomo 的 transport 白名单。Xray 的写法跟 mihomo 不完全一致
 # （raw / gun / splithttp …），出现不认识的值时 mihomo 会直接
 # 「unsupported network」整份配置加载失败，所以先归一、再按白名单过滤。
 #
@@ -67,12 +55,6 @@ CLASH_NETWORKS = frozenset({'tcp', 'ws', 'grpc', 'h2', 'httpupgrade', 'xhttp'})
 # xhttp 的 mode 是 mihomo 逐字匹配的枚举（大小写敏感，Auto/AUTO 都会报
 # `xhttp mode AUTO is not implemented yet`），只有这四个可用。
 XHTTP_MODES = frozenset({'auto', 'packet-up', 'stream-one', 'stream-up'})
-
-# sing-box 的传输层白名单要单独维护：两个内核支持的集合并不一致
-# （mihomo 1.19 起认 `xhttp`，sing-box 没有）。共用一份白名单时，一旦放开
-# 某个只在 mihomo 存在的值，sing-box 那边会写出「没有 transport 的裸 TCP 节点」，
-# 能加载但必然连不上。
-SINGBOX_NETWORKS = frozenset({'tcp', 'ws', 'grpc', 'h2', 'httpupgrade'})
 
 NETWORK_ALIASES = {
     'raw': 'tcp',
@@ -92,12 +74,11 @@ def normalize_network(value, default='tcp'):
     return NETWORK_ALIASES.get(text, text)
 
 
-# uTLS 指纹白名单（mihomo 与 sing-box 的交集偏保守）
+# uTLS 指纹白名单
 CLASH_FINGERPRINTS = ('chrome', 'firefox', 'safari', 'ios', 'android',
                       'edge', '360', 'qq', 'random', 'randomized')
 
 CLASH_FLOWS = frozenset({'xtls-rprx-vision', 'xtls-rprx-vision-udp443'})
-SINGBOX_FLOWS = frozenset({'xtls-rprx-vision'})
 HY2_OBFS_TYPES = frozenset({'salamander'})
 TUIC_CONGESTION = frozenset({'cubic', 'new_reno', 'bbr'})
 TUIC_UDP_RELAY = frozenset({'native', 'quic'})
@@ -121,24 +102,6 @@ UUID_DASHED = re.compile(
     r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-'
     r'[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')
 _UUID_BARE = re.compile(r'^[0-9a-fA-F]{32}$')
-
-# sing-box 不支持 SSR，一旦写进 outbounds 会让整份配置校验失败（不是跳过该节点），
-# 因此输出前必须按白名单过滤。
-SINGBOX_TYPES = {'vmess', 'vless', 'trojan', 'ss', 'hysteria2', 'tuic'}
-
-# sing-box 的 outbound 类型名跟协议名并不完全一致：Shadowsocks 必须写
-# `shadowsocks`，写成 `ss` 会被判定为 unknown outbound type 而拒绝启动。
-SINGBOX_TYPE_NAMES = {'ss': 'shadowsocks'}
-
-# sing-box 里允许出现的出站类型（已换算成 sing-box 的写法）
-SINGBOX_OUTBOUND_TYPES = frozenset(
-    SINGBOX_TYPE_NAMES.get(name, name) for name in SINGBOX_TYPES)
-
-# sing-box 的 transport 类型（`tcp` 表示不写 transport，不在这个集合里）
-SINGBOX_TRANSPORTS = frozenset({'ws', 'grpc', 'http', 'httpupgrade'})
-
-# sing-box 的 shadowsocks 插件只认这几种（写入前已归一为这里的名字）
-SINGBOX_SS_PLUGINS = {'', 'obfs-local', 'v2ray-plugin'}
 
 # 插件名归一：不同客户端/机场写法不一样
 SS_PLUGIN_ALIASES = {
@@ -224,7 +187,7 @@ def normalize_short_id(value):
 
 
 def normalize_fingerprint(value):
-    """把 sing-box 风格的指纹名映射到 uTLS 认识的名字；认不出返回空串。"""
+    """把各家风格的指纹名映射到 uTLS 认识的名字；认不出返回空串。"""
     text = str(value or '').strip().lower()
     if not text:
         return ''
@@ -772,123 +735,9 @@ def clash_proxy(node):
 
 
 # --------------------------------------------------------------------------
-# sing-box 输出
-# --------------------------------------------------------------------------
-
-def _singbox_tls(node):
-    if not node.get('tls'):
-        return None
-    tls = {'enabled': True}
-    if node.get('sni'):
-        tls['server_name'] = node['sni']
-    if node.get('insecure'):
-        tls['insecure'] = True
-    if node.get('alpn'):
-        tls['alpn'] = node['alpn']
-    fingerprint = normalize_fingerprint(node.get('fp'))
-    if fingerprint:
-        tls['utls'] = {'enabled': True, 'fingerprint': fingerprint}
-    if node.get('reality_pbk'):
-        reality = {'enabled': True, 'public_key': node['reality_pbk']}
-        if node.get('reality_sid'):
-            reality['short_id'] = node['reality_sid']
-        tls['reality'] = reality
-        # sing-box 的 REALITY 必须搭配 uTLS，缺指纹会直接拒绝启动
-        tls.setdefault('utls', {'enabled': True, 'fingerprint': 'chrome'})
-    return tls
-
-
-def _singbox_transport(node):
-    network = node.get('network', 'tcp')
-    if network == 'httpupgrade':
-        transport = {'type': 'httpupgrade', 'path': node.get('path') or '/'}
-        if node.get('host'):
-            transport['host'] = node['host']
-        return transport
-    if network == 'ws':
-        transport = {'type': 'ws', 'path': node.get('path') or '/'}
-        if node.get('host'):
-            transport['headers'] = {'Host': node['host']}
-        return transport
-    if network == 'grpc':
-        return {'type': 'grpc', 'service_name': node.get('service_name') or ''}
-    if network in ('h2', 'http'):
-        transport = {'type': 'http', 'path': node.get('path') or '/'}
-        if node.get('host'):
-            transport['host'] = [node['host']]
-        return transport
-    return None
-
-
-def singbox_outbound(node):
-    """节点字典 -> sing-box outbound；返回 None 表示 sing-box 无法表达。"""
-    if node['type'] not in SINGBOX_TYPES:
-        return None
-
-    outbound = {'type': SINGBOX_TYPE_NAMES.get(node['type'], node['type']),
-                'tag': node['name'],
-                'server': node['server'], 'server_port': node['port']}
-    node_type = node['type']
-
-    if node_type == 'vmess':
-        outbound['uuid'] = node['uuid']
-        outbound['alter_id'] = node.get('alter_id', 0)
-        outbound['security'] = node.get('cipher') or 'auto'
-
-    elif node_type == 'vless':
-        outbound['uuid'] = node['uuid']
-        if node.get('flow'):
-            outbound['flow'] = node['flow']
-
-    elif node_type == 'trojan':
-        outbound['password'] = node['password']
-
-    elif node_type == 'ss':
-        outbound['method'] = node['method']
-        outbound['password'] = node['password']
-        raw_plugin = (node.get('plugin') or '').strip().lower()
-        plugin = SS_PLUGIN_ALIASES.get(raw_plugin) or ''
-        if raw_plugin and not plugin:
-            # 认不出的插件不写入，否则 sing-box 会因未知 plugin 拒绝启动
-            return None
-        if plugin not in SINGBOX_SS_PLUGINS:
-            # shadow-tls 等插件 sing-box 不支持，带上会导致配置校验失败
-            return None
-        if plugin:
-            outbound['plugin'] = plugin
-        if node.get('plugin_opts'):
-            outbound['plugin_opts'] = node['plugin_opts']
-
-    elif node_type == 'hysteria2':
-        outbound['password'] = node['password']
-        if node.get('obfs'):
-            outbound['obfs'] = {'type': node['obfs'],
-                                'password': node.get('obfs_password', '')}
-
-    elif node_type == 'tuic':
-        outbound['uuid'] = node['uuid']
-        outbound['password'] = node['password']
-        if node.get('congestion_control'):
-            outbound['congestion_control'] = node['congestion_control']
-        if node.get('udp_relay_mode'):
-            outbound['udp_relay_mode'] = node['udp_relay_mode']
-
-    tls = _singbox_tls(node)
-    if tls:
-        outbound['tls'] = tls
-
-    if node_type in ('vmess', 'vless', 'trojan'):
-        transport = _singbox_transport(node)
-        if transport:
-            outbound['transport'] = transport
-
-    return outbound
-
-
-# --------------------------------------------------------------------------
 # 出口前的最后一道闸
 #
-# 两个客户端对「不认识的字段值」都是**整份配置拒绝加载**，而不是跳过单条：
+# 客户端对「不认识的字段值」是**整份配置拒绝加载**，而不是跳过单条：
 # 加密方式写错、UUID 非法、2022 密钥长度不对、transport 不认识……任意一条都会让
 # 用户看到「导入失败」。所以每个节点在写入前都要过一遍白名单校验，宁可丢一条，
 # 也不能让 2000 条配置全部作废。
@@ -1000,82 +849,3 @@ def sanitize_clash_proxy(proxy, node):
             proxy.pop('alpn', None)
 
     return proxy, ''
-
-
-def sanitize_singbox_outbound(outbound, node):
-    """校验并修正 sing-box outbound；返回 (outbound, '') 或 (None, 丢弃原因)。"""
-    if not outbound:
-        return None, 'unsupported'
-
-    # outbound 里的 type 是 sing-box 的写法（ss -> shadowsocks），协议判断用原始类型
-    node_type = str(node.get('type') or '')
-    if not str(outbound.get('server') or '').strip():
-        return None, 'server'
-    if not _port_ok(outbound.get('server_port')):
-        return None, 'port'
-    if not str(outbound.get('tag') or '').strip():
-        return None, 'tag'
-
-    if node_type in ('vmess', 'vless', 'trojan'):
-        if (node.get('network') or 'tcp').lower() not in SINGBOX_NETWORKS:
-            return None, f"network:{node.get('network')}"
-
-    if node_type in ('vmess', 'vless'):
-        if not UUID_DASHED.match(str(outbound.get('uuid') or '')):
-            return None, 'uuid'
-        if node_type == 'vmess':
-            security = str(outbound.get('security') or 'auto').lower()
-            outbound['security'] = security if security in V2RAY_SECURITY else 'auto'
-
-    if node_type == 'ss':
-        method = str(outbound.get('method') or '').lower()
-        if method not in SINGBOX_SS_CIPHERS:
-            return None, f'method:{method}'
-        if not str(outbound.get('password') or ''):
-            return None, 'password'
-        if not ss_key_len_ok(method, outbound['password']):
-            return None, f'key:{method}'
-
-    if node_type in ('trojan', 'hysteria2', 'tuic'):
-        if not str(outbound.get('password') or ''):
-            return None, 'password'
-
-    if node_type == 'tuic' and not UUID_DASHED.match(str(outbound.get('uuid') or '')):
-        # sing-box 会在 initialize outbound 阶段报 invalid uuid 并拒绝整份配置
-        return None, 'uuid'
-
-    if outbound.get('flow') and outbound['flow'] not in SINGBOX_FLOWS:
-        outbound.pop('flow', None)
-
-    tls = outbound.get('tls') or {}
-    if isinstance(tls, dict) and tls:
-        utls = tls.get('utls')
-        if isinstance(utls, dict):
-            normalized = normalize_fingerprint(utls.get('fingerprint'))
-            if normalized:
-                utls['fingerprint'] = normalized
-            else:
-                tls.pop('utls', None)
-        reality = tls.get('reality')
-        if isinstance(reality, dict) and base64_byte_len(reality.get('public_key')) != 32:
-            return None, 'reality-key'
-        if isinstance(reality, dict):
-            short_id = reality.get('short_id')
-            if short_id is not None and not SHORT_ID_RE.match(str(short_id)):
-                reality.pop('short_id', None)
-            # REALITY 必须启用 uTLS，否则 sing-box 报 "uTLS is required by reality client"
-            if not isinstance(tls.get('utls'), dict):
-                tls['utls'] = {'enabled': True, 'fingerprint': 'chrome'}
-
-    obfs = outbound.get('obfs')
-    if isinstance(obfs, dict):
-        if obfs.get('type') not in HY2_OBFS_TYPES or not str(obfs.get('password') or ''):
-            outbound.pop('obfs', None)
-
-    if node_type == 'tuic':
-        if outbound.get('congestion_control') not in TUIC_CONGESTION:
-            outbound.pop('congestion_control', None)
-        if outbound.get('udp_relay_mode') not in TUIC_UDP_RELAY:
-            outbound.pop('udp_relay_mode', None)
-
-    return outbound, ''

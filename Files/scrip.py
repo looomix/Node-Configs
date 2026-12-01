@@ -1,7 +1,7 @@
 """Node-Configs 主流程。
 
 抓取 urls.txt 里的公开订阅源 -> 提取分享链接 -> 解析成统一节点 -> TCP 存活探测
--> 按客户端白名单过滤 -> 生成 Clash / sing-box 配置 -> 写 README 与统计。
+-> 按客户端白名单过滤 -> 生成 Clash 配置 -> 写 README 与统计。
 
 用法：
     python Files/scrip.py                 # CI 默认：全量生成
@@ -24,8 +24,7 @@ from bs4 import BeautifulSoup
 
 import health
 from converters import (clash_proxy, is_valid_ss, parse_uri,
-                        sanitize_clash_proxy, sanitize_singbox_outbound,
-                        singbox_outbound)
+                        sanitize_clash_proxy)
 from yaml_utils import dump_yaml
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -36,7 +35,6 @@ KEYWORDS_FILE = os.path.join(SCRIPT_DIR, 'key.json')
 PROTOCOL_DIR = os.path.join(PROJECT_ROOT, 'configs/protocols')
 CLASH_DIR = os.path.join(PROJECT_ROOT, 'configs/clash')
 SPLIT_DIR = os.path.join(CLASH_DIR, 'split')
-SINGBOX_DIR = os.path.join(PROJECT_ROOT, 'configs/singbox')
 STATUS_FILE = os.path.join(PROJECT_ROOT, 'configs/status.json')
 INDEX_FILE = os.path.join(PROJECT_ROOT, 'configs/index.json')
 README_FILE = os.path.join(PROJECT_ROOT, 'README.md')
@@ -425,7 +423,7 @@ def assign_unique_names(nodes):
     源站给的节点名里混着大量广告（t.me 频道、机场推广）、纯编号和时间戳，
     直接显示在客户端里既难看也无法分辨。这里只保留国旗（服务商自己标的，
     比任何猜测都准）与协议信息，序号按协议 + 地址 + 端口稳定排序生成，
-    保证每次运行同一节点拿到的名字不变，Clash 与 sing-box 两边也一致。
+    保证每次运行同一节点拿到的名字不变，客户端里看到的顺序也稳定。
     """
     nodes.sort(key=lambda node: (node['type'], node['server'], node['port'],
                                  _sort_params(node)))
@@ -464,7 +462,7 @@ def select_fast_nodes(nodes, latency, limit=FAST_COUNT, max_ms=FAST_MAX_MS):
 
 
 # --------------------------------------------------------------------------
-# Clash / sing-box 输出
+# Clash 输出
 # --------------------------------------------------------------------------
 
 def build_clash_proxies(nodes):
@@ -483,22 +481,6 @@ def build_clash_proxies(nodes):
     return proxies
 
 
-def build_singbox_outbounds(nodes):
-    """节点 -> sing-box outbound 列表，每个都过了白名单闸。"""
-    outbounds = []
-    reasons = {}
-    for node in nodes:
-        outbound, reason = sanitize_singbox_outbound(singbox_outbound(node), node)
-        if outbound is None:
-            reasons[reason] = reasons.get(reason, 0) + 1
-            continue
-        outbounds.append(outbound)
-    if reasons:
-        detail = ", ".join(f"{k}={v}" for k, v in sorted(reasons.items()))
-        logging.warning(f"跳过 {sum(reasons.values())} 个 sing-box 不支持的节点（{detail}）")
-    return outbounds
-
-
 # 连通性探针：gstatic 的 204 页面在国内外都稳定可达，且不返回正文
 CANDIDATE_URL = 'https://www.gstatic.com/generate_204'
 
@@ -513,15 +495,6 @@ CLASH_RULES = [
     'DOMAIN-SUFFIX,cn,DIRECT',
     'GEOIP,CN,DIRECT',
     'MATCH,🐟 漏网之鱼',
-]
-
-# sing-box 没有规则库时只能写内联规则；这里只保留「私网 / 国内 / DNS 直连」，
-# 其余全部交给 final，保持配置可离线加载（不依赖 rule_set 的远程下载）。
-# 同理只写内联规则：geoip / rule_set 都要在启动时下载数据库，失败即停止启动。
-SINGBOX_RULES = [
-    {'ip_is_private': True, 'outbound': 'DIRECT'},
-    {'protocol': 'dns', 'outbound': 'DIRECT'},
-    {'domain_suffix': ['.cn'], 'outbound': 'DIRECT'},
 ]
 
 
@@ -549,35 +522,6 @@ def clash_document(proxies):
         'proxies': proxies,
         'proxy-groups': groups,
         'rules': CLASH_RULES,
-    }
-
-
-def singbox_document(outbounds_nodes):
-    tags = [outbound['tag'] for outbound in outbounds_nodes]
-
-    outbounds = [{'type': 'selector', 'tag': '🚀 节点选择',
-                  'outbounds': ((['♻️ 自动选择'] if tags else []) + ['DIRECT'] + tags)}]
-    if tags:
-        outbounds.append({'type': 'urltest', 'tag': '♻️ 自动选择',
-                          'outbounds': tags, 'url': CANDIDATE_URL,
-                          'interval': '5m', 'tolerance': 50})
-    outbounds.extend(outbounds_nodes)
-    outbounds.append({'type': 'direct', 'tag': 'DIRECT'})
-    outbounds.append({'type': 'block', 'tag': 'BLOCK'})
-
-    return {
-        'log': {'level': 'info', 'timestamp': True},
-        'inbounds': [
-            {'type': 'mixed', 'tag': 'mixed-in',
-             'listen': '127.0.0.1', 'listen_port': 2080},
-        ],
-        'outbounds': outbounds,
-        'route': {
-            'rules': SINGBOX_RULES,
-            'final': '🚀 节点选择',
-            'auto_detect_interface': True,
-        },
-        'experimental': {'cache_file': {'enabled': True}},
     }
 
 
@@ -688,8 +632,7 @@ def generate_readme(convert_stats, github_repo_path=GITHUB_REPO_PATH,
     fast_row = ''
     if fast_count:
         fast_row = (f"\n| **低延迟**（{fast_count} 节点） | "
-                    f"[`fast.yaml`]({raw}/clash/fast.yaml) · "
-                    f"[`fast.json`]({raw}/singbox/fast.json) | "
+                    f"[`fast.yaml`]({raw}/clash/fast.yaml) | "
                     f"本次 TCP 握手最快的节点 |")
 
     xhttp_note = ''
@@ -708,7 +651,7 @@ def generate_readme(convert_stats, github_repo_path=GITHUB_REPO_PATH,
 </p>
 
 <p align="center">
-  聚合公开节点，转换成 <b>Clash / mihomo</b> 与 <b>sing-box</b> 可直接导入的配置<br>
+  聚合公开节点，转换成 <b>Clash / mihomo</b> 可直接导入的配置<br>
   每 12 小时自动更新 · 最后更新 <b>{now:%Y-%m-%d %H:%M}</b><br>
   <sub>{health_line(convert_stats.get('health') or {})}</sub>
 </p>
@@ -720,20 +663,17 @@ def generate_readme(convert_stats, github_repo_path=GITHUB_REPO_PATH,
 | 客户端 | 链接 | 说明 |
 |:---|:---|:---|
 | **Clash / mihomo** | [`config.yaml`]({raw}/clash/config.yaml) · [镜像]({mirror}/clash/config.yaml) | 节点 + 策略组 + 国内直连规则 |
-| **sing-box** | [`config.json`]({raw}/singbox/config.json) · [镜像]({mirror}/singbox/config.json) | mixed 入站 + selector / urltest |
 | **v2rayN / v2rayNG**<br><sub>Karing · Hiddify</sub> | [`AllProtocols.txt`]({raw}/protocols/AllProtocols.txt) · [`base64`]({raw}/protocols/AllProtocols.b64.txt) | 原始分享链接 |
-| **轻量版**（{light_count} 节点） | [`light.yaml`]({raw}/clash/light.yaml) · [`light.json`]({raw}/singbox/light.json) | 只含 hy2 / tuic / vless-reality |{fast_row}
+| **轻量版**（{light_count} 节点） | [`light.yaml`]({raw}/clash/light.yaml) | 只含 hy2 / tuic / vless-reality |{fast_row}
 
-只要节点、不要规则：Clash 用 [`proxies.yaml`]({raw}/clash/proxies.yaml)（可作 `proxy-provider`），
-sing-box 用 [`outbounds.json`]({raw}/singbox/outbounds.json)。
+只要节点、不要规则：Clash 用 [`proxies.yaml`]({raw}/clash/proxies.yaml)（可作 `proxy-provider`）。
 
 > 直连 `raw.githubusercontent.com` 失败（报 `EOF` / `connection reset`）时，
 > 把链接开头的 `https://raw.githubusercontent.com/` 换成本表右列的 `https://gh-proxy.com/https://raw.githubusercontent.com/` 即可。
 
 ## 客户端设置
 
-- **Clash / mihomo**：混合端口 `7890`，控制面板 `127.0.0.1:9090`。策略组选 `🚀 节点选择`（手动）或 `♻️ 自动选择`（每 5 分钟测速取最快）。
-- **sing-box**：mixed 入站 `127.0.0.1:2080`（HTTP + SOCKS5），改端口见 `inbounds[0].listen_port`。{xhttp_note}
+- **Clash / mihomo**：混合端口 `7890`，控制面板 `127.0.0.1:9090`。策略组选 `🚀 节点选择`（手动）或 `♻️ 自动选择`（每 5 分钟测速取最快）。{xhttp_note}
 
 ## 输出文件
 
@@ -743,9 +683,6 @@ sing-box 用 [`outbounds.json`]({raw}/singbox/outbounds.json)。
 | `configs/clash/{{light,fast}}.yaml` | 轻量版 / 低延迟版 |
 | `configs/clash/proxies.yaml` | 仅节点，可作 `proxy-provider` |
 | `configs/clash/split/` | 按协议分片，每片 ≤300 节点 |
-| `configs/singbox/config.json` | 完整配置 |
-| `configs/singbox/{{light,fast}}.json` | 轻量版 / 低延迟版 |
-| `configs/singbox/outbounds.json` | 仅出站，可合并进已有配置 |
 | `configs/protocols/` | 原始分享链接，按协议分文件 |
 | `configs/status.json` | 最近一次存活探测结果 |
 | `configs/index.json` | 节点数、协议与地区分布 |
@@ -756,8 +693,8 @@ sing-box 用 [`outbounds.json`]({raw}/singbox/outbounds.json)。
 2. 按 `Files/key.json` 的正则提取链接，去重、拆分粘连链接、纠正错标协议；
 3. 解析成统一节点结构，按 `国旗 + 协议 + 序号` 重命名；
 4. TCP 连通性探测，剔除端口拒绝与域名解析失败的地址；
-5. 按 mihomo / sing-box 的白名单过滤字段，生成各份配置；
-6. `pytest` + `check_config.py` + 真实内核（mihomo、sing-box）加载校验；
+5. 按 mihomo 的白名单过滤字段，生成各份配置；
+6. `pytest` + `check_config.py` + 真实内核（mihomo）加载校验；
    任一步失败都不会提交。
 
 可用节点数比上次下降超过 40% 时判定为上游异常，本次直接失败、不写入任何文件。
@@ -959,14 +896,13 @@ async def main(args):
     assign_unique_names(nodes)
 
     proxies = build_clash_proxies(nodes)
-    outbounds_nodes = build_singbox_outbounds(nodes)
     # 先在内存里算完再落盘：熔断触发时不能留下半套文件
     enforce_node_floor(len(proxies), len(extracted_links), previous_stats)
 
     light_names = {node['name'] for node in select_light_nodes(nodes)}
     fast_names = {node['name'] for node in select_fast_nodes(nodes, latency)}
 
-    for directory in (CLASH_DIR, SINGBOX_DIR):
+    for directory in (CLASH_DIR,):
         os.makedirs(directory, exist_ok=True)
     # 协议目录整体重建，避免已消失的协议留下旧文件
     if os.path.isdir(PROTOCOL_DIR):
@@ -992,15 +928,6 @@ async def main(args):
     write_clash_document(fast_proxies, os.path.join(CLASH_DIR, 'fast.yaml'),
                          'Node-Configs 自动生成（低延迟版：本次 TCP 握手最快的节点）')
 
-    singbox_full = singbox_document(outbounds_nodes)
-    write_json(os.path.join(SINGBOX_DIR, 'config.json'), singbox_full)
-    write_json(os.path.join(SINGBOX_DIR, 'outbounds.json'),
-               {'outbounds': singbox_full['outbounds']})
-    write_json(os.path.join(SINGBOX_DIR, 'light.json'),
-               singbox_document(filter_subset(outbounds_nodes, light_names, 'tag')))
-    write_json(os.path.join(SINGBOX_DIR, 'fast.json'),
-               singbox_document(filter_subset(outbounds_nodes, fast_names, 'tag')))
-
     splits = write_clash_splits(proxies)
     health.save_status(health_summary, STATUS_FILE)
 
@@ -1013,7 +940,6 @@ async def main(args):
         'updated_at': datetime.now(pytz.timezone('Asia/Shanghai')).strftime('%Y-%m-%d %H:%M:%S'),
         'links': len(valid_links),
         'clash': len(proxies),
-        'singbox': len(outbounds_nodes),
         'light': len(light_proxies),
         'fast': len(fast_proxies),
         'splits': len(splits),
@@ -1028,7 +954,6 @@ async def main(args):
     convert_stats = {
         'converted': collected,
         'clash': len(proxies),
-        'singbox': len(outbounds_nodes),
         'light': len(light_proxies),
         'fast': len(fast_proxies),
         'xhttp': sum(1 for proxy in proxies if proxy.get('network') == 'xhttp'),
@@ -1042,7 +967,6 @@ async def main(args):
         'extracted': len(extracted_links),
         'collected': collected,
         'clash': len(proxies),
-        'singbox': len(outbounds_nodes),
         'light': len(light_proxies),
         'fast': len(fast_proxies),
         'splits': len(splits),
@@ -1060,14 +984,14 @@ async def main(args):
 
     logging.info(f"Links: extracted={len(extracted_links)} usable={len(valid_links)} unique={collected}")
     logging.info(f"Nodes: parsed={collected} clash={len(proxies)} "
-                 f"singbox={len(outbounds_nodes)} light={len(light_proxies)} "
+                 f"light={len(light_proxies)} "
                  f"fast={len(fast_proxies)} splits={len(splits)}")
     logging.info(f"Sources: {payload['sources_ok']}/{len(urls)} fetched")
     logging.info("--- Script Finished ---")
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description='抓取公开节点并生成 Clash / sing-box 配置')
+    parser = argparse.ArgumentParser(description='抓取公开节点并生成 Clash 配置')
     parser.add_argument('--skip-health', action='store_true',
                         help='跳过 TCP 存活探测（本地调试用；fast 版会为空）')
     return parser.parse_args()

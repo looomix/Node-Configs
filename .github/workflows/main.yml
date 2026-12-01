@@ -68,7 +68,6 @@ jobs:
                   f"| 提取链接 | {stats.get('extracted', 0)} |",
                   f"| 可用链接 | {stats.get('links', 0)} |",
                   f"| Clash 节点 | {stats.get('clash', 0)} |",
-                  f"| sing-box 节点 | {stats.get('singbox', 0)} |",
                   f"| 轻量版 / 低延迟 | {stats.get('light', 0)} / {stats.get('fast', 0)} |",
                   f"| 分片文件 | {stats.get('splits', 0)} |",
                   f"| 源 | {stats.get('sources_ok', 0)}/{stats.get('sources_total', 0)} |",
@@ -100,7 +99,6 @@ jobs:
         run: |
           set -u
           MIHOMO_TAG=v1.19.34
-          SINGBOX_TAG=1.14.4
 
           if curl -fsSL --retry 3 --retry-delay 2 -o /tmp/mihomo.gz \
             "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_TAG}/mihomo-linux-amd64-compatible-${MIHOMO_TAG}.gz"; then
@@ -114,19 +112,6 @@ jobs:
             done
           else
             echo "::warning::mihomo 下载失败，跳过真实内核校验（Python 自检已通过）"
-          fi
-
-          if curl -fsSL --retry 3 --retry-delay 2 -o /tmp/sing-box.tar.gz \
-            "https://github.com/SagerNet/sing-box/releases/download/v${SINGBOX_TAG}/sing-box-${SINGBOX_TAG}-linux-amd64.tar.gz"; then
-            tar -xzf /tmp/sing-box.tar.gz -C /tmp
-            for cfg in configs/singbox/config.json configs/singbox/light.json configs/singbox/fast.json; do
-              [ -s "$cfg" ] || continue
-              "/tmp/sing-box-${SINGBOX_TAG}-linux-amd64/sing-box" check -c "$cfg" \
-                || { echo "sing-box 内核拒绝加载 $cfg"; exit 1; }
-              echo "sing-box 校验通过：$cfg"
-            done
-          else
-            echo "::warning::sing-box 下载失败，跳过真实内核校验（Python 自检已通过）"
           fi
 
       - name: Configure Git
