@@ -2,14 +2,14 @@
 
 <p align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/looomix/Node-Configs/main.yml?style=flat-square&label=update" alt="Update" />
-  <img src="https://img.shields.io/badge/nodes-3139-blue?style=flat-square" alt="Nodes" />
+  <img src="https://img.shields.io/badge/nodes-3144-blue?style=flat-square" alt="Nodes" />
   <img src="https://img.shields.io/github/last-commit/looomix/Node-Configs?style=flat-square" alt="Last Commit" />
 </p>
 
 <p align="center">
   聚合公开节点，转换成 <b>Clash / mihomo</b> 与 <b>sing-box</b> 可直接导入的配置<br>
-  每 12 小时自动更新 · 最后更新 <b>2026-12-01 10:58</b><br>
-  <sub>最近一次 TCP 探测：2939/3263 可连通（<b>90%</b>），已剔除 121 个拒绝连接的地址</sub>
+  每 12 小时自动更新 · 最后更新 <b>2026-12-01 11:14</b><br>
+  <sub>最近一次 TCP 探测：2937/3268 可连通（<b>90%</b>），已剔除 121 个拒绝连接的地址</sub>
 </p>
 
 ## 订阅
@@ -21,7 +21,7 @@
 | **Clash / mihomo** | [`config.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) · [镜像](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) | 节点 + 策略组 + 国内直连规则 |
 | **sing-box** | [`config.json`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/singbox/config.json) · [镜像](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/singbox/config.json) | mixed 入站 + selector / urltest |
 | **v2rayN / v2rayNG**<br><sub>Karing · Hiddify</sub> | [`AllProtocols.txt`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.txt) · [`base64`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.b64.txt) | 原始分享链接 |
-| **轻量版**（1399 节点） | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) · [`light.json`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/singbox/light.json) | 只含 hy2 / tuic / vless-reality |
+| **轻量版**（1401 节点） | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) · [`light.json`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/singbox/light.json) | 只含 hy2 / tuic / vless-reality |
 | **低延迟**（200 节点） | [`fast.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml) · [`fast.json`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/singbox/fast.json) | 本次 TCP 握手最快的节点 |
 
 只要节点、不要规则：Clash 用 [`proxies.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/proxies.yaml)（可作 `proxy-provider`），
