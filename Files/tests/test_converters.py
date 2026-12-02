@@ -62,6 +62,15 @@ def test_invalid_reality_pbk_is_dropped():
     assert make_clash(node) is None
 
 
+def test_reality_without_pbk_is_dropped():
+    """只写了 security=reality、没带 pbk 的残片一定连不上，出口闸要拦住。"""
+    node = cv.parse_uri(make_vless('security=reality&sni=a.com&type=tcp'))
+    assert node['reality'] is True
+    proxy, reason = cv.sanitize_clash_proxy(cv.clash_proxy(node), node)
+    assert proxy is None
+    assert reason == 'reality'
+
+
 @pytest.mark.parametrize('sid,expected', [
     ('ab12', 'ab12'),
     ('ABCD', 'abcd'),
@@ -260,6 +269,14 @@ def test_tuic_enums_are_pruned():
     proxy = make_clash(node)
     assert 'congestion-controller' not in proxy
     assert 'udp-relay-mode' not in proxy
+
+
+def test_tuic_invalid_uuid_is_dropped():
+    """tuic 的 uuid 非法时 mihomo 会拒绝整份配置，必须在出口闸拦住。"""
+    node = cv.parse_uri('tuic://not-a-uuid:pass@1.2.3.4:443#t')
+    proxy, reason = cv.sanitize_clash_proxy(cv.clash_proxy(node), node)
+    assert proxy is None
+    assert reason == 'uuid'
 
 
 def test_ssr_type_is_parseable():

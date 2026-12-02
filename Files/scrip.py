@@ -23,8 +23,8 @@ import pytz
 from bs4 import BeautifulSoup
 
 import health
-from converters import (clash_proxy, is_valid_ss, parse_uri,
-                        sanitize_clash_proxy)
+from converters import (SCHEME_TO_CATEGORY, clash_proxy, is_valid_ss,
+                        parse_uri, sanitize_clash_proxy)
 from yaml_utils import dump_yaml
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -59,6 +59,10 @@ FAST_MAX_MS = int(os.environ.get('FAST_MAX_MS', '800'))
 # 排序用的耗时分桶：同一桶内按名字排，避免几毫秒的抖动就让整个文件重排
 FAST_BUCKET_MS = 100
 
+# 地区分组：节点数最多的几个地区各建一个自动选择组，方便按地区手动挑线路
+REGION_MIN_NODES = int(os.environ.get('REGION_MIN_NODES', '40'))
+REGION_MAX_GROUPS = int(os.environ.get('REGION_MAX_GROUPS', '6'))
+
 GITHUB_REPO_PATH = os.environ.get('REPO_SLUG', 'looomix/Node-Configs')
 GITHUB_BRANCH = os.environ.get('REPO_BRANCH', 'main')
 
@@ -88,19 +92,6 @@ SCHEME_BOUNDARY = re.compile(
 # scheme 名按长度倒序，用于判断某个 `xx://` 是否其实是更长 scheme 的尾巴
 SCHEME_NAMES = ('shadowsocks', 'hysteria2', 'trojan', 'vless', 'vmess',
                 'tuic5', 'tuic', 'ssr', 'hy2', 'ss')
-
-SCHEME_TO_CATEGORY = {
-    'vmess': 'Vmess',
-    'vless': 'Vless',
-    'trojan': 'Trojan',
-    'ss': 'ShadowSocks',
-    'shadowsocks': 'ShadowSocks',
-    'ssr': 'ShadowSocksR',
-    'tuic': 'Tuic',
-    'tuic5': 'Tuic',
-    'hy2': 'Hysteria2',
-    'hysteria2': 'Hysteria2',
-}
 
 UUID_PATTERN = re.compile(
     r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-'
@@ -246,7 +237,7 @@ def is_mislabeled_ss(config):
     合法的 Shadowsocks 凭据必须能解出「已知加密方式:密码」，不可能是一个裸
     UUID；因此「解不出 SS 凭据 + 凭据是 UUID + 带 vless 参数」基本可判定为错标。
     """
-    if not config.startswith('ss://'):
+    if str(config)[:5].lower() != 'ss://':
         return False
     if is_valid_ss(config):
         return False
@@ -498,17 +489,46 @@ CLASH_RULES = [
 ]
 
 
-def clash_document(proxies):
+def region_groups(proxies, region_map):
+    """按地区给节点数最多的几个国家/地区各建一个 url-test 组。
+
+    组名只用 ISO 代码（🇭🇰 HK），不做中文翻译：地区信息完全来自源站给的
+    国旗，翻译表只会多一套需要维护、又容易出错的映射。
+    """
+    buckets = {}
+    for proxy in proxies:
+        code = region_map.get(proxy['name']) or ''
+        if code and code != 'ZZ':
+            buckets.setdefault(code, []).append(proxy['name'])
+
+    ranked = sorted(buckets.items(), key=lambda item: (-len(item[1]), item[0]))
+    groups = []
+    for code, members in ranked[:REGION_MAX_GROUPS]:
+        if len(members) < REGION_MIN_NODES:
+            continue
+        groups.append((f'{_flag_emoji(code)} {code}', sorted(members)))
+    return groups
+
+
+def clash_document(proxies, region_map=None):
     """把节点列表包成一份完整的 Clash 配置（含策略组与规则）。"""
     names = [proxy['name'] for proxy in proxies]
+    regions = region_groups(proxies, region_map or {})
 
     groups = [{'name': '🚀 节点选择', 'type': 'select',
-               'proxies': (['♻️ 自动选择'] if names else []) + ['DIRECT'] + names}]
+               'proxies': ((['♻️ 自动选择'] if names else [])
+                           + [name for name, _ in regions]
+                           + ['DIRECT'] + names)}]
     if names:
         groups.append({'name': '♻️ 自动选择', 'type': 'url-test',
                        'url': CANDIDATE_URL,
                        'interval': 300, 'tolerance': 50, 'lazy': True,
                        'proxies': names})
+    for group_name, members in regions:
+        groups.append({'name': group_name, 'type': 'url-test',
+                       'url': CANDIDATE_URL,
+                       'interval': 300, 'tolerance': 50, 'lazy': True,
+                       'proxies': members})
     groups.append({'name': '🐟 漏网之鱼', 'type': 'select',
                    'proxies': ['🚀 节点选择', 'DIRECT']})
 
@@ -525,9 +545,10 @@ def clash_document(proxies):
     }
 
 
-def write_clash_document(proxies, path, header):
+def write_clash_document(proxies, path, header, region_map=None):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    dump_yaml(clash_document(proxies), path, header=f'# {header}\n')
+    document = clash_document(proxies, region_map)
+    dump_yaml(document, path, header=f'# {header}\n')
 
 
 def write_clash_splits(proxies, chunk=None):
@@ -663,17 +684,16 @@ def generate_readme(convert_stats, github_repo_path=GITHUB_REPO_PATH,
 | 客户端 | 链接 | 说明 |
 |:---|:---|:---|
 | **Clash / mihomo** | [`config.yaml`]({raw}/clash/config.yaml) · [镜像]({mirror}/clash/config.yaml) | 节点 + 策略组 + 国内直连规则 |
-| **v2rayN / v2rayNG**<br><sub>Karing · Hiddify</sub> | [`AllProtocols.txt`]({raw}/protocols/AllProtocols.txt) · [`base64`]({raw}/protocols/AllProtocols.b64.txt) | 原始分享链接 |
+| **v2rayN / v2rayNG** | [`AllProtocols.txt`]({raw}/protocols/AllProtocols.txt) · [`base64`]({raw}/protocols/AllProtocols.b64.txt) | 原始分享链接（Karing / Hiddify 同样可用） |
 | **轻量版**（{light_count} 节点） | [`light.yaml`]({raw}/clash/light.yaml) | 只含 hy2 / tuic / vless-reality |{fast_row}
 
-只要节点、不要规则：Clash 用 [`proxies.yaml`]({raw}/clash/proxies.yaml)（可作 `proxy-provider`）。
+只要节点、不要规则：用 [`proxies.yaml`]({raw}/clash/proxies.yaml) 作 `proxy-provider`。
 
-> 直连 `raw.githubusercontent.com` 失败（报 `EOF` / `connection reset`）时，
-> 把链接开头的 `https://raw.githubusercontent.com/` 换成本表右列的 `https://gh-proxy.com/https://raw.githubusercontent.com/` 即可。
+> `raw.githubusercontent.com` 报告 `EOF` / `connection reset` 时，换成上表的镜像地址。
 
 ## 客户端设置
 
-- **Clash / mihomo**：混合端口 `7890`，控制面板 `127.0.0.1:9090`。策略组选 `🚀 节点选择`（手动）或 `♻️ 自动选择`（每 5 分钟测速取最快）。{xhttp_note}
+- 端口 `7890`，控制面板 `127.0.0.1:9090`。策略组：`🚀 节点选择`（手动选节点）、`♻️ 自动选择`（全局测速取最快）、地区组（`🇭🇰 HK` 这类，节点够多时才会出现）。{xhttp_note}
 
 ## 输出文件
 
@@ -683,21 +703,14 @@ def generate_readme(convert_stats, github_repo_path=GITHUB_REPO_PATH,
 | `configs/clash/{{light,fast}}.yaml` | 轻量版 / 低延迟版 |
 | `configs/clash/proxies.yaml` | 仅节点，可作 `proxy-provider` |
 | `configs/clash/split/` | 按协议分片，每片 ≤300 节点 |
-| `configs/protocols/` | 原始分享链接，按协议分文件 |
-| `configs/status.json` | 最近一次存活探测结果 |
-| `configs/index.json` | 节点数、协议与地区分布 |
+| `configs/protocols/` | 按协议拆分的原始分享链接 |
+| `configs/status.json` · `configs/index.json` | 探测结果 · 节点与地区统计 |
 
-## 工作原理
+## 更新机制
 
-1. 抓取 `Files/urls.txt` 中的源（支持 base64 订阅与 HTML 页面）；
-2. 按 `Files/key.json` 的正则提取链接，去重、拆分粘连链接、纠正错标协议；
-3. 解析成统一节点结构，按 `国旗 + 协议 + 序号` 重命名；
-4. TCP 连通性探测，剔除端口拒绝与域名解析失败的地址；
-5. 按 mihomo 的白名单过滤字段，生成各份配置；
-6. `pytest` + `check_config.py` + 真实内核（mihomo）加载校验；
-   任一步失败都不会提交。
+抓取 `Files/urls.txt` → 按 `Files/key.json` 提取链接 → 解析去重 → TCP 探测 → 按 mihomo 字段白名单生成配置。
 
-可用节点数比上次下降超过 40% 时判定为上游异常，本次直接失败、不写入任何文件。
+每次提交前跑 `pytest`、`check_config.py` 和真实 mihomo 内核加载校验，任一步失败都不提交；可用节点比上次下降超过 40% 时判定上游异常，本次直接失败、不写入任何文件。
 
 ## 免责声明
 
@@ -894,6 +907,7 @@ async def main(args):
         health.ENABLED = False
     nodes, health_summary, latency = await health.check(nodes)
     assign_unique_names(nodes)
+    region_map = {node['name']: node['region'] for node in nodes}
 
     proxies = build_clash_proxies(nodes)
     # 先在内存里算完再落盘：熔断触发时不能留下半套文件
@@ -917,16 +931,19 @@ async def main(args):
                               valid_links)
 
     header = 'Node-Configs 自动生成，配合 mihomo / Clash.Meta 内核使用'
-    write_clash_document(proxies, os.path.join(CLASH_DIR, 'config.yaml'), header)
+    write_clash_document(proxies, os.path.join(CLASH_DIR, 'config.yaml'), header,
+                         region_map)
     dump_yaml({'proxies': proxies}, os.path.join(CLASH_DIR, 'proxies.yaml'),
               header='# Node-Configs 自动生成，可作为 proxy-provider 引用\n')
 
     light_proxies = filter_subset(proxies, light_names, 'name')
     fast_proxies = filter_subset(proxies, fast_names, 'name')
     write_clash_document(light_proxies, os.path.join(CLASH_DIR, 'light.yaml'),
-                         'Node-Configs 自动生成（轻量版：hy2 / tuic / vless-reality）')
+                         'Node-Configs 自动生成（轻量版：hy2 / tuic / vless-reality）',
+                         region_map)
     write_clash_document(fast_proxies, os.path.join(CLASH_DIR, 'fast.yaml'),
-                         'Node-Configs 自动生成（低延迟版：本次 TCP 握手最快的节点）')
+                         'Node-Configs 自动生成（低延迟版：本次 TCP 握手最快的节点）',
+                         region_map)
 
     splits = write_clash_splits(proxies)
     health.save_status(health_summary, STATUS_FILE)

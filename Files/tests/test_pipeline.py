@@ -232,3 +232,39 @@ def test_select_fast_nodes_respects_limit():
              for i in range(5)]
     latency = {('ss', str(i), '443'): i for i in range(5)}
     assert len(scrip.select_fast_nodes(nodes, latency, limit=2)) == 2
+
+
+# --------------------------------------------------------------------------
+# 地区分组
+# --------------------------------------------------------------------------
+
+def test_region_groups_skip_small_regions():
+    proxies = [{'name': f'🇭🇰 HK-Vless-{i:03d}'} for i in range(1, 51)]
+    proxies += [{'name': f'🇺🇸 US-Vless-{i:03d}'} for i in range(1, 11)]
+    region_map = {p['name']: ('HK' if 'HK' in p['name'] else 'US')
+                  for p in proxies}
+    groups = scrip.region_groups(proxies, region_map)
+    assert [name for name, _ in groups] == ['🇭🇰 HK']
+    assert len(groups[0][1]) == 50
+
+
+def test_clash_document_groups_only_reference_existing_names():
+    proxies = [{'name': f'🇯🇵 JP-Vless-{i:03d}'} for i in range(1, 61)]
+    region_map = {p['name']: 'JP' for p in proxies}
+    document = scrip.clash_document(proxies, region_map)
+
+    group_names = {group['name'] for group in document['proxy-groups']}
+    node_names = {proxy['name'] for proxy in proxies}
+    for group in document['proxy-groups']:
+        for target in group['proxies']:
+            assert (target in node_names or target in group_names
+                    or target in ('DIRECT', 'REJECT'))
+    assert '🇯🇵 JP' in group_names
+    assert '🚀 节点选择' in group_names
+    assert document['rules'][-1] == 'MATCH,🐟 漏网之鱼'
+
+
+def test_clash_document_without_nodes_stays_loadable():
+    document = scrip.clash_document([], {})
+    assert document['proxies'] == []
+    assert [group['name'] for group in document['proxy-groups']] == ['🚀 节点选择', '🐟 漏网之鱼']

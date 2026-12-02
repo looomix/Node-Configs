@@ -24,9 +24,9 @@ sys.path.insert(0, SCRIPT_DIR)
 
 from converters import (  # noqa: E402  (需要在 sys.path 调整之后导入)
     CLASH_FINGERPRINTS, CLASH_FLOWS, CLASH_NETWORKS, CLASH_SS_CIPHERS,
-    HY2_OBFS_TYPES, SHORT_ID_RE, SSR_OBFS, SSR_PROTOCOLS, SUPPORTED_TYPES,
-    TUIC_CONGESTION, TUIC_UDP_RELAY, UUID_DASHED, V2RAY_SECURITY, XHTTP_MODES,
-    base64_byte_len, parse_uri, ss_key_len_ok,
+    HY2_OBFS_TYPES, SCHEME_TO_CATEGORY, SHORT_ID_RE, SSR_OBFS, SSR_PROTOCOLS,
+    SUPPORTED_TYPES, TUIC_CONGESTION, TUIC_UDP_RELAY, UUID_DASHED,
+    V2RAY_SECURITY, XHTTP_MODES, base64_byte_len, parse_uri, ss_key_len_ok,
 )
 from yaml_utils import RISKY_SCALAR  # noqa: E402
 
@@ -46,15 +46,12 @@ STRING_FIELDS = {
     'mode',
 }
 
-# protocols/ 下的文件名 -> 该文件允许出现的 scheme
+# protocols/ 下的文件名 -> 该文件允许出现的 scheme。
+# 直接由 converters 的 scheme 表反推，不再手写第二份，避免两边不同步。
 PROTOCOL_FILES = {
-    'Vmess': ('vmess',),
-    'Vless': ('vless',),
-    'Trojan': ('trojan',),
-    'ShadowSocks': ('ss', 'shadowsocks'),
-    'ShadowSocksR': ('ssr',),
-    'Tuic': ('tuic', 'tuic5'),
-    'Hysteria2': ('hy2', 'hysteria2'),
+    category: tuple(scheme for scheme, owner in SCHEME_TO_CATEGORY.items()
+                    if owner == category)
+    for category in set(SCHEME_TO_CATEGORY.values())
 }
 
 SCALAR_LINE = re.compile(r'^\s*-?\s*([A-Za-z0-9_-]+):\s+(.+?)\s*$')
@@ -164,6 +161,8 @@ def validate_clash_proxy(proxy, where, seen_names):
         if str(proxy.get('obfs') or 'plain').lower() not in SSR_OBFS:
             fail(f'{where}: ssr obfs 不受支持 {proxy.get("obfs")!r}')
     if ptype == 'tuic':
+        if not UUID_DASHED.match(str(proxy.get('uuid') or '')):
+            fail(f'{where}: tuic uuid 非法 {proxy.get("uuid")!r}')
         if proxy.get('congestion-controller') not in (None, *TUIC_CONGESTION):
             fail(f'{where}: tuic congestion-controller 非法')
         if proxy.get('udp-relay-mode') not in (None, *TUIC_UDP_RELAY):

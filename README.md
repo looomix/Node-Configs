@@ -2,14 +2,14 @@
 
 <p align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/looomix/Node-Configs/main.yml?style=flat-square&label=update" alt="Update" />
-  <img src="https://img.shields.io/badge/nodes-3882-blue?style=flat-square" alt="Nodes" />
+  <img src="https://img.shields.io/badge/nodes-4050-blue?style=flat-square" alt="Nodes" />
   <img src="https://img.shields.io/github/last-commit/looomix/Node-Configs?style=flat-square" alt="Last Commit" />
 </p>
 
 <p align="center">
   聚合公开节点，转换成 <b>Clash / mihomo</b> 可直接导入的配置<br>
-  每 12 小时自动更新 · 最后更新 <b>2026-12-02 09:15</b><br>
-  <sub>最近一次 TCP 探测：3636/3973 可连通（<b>92%</b>），已剔除 89 个拒绝连接的地址</sub>
+  每 12 小时自动更新 · 最后更新 <b>2026-12-02 13:16</b><br>
+  <sub>最近一次 TCP 探测：1487/4068 可连通（<b>37%</b>），已剔除 16 个拒绝连接的地址</sub>
 </p>
 
 ## 订阅
@@ -19,20 +19,19 @@
 | 客户端 | 链接 | 说明 |
 |:---|:---|:---|
 | **Clash / mihomo** | [`config.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) · [镜像](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) | 节点 + 策略组 + 国内直连规则 |
-| **v2rayN / v2rayNG**<br><sub>Karing · Hiddify</sub> | [`AllProtocols.txt`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.txt) · [`base64`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.b64.txt) | 原始分享链接 |
-| **轻量版**（1742 节点） | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | 只含 hy2 / tuic / vless-reality |
+| **v2rayN / v2rayNG** | [`AllProtocols.txt`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.txt) · [`base64`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.b64.txt) | 原始分享链接（Karing / Hiddify 同样可用） |
+| **轻量版**（1793 节点） | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | 只含 hy2 / tuic / vless-reality |
 | **低延迟**（200 节点） | [`fast.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml) | 本次 TCP 握手最快的节点 |
 
-只要节点、不要规则：Clash 用 [`proxies.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/proxies.yaml)（可作 `proxy-provider`）。
+只要节点、不要规则：用 [`proxies.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/proxies.yaml) 作 `proxy-provider`。
 
-> 直连 `raw.githubusercontent.com` 失败（报 `EOF` / `connection reset`）时，
-> 把链接开头的 `https://raw.githubusercontent.com/` 换成本表右列的 `https://gh-proxy.com/https://raw.githubusercontent.com/` 即可。
+> `raw.githubusercontent.com` 报告 `EOF` / `connection reset` 时，换成上表的镜像地址。
 
 ## 客户端设置
 
-- **Clash / mihomo**：混合端口 `7890`，控制面板 `127.0.0.1:9090`。策略组选 `🚀 节点选择`（手动）或 `♻️ 自动选择`（每 5 分钟测速取最快）。
+- 端口 `7890`，控制面板 `127.0.0.1:9090`。策略组：`🚀 节点选择`（手动选节点）、`♻️ 自动选择`（全局测速取最快）、地区组（`🇭🇰 HK` 这类，节点够多时才会出现）。
 
-> 配置里有 <b>418</b> 个 `network: xhttp` 节点，需要 mihomo ≥ 1.19（Clash Verge Rev 1.7+ / FlClash 0.8+）。版本过低会因 `unsupported network` 拒绝加载整份配置，改用轻量版即可。
+> 配置里有 <b>342</b> 个 `network: xhttp` 节点，需要 mihomo ≥ 1.19（Clash Verge Rev 1.7+ / FlClash 0.8+）。版本过低会因 `unsupported network` 拒绝加载整份配置，改用轻量版即可。
 
 ## 输出文件
 
@@ -42,21 +41,14 @@
 | `configs/clash/{light,fast}.yaml` | 轻量版 / 低延迟版 |
 | `configs/clash/proxies.yaml` | 仅节点，可作 `proxy-provider` |
 | `configs/clash/split/` | 按协议分片，每片 ≤300 节点 |
-| `configs/protocols/` | 原始分享链接，按协议分文件 |
-| `configs/status.json` | 最近一次存活探测结果 |
-| `configs/index.json` | 节点数、协议与地区分布 |
+| `configs/protocols/` | 按协议拆分的原始分享链接 |
+| `configs/status.json` · `configs/index.json` | 探测结果 · 节点与地区统计 |
 
-## 工作原理
+## 更新机制
 
-1. 抓取 `Files/urls.txt` 中的源（支持 base64 订阅与 HTML 页面）；
-2. 按 `Files/key.json` 的正则提取链接，去重、拆分粘连链接、纠正错标协议；
-3. 解析成统一节点结构，按 `国旗 + 协议 + 序号` 重命名；
-4. TCP 连通性探测，剔除端口拒绝与域名解析失败的地址；
-5. 按 mihomo 的白名单过滤字段，生成各份配置；
-6. `pytest` + `check_config.py` + 真实内核（mihomo）加载校验；
-   任一步失败都不会提交。
+抓取 `Files/urls.txt` → 按 `Files/key.json` 提取链接 → 解析去重 → TCP 探测 → 按 mihomo 字段白名单生成配置。
 
-可用节点数比上次下降超过 40% 时判定为上游异常，本次直接失败、不写入任何文件。
+每次提交前跑 `pytest`、`check_config.py` 和真实 mihomo 内核加载校验，任一步失败都不提交；可用节点比上次下降超过 40% 时判定上游异常，本次直接失败、不写入任何文件。
 
 ## 免责声明
 

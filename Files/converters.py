@@ -25,10 +25,6 @@ CLASH_SS_CIPHERS = frozenset({
     'none',
 })
 
-# 解析阶段的可接受集合：客户端能认的加密方式，其余（bf-cfb / camellia / salsa20 / rc4 …）
-# 写进配置都会加载失败
-SS_CIPHERS = CLASH_SS_CIPHERS
-
 # 客户端互为别名/旧名的写法，统一收敛成规范名
 SS_CIPHER_ALIASES = {
     'chacha20-poly1305': 'chacha20-ietf-poly1305',
@@ -43,6 +39,21 @@ SS_CIPHER_ALIASES = {
 }
 
 SUPPORTED_TYPES = ('vmess', 'vless', 'trojan', 'ss', 'ssr', 'hysteria2', 'tuic')
+
+# scheme -> 提取分类。抓取端（scrip）与校验端（check_config）都以这一份为准，
+# 避免两边各写一套后出现「抓进来了却校验不过」或反向漏检。
+SCHEME_TO_CATEGORY = {
+    'vmess': 'Vmess',
+    'vless': 'Vless',
+    'trojan': 'Trojan',
+    'ss': 'ShadowSocks',
+    'shadowsocks': 'ShadowSocks',
+    'ssr': 'ShadowSocksR',
+    'tuic': 'Tuic',
+    'tuic5': 'Tuic',
+    'hy2': 'Hysteria2',
+    'hysteria2': 'Hysteria2',
+}
 
 # mihomo 的 transport 白名单。Xray 的写法跟 mihomo 不完全一致
 # （raw / gun / splithttp …），出现不认识的值时 mihomo 会直接
@@ -302,6 +313,7 @@ def _parse_vless(uri):
     node['insecure'] = _truthy(_first(query, 'allowInsecure', 'insecure'))
     security = (_first(query, 'security') or 'none').lower()
     node['tls'] = security in ('tls', 'reality', 'xtls')
+    node['reality'] = security == 'reality'
     node['reality_pbk'] = _first(query, 'pbk')
     node['reality_sid'] = normalize_short_id(_first(query, 'sid'))
     if node['reality_pbk']:
@@ -332,7 +344,9 @@ def _parse_trojan(uri):
     node['fp'] = _first(query, 'fp')
     node['alpn'] = _alpn_list(_first(query, 'alpn'))
     node['insecure'] = _truthy(_first(query, 'allowInsecure', 'insecure'))
-    node['tls'] = (_first(query, 'security') or 'tls').lower() != 'none'
+    security = (_first(query, 'security') or 'tls').lower()
+    node['tls'] = security != 'none'
+    node['reality'] = security == 'reality'
     # trojan + REALITY 也很常见（security=reality&pbk=...&sid=...）。
     # 之前只读 security，密钥被丢掉后客户端会拿普通 TLS 去连，必然失败。
     node['reality_pbk'] = _first(query, 'pbk')
@@ -435,7 +449,7 @@ def _parse_ss(uri):
         return None
 
     method = normalize_ss_method(method)
-    if method not in SS_CIPHERS:
+    if method not in CLASH_SS_CIPHERS:
         return None
 
     node['method'] = method
@@ -474,7 +488,7 @@ def _parse_ssr(uri):
         return None
 
     method = normalize_ss_method(method)
-    if method not in SS_CIPHERS:
+    if method not in CLASH_SS_CIPHERS:
         return None
 
     query = {}
@@ -817,6 +831,11 @@ def sanitize_clash_proxy(proxy, node):
         else:
             proxy.pop('client-fingerprint', None)
 
+    # security=reality 却没带 pbk 的链接一定连不上：客户端只会按普通 TLS 握手，
+    # 服务端却要求 REALITY，最终表现是「节点能连但没流量」。这类残片直接丢弃。
+    if node.get('reality') and not node.get('reality_pbk'):
+        return None, 'reality'
+
     reality = proxy.get('reality-opts') or {}
     if reality.get('public-key') is not None:
         if base64_byte_len(reality.get('public-key')) != 32:
@@ -835,6 +854,9 @@ def sanitize_clash_proxy(proxy, node):
             proxy.pop('obfs-password', None)
 
     if node_type == 'tuic':
+        # mihomo 的 tuic 会把 uuid 当 UUID 解析，非法值同样是整份配置加载失败
+        if not UUID_DASHED.match(str(proxy.get('uuid') or '')):
+            return None, 'uuid'
         if proxy.get('congestion-controller') not in TUIC_CONGESTION:
             proxy.pop('congestion-controller', None)
         if proxy.get('udp-relay-mode') not in TUIC_UDP_RELAY:
