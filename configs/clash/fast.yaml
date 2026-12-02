@@ -6,20 +6,6 @@ log-level: info
 ipv6: false
 external-controller: 127.0.0.1:9090
 proxies:
-- name: 🇺🇸 US-Hy2-018
-  type: hysteria2
-  server: 172.87.24.53
-  port: 8443
-  password: fce629d692a7b1ad71a17dae29d8b3c6
-  sni: 172.87.24.53
-  skip-cert-verify: true
-- name: 🇺🇸 US-Hy2-019
-  type: hysteria2
-  server: 172.87.24.53
-  port: 8443
-  password: fce629d692a7b1ad71a17dae29d8b3c6
-  sni: hy2k2p.local
-  skip-cert-verify: true
 - name: Hy2-021
   type: hysteria2
   server: 178.130.47.131
@@ -87,13 +73,6 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: G5p6ww4o67HB
   udp: true
-- name: 🇺🇸 US-SS-014
-  type: ss
-  server: 129.146.73.172
-  port: 50356
-  cipher: 2022-blake3-chacha20-poly1305
-  password: WfPA+Vaf13eHsft/JjMBj0KEf3y3u5FcTpVUvis4D6g=
-  udp: true
 - name: 🇨🇦 CA-SS-019
   type: ss
   server: 134.195.198.163
@@ -142,13 +121,6 @@ proxies:
   port: 8080
   cipher: rc4-md5
   password: 14fFPrbezE3HDZzsMOr6
-  udp: true
-- name: 🇨🇴 CO-SS-033
-  type: ss
-  server: 149.104.107.41
-  port: 8090
-  cipher: aes-256-gcm
-  password: PCnnH6SQSnfoS27
   udp: true
 - name: 🇨🇦 CA-SS-037
   type: ss
@@ -398,6 +370,13 @@ proxies:
 - name: 🇺🇸 US-SS-102
   type: ss
   server: 193.151.163.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇫🇷 FR-SS-111
+  type: ss
+  server: 198.244.201.129
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -913,6 +892,64 @@ proxies:
   udp: true
   tls: true
   servername: resources.searchnationwidecareerchangehelperandguidancetoday.com
+- name: 🇨🇳 CN-Trojan-035
+  type: trojan
+  server: dry-snowflake-b29f.vpnetwork3567.workers.dev
+  port: 443
+  password: 963A4918-A630-29DA-A873-093CDF8AD784
+  udp: true
+  tls: true
+  servername: dry-snowflake-b29f.vpnetwork3567.workers.dev
+  client-fingerprint: ios
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: dry-snowflake-b29f.vpnetwork3567.workers.dev
+- name: Trojan-039
+  type: trojan
+  server: ipfast.kingmna.com
+  port: 443
+  password: 6-FrR5YsfjfyNp6AIFZgcQ
+  udp: true
+  tls: true
+  servername: cdn.akamai.steamstatic.com
+  network: ws
+  ws-opts:
+    path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
+    headers:
+      Host: copy_az_channel_NUFiLTER_10i.global.ssl.fastly.net.
+- name: 🇲🇦 MA-Trojan-044
+  type: trojan
+  server: muddy-frost-4e2d.vpnetwork3567.workers.dev
+  port: 443
+  password: 963A4918-A630-29DA-A873-093CDF8AD784
+  udp: true
+  tls: true
+  servername: muddy-frost-4e2d.vpnetwork3567.workers.dev
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: muddy-frost-4e2d.vpnetwork3567.workers.dev
+- name: 🇳🇴 NO-Trojan-050
+  type: trojan
+  server: vhz1g2exuurs.n5z4sme6ujfs.workers.dev
+  port: 443
+  password: 50414e45-4c5f-5a45-5553-e64814fe26c2
+  udp: true
+  tls: true
+  servername: vhz1g2exuurs.n5z4sme6ujfs.workers.dev
+  network: ws
+  ws-opts:
+    path: /stream/PANEL_ZEUS/e64814fe26c2/loc-0
+    headers:
+      Host: vhz1g2exuurs.n5z4sme6ujfs.workers.dev
 - name: Vless-015
   type: vless
   server: 103.116.7.100
@@ -2024,20 +2061,6 @@ proxies:
     path: /
     headers:
       Host: levikoconfig.levikogjgfdd.ir
-- name: Vless-1176
-  type: vless
-  server: 188.114.97.3
-  port: 2096
-  uuid: 50414e45-4c5f-5a45-5553-6f51879c0594
-  udp: true
-  tls: true
-  servername: levikoconfig.levikogjgfdd.ir
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: levikoconfig.levikogjgfdd.ir
 proxy-groups:
 - name: 🚀 节点选择
   type: select
@@ -2045,8 +2068,6 @@ proxy-groups:
   - ♻️ 自动选择
   - 🇺🇸 US
   - DIRECT
-  - 🇺🇸 US-Hy2-018
-  - 🇺🇸 US-Hy2-019
   - Hy2-021
   - Hy2-023
   - 🇺🇸 US-Hy2-024
@@ -2057,7 +2078,6 @@ proxy-groups:
   - 🇺🇸 US-SS-010
   - 🇺🇸 US-SS-011
   - 🇺🇸 US-SS-012
-  - 🇺🇸 US-SS-014
   - 🇨🇦 CA-SS-019
   - 🇺🇸 US-SS-020
   - 🇨🇦 CA-SS-022
@@ -2065,7 +2085,6 @@ proxy-groups:
   - 🇨🇦 CA-SS-024
   - 🇺🇸 US-SS-025
   - 🇺🇸 US-SS-026
-  - 🇨🇴 CO-SS-033
   - 🇨🇦 CA-SS-037
   - 🇺🇸 US-SS-038
   - 🇺🇸 US-SS-039
@@ -2102,6 +2121,7 @@ proxy-groups:
   - 🇺🇸 US-SS-100
   - 🇺🇸 US-SS-101
   - 🇺🇸 US-SS-102
+  - 🇫🇷 FR-SS-111
   - 🇺🇸 US-SS-113
   - SS-115
   - 🇺🇸 US-SS-130
@@ -2165,6 +2185,10 @@ proxy-groups:
   - Trojan-025
   - Trojan-026
   - Trojan-027
+  - 🇨🇳 CN-Trojan-035
+  - Trojan-039
+  - 🇲🇦 MA-Trojan-044
+  - 🇳🇴 NO-Trojan-050
   - Vless-015
   - Vless-016
   - Vless-017
@@ -2244,7 +2268,6 @@ proxy-groups:
   - Vless-1173
   - Vless-1174
   - Vless-1175
-  - Vless-1176
 - name: ♻️ 自动选择
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -2252,8 +2275,6 @@ proxy-groups:
   tolerance: 50
   lazy: true
   proxies:
-  - 🇺🇸 US-Hy2-018
-  - 🇺🇸 US-Hy2-019
   - Hy2-021
   - Hy2-023
   - 🇺🇸 US-Hy2-024
@@ -2264,7 +2285,6 @@ proxy-groups:
   - 🇺🇸 US-SS-010
   - 🇺🇸 US-SS-011
   - 🇺🇸 US-SS-012
-  - 🇺🇸 US-SS-014
   - 🇨🇦 CA-SS-019
   - 🇺🇸 US-SS-020
   - 🇨🇦 CA-SS-022
@@ -2272,7 +2292,6 @@ proxy-groups:
   - 🇨🇦 CA-SS-024
   - 🇺🇸 US-SS-025
   - 🇺🇸 US-SS-026
-  - 🇨🇴 CO-SS-033
   - 🇨🇦 CA-SS-037
   - 🇺🇸 US-SS-038
   - 🇺🇸 US-SS-039
@@ -2309,6 +2328,7 @@ proxy-groups:
   - 🇺🇸 US-SS-100
   - 🇺🇸 US-SS-101
   - 🇺🇸 US-SS-102
+  - 🇫🇷 FR-SS-111
   - 🇺🇸 US-SS-113
   - SS-115
   - 🇺🇸 US-SS-130
@@ -2372,6 +2392,10 @@ proxy-groups:
   - Trojan-025
   - Trojan-026
   - Trojan-027
+  - 🇨🇳 CN-Trojan-035
+  - Trojan-039
+  - 🇲🇦 MA-Trojan-044
+  - 🇳🇴 NO-Trojan-050
   - Vless-015
   - Vless-016
   - Vless-017
@@ -2451,7 +2475,6 @@ proxy-groups:
   - Vless-1173
   - Vless-1174
   - Vless-1175
-  - Vless-1176
 - name: 🇺🇸 US
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -2459,8 +2482,6 @@ proxy-groups:
   tolerance: 50
   lazy: true
   proxies:
-  - 🇺🇸 US-Hy2-018
-  - 🇺🇸 US-Hy2-019
   - 🇺🇸 US-Hy2-024
   - 🇺🇸 US-Hy2-025
   - 🇺🇸 US-SS-003
@@ -2469,7 +2490,6 @@ proxy-groups:
   - 🇺🇸 US-SS-010
   - 🇺🇸 US-SS-011
   - 🇺🇸 US-SS-012
-  - 🇺🇸 US-SS-014
   - 🇺🇸 US-SS-020
   - 🇺🇸 US-SS-023
   - 🇺🇸 US-SS-025

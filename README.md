@@ -2,14 +2,14 @@
 
 <p align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/looomix/Node-Configs/main.yml?style=flat-square&label=update" alt="Update" />
-  <img src="https://img.shields.io/badge/nodes-3977-blue?style=flat-square" alt="Nodes" />
+  <img src="https://img.shields.io/badge/nodes-3965-blue?style=flat-square" alt="Nodes" />
   <img src="https://img.shields.io/github/last-commit/looomix/Node-Configs?style=flat-square" alt="Last Commit" />
 </p>
 
 <p align="center">
   聚合公开节点，转换成 <b>Clash / mihomo</b> 可直接导入的配置<br>
-  每 12 小时自动更新 · 最后更新 <b>2026-12-02 13:21</b><br>
-  <sub>最近一次 TCP 探测：3681/4068 可连通（<b>90%</b>），已剔除 89 个拒绝连接的地址</sub>
+  每 12 小时自动更新 · 最后更新 <b>2026-12-02 13:27</b><br>
+  <sub>最近一次 TCP 探测：3691/4068 可连通（<b>91%</b>），已剔除 101 个拒绝连接的地址</sub>
 </p>
 
 ## 订阅
@@ -20,7 +20,7 @@
 |:---|:---|:---|
 | **Clash / mihomo** | [`config.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) · [镜像](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) | 节点 + 策略组 + 国内直连规则 |
 | **v2rayN / v2rayNG** | [`AllProtocols.txt`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.txt) · [`base64`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.b64.txt) | 原始分享链接（Karing / Hiddify 同样可用） |
-| **轻量版**（1727 节点） | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | 只含 hy2 / tuic / vless-reality |
+| **轻量版**（1719 节点） | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | 只含 hy2 / tuic / vless-reality |
 | **低延迟**（200 节点） | [`fast.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml) | 本次 TCP 握手最快的节点 |
 
 只要节点、不要规则：用 [`proxies.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/proxies.yaml) 作 `proxy-provider`。
