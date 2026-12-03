@@ -1,4 +1,4 @@
-# vmess 第 1 片，189 个节点，可作为 proxy-provider
+# vmess 第 1 片，197 个节点，可作为 proxy-provider
 proxies:
 - name: 🇧🇷 BR-Vmess-001
   type: vmess
@@ -30,22 +30,50 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇨🇦 CA-Vmess-004
+- name: Vmess-004
   type: vmess
-  server: 104.17.77.77
+  server: 104.17.136.198
+  port: 443
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  network: ws
+  ws-opts:
+    path: /ws?ed=2048
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🇨🇦 CA-Vmess-005
+  type: vmess
+  server: 104.18.32.47
   port: 8443
   uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
   alterId: 0
-  cipher: "none"
+  cipher: auto
   udp: true
   tls: true
   servername: v2ray1.dozapp.xyz
   network: ws
   ws-opts:
     path: /lMnsZUN4/
+- name: Vmess-006
+  type: vmess
+  server: 104.18.42.163
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
     headers:
-      Host: v2ray1.dozapp.xyz
-- name: 🇺🇸 US-Vmess-005
+      Host: guanwang.awsno.com
+- name: 🇨🇦 CA-Vmess-007
   type: vmess
   server: 104.18.42.163
   port: 443
@@ -61,22 +89,7 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- name: Vmess-006
-  type: vmess
-  server: 104.21.57.84
-  port: 8443
-  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: v2ray1.dozapp.xyz
-  network: ws
-  ws-opts:
-    path: /lMnsZUN4/
-    headers:
-      Host: v2ray1.dozapp.xyz
-- name: Vmess-007
+- name: Vmess-008
   type: vmess
   server: 104.21.7.133
   port: 443
@@ -91,7 +104,22 @@ proxies:
     path: /ws
     headers:
       Host: vmess.lbw666.dpdns.org
-- name: 🇨🇦 CA-Vmess-008
+- name: 🇨🇦 CA-Vmess-009
+  type: vmess
+  server: 104.21.91.53
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: v2ray1.dozapp.xyz
+  network: ws
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: Vmess-010
   type: vmess
   server: 104.27.0.1
   port: 443
@@ -106,27 +134,11 @@ proxies:
     path: /ws
     headers:
       Host: vmess.lbw666.dpdns.org
-- name: 🇨🇳 CN-Vmess-009
+- name: 🇺🇸 US-Vmess-011
   type: vmess
-  server: 106.15.107.224
+  server: 107.150.19.24
   port: 54321
-  uuid: f4587104-415d-468a-b50f-3b9d22d3386d
-  alterId: 0
-  cipher: auto
-  udp: true
-- name: 🇺🇸 US-Vmess-010
-  type: vmess
-  server: 107.172.18.132
-  port: 52080
-  uuid: 2ceddc69-0f1a-44b2-b7b3-fd6674c3fc59
-  alterId: 0
-  cipher: auto
-  udp: true
-- name: Vmess-011
-  type: vmess
-  server: 129.146.143.80
-  port: 48111
-  uuid: d4603cc2-e0ee-4651-83f5-1db5b7168177
+  uuid: 2659ef8a-3456-48f8-95fe-08b82d3f4984
   alterId: 0
   cipher: auto
   udp: true
@@ -143,12 +155,15 @@ proxies:
     path: /cctv13.m3u8
 - name: 🇰🇷 KR-Vmess-013
   type: vmess
-  server: 129.154.61.196
-  port: 800
-  uuid: a915b1d6-cf28-4dc8-e4b4-e09c48c37ec0
+  server: 132.145.80.230
+  port: 80
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
   alterId: 0
   cipher: auto
   udp: true
+  network: ws
+  ws-opts:
+    path: /cctv13.m3u8
 - name: 🇨🇦 CA-Vmess-014
   type: vmess
   server: 134.195.196.211
@@ -157,7 +172,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇨🇦 CA-Vmess-015
+- name: Vmess-015
   type: vmess
   server: 134.195.196.211
   port: 18000
@@ -173,7 +188,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇦🇺 AU-Vmess-017
+- name: Vmess-017
   type: vmess
   server: 134.195.196.211
   port: 18000
@@ -181,7 +196,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇦🇺 AU-Vmess-018
+- name: 🇨🇦 CA-Vmess-018
   type: vmess
   server: 134.195.196.211
   port: 18000
@@ -209,8 +224,28 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
+- name: 🇸🇪 SE-Vmess-021
+  type: vmess
+  server: 138.199.55.230
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇸🇪 SE-Vmess-022
+  type: vmess
+  server: 138.199.55.230
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
   client-fingerprint: chrome
-- name: 🇰🇷 KR-Vmess-021
+- name: 🇰🇷 KR-Vmess-023
   type: vmess
   server: 140.238.2.250
   port: 443
@@ -218,7 +253,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇸🇬 SG-Vmess-022
+- name: 🇺🇸 US-Vmess-024
   type: vmess
   server: 141.193.213.20
   port: 8443
@@ -233,7 +268,7 @@ proxies:
     path: /
     headers:
       Host: matrix.phonicsindia.mobi
-- name: 🇸🇬 SG-Vmess-023
+- name: 🇺🇸 US-Vmess-025
   type: vmess
   server: 141.193.213.21
   port: 8443
@@ -248,7 +283,7 @@ proxies:
     path: /
     headers:
       Host: matrix.phonicsindia.mobi
-- name: 🇺🇸 US-Vmess-024
+- name: 🇺🇸 US-Vmess-026
   type: vmess
   server: 142.202.48.87
   port: 1270
@@ -258,29 +293,9 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇬🇧 GB-Vmess-025
-  type: vmess
-  server: 142.202.51.42
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇬🇧 GB-Vmess-026
-  type: vmess
-  server: 142.202.51.42
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: 🇬🇧 GB-Vmess-027
   type: vmess
-  server: 149.7.16.228
+  server: 142.202.51.42
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -290,6 +305,16 @@ proxies:
   servername: xmfhlpy.com
 - name: 🇬🇧 GB-Vmess-028
   type: vmess
+  server: 142.202.51.42
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇬🇧 GB-Vmess-029
+  type: vmess
   server: 149.7.16.228
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -298,7 +323,18 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇸🇬 SG-Vmess-029
+- name: 🇬🇧 GB-Vmess-030
+  type: vmess
+  server: 149.7.16.228
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 🇸🇬 SG-Vmess-031
   type: vmess
   server: 149.88.107.51
   port: 1270
@@ -308,23 +344,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇸🇬 SG-Vmess-030
-  type: vmess
-  server: 149.88.23.202
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  udp: true
-- name: Vmess-031
-  type: vmess
-  server: 149.88.23.202
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  udp: true
-- name: 🇦🇺 AU-Vmess-032
+- name: 🇸🇬 SG-Vmess-032
   type: vmess
   server: 149.88.23.202
   port: 18000
@@ -334,21 +354,13 @@ proxies:
   udp: true
 - name: 🇸🇬 SG-Vmess-033
   type: vmess
-  server: 149.88.23.207
+  server: 149.88.23.202
   port: 18000
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇦🇺 AU-Vmess-034
-  type: vmess
-  server: 149.88.23.207
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  udp: true
-- name: 🇦🇺 AU-Vmess-035
+- name: 🇸🇬 SG-Vmess-034
   type: vmess
   server: 149.88.23.207
   port: 18000
@@ -356,52 +368,49 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇮🇳 IN-Vmess-036
+- name: Vmess-035
   type: vmess
-  server: 152.67.8.205
-  port: 80
-  uuid: 9db4c708-aef8-4359-821b-38e47990be0d
+  server: 149.88.23.207
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
   udp: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: in-152.67.8.205-0179
-- name: 🇦🇹 AT-Vmess-037
+- name: Vmess-036
   type: vmess
-  server: 154.47.19.225
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  server: 149.88.23.207
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
   udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇦🇹 AT-Vmess-038
+- name: 🇸🇬 SG-Vmess-037
   type: vmess
-  server: 154.47.19.225
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  server: 149.88.23.207
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
   udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇦🇹 AT-Vmess-039
+- name: Vmess-038
   type: vmess
-  server: 154.47.19.225
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  server: 149.88.23.207
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
   udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇦🇹 AT-Vmess-040
+- name: 🇦🇺 AU-Vmess-039
   type: vmess
-  server: 154.47.19.225
+  server: 15.135.210.138
+  port: 8080
+  uuid: 7afb37ac-f83f-40f6-bd78-b22ec23b1b88
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: 🇦🇪 AE-Vmess-040
+  type: vmess
+  server: 151.241.19.44
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -419,8 +428,37 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-  client-fingerprint: chrome
-- name: 🇭🇰 HK-Vmess-042
+- name: 🇦🇹 AT-Vmess-042
+  type: vmess
+  server: 154.47.19.225
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇦🇹 AT-Vmess-043
+  type: vmess
+  server: 154.47.19.225
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: Vmess-044
+  type: vmess
+  server: 154.47.19.225
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇭🇰 HK-Vmess-045
   type: vmess
   server: 156.245.232.239
   port: 35043
@@ -431,7 +469,7 @@ proxies:
   network: ws
   ws-opts:
     path: /
-- name: 🇭🇰 HK-Vmess-043
+- name: 🇭🇰 HK-Vmess-046
   type: vmess
   server: 156.245.232.239
   port: 35043
@@ -442,7 +480,7 @@ proxies:
   network: ws
   ws-opts:
     path: /
-- name: 🇭🇰 HK-Vmess-044
+- name: 🇭🇰 HK-Vmess-047
   type: vmess
   server: 156.245.232.239
   port: 35043
@@ -453,9 +491,7 @@ proxies:
   network: ws
   ws-opts:
     path: /
-    headers:
-      Host: www.pubgmobile.com
-- name: 🇯🇵 JP-Vmess-045
+- name: 🇯🇵 JP-Vmess-048
   type: vmess
   server: 161.33.20.255
   port: 8880
@@ -466,7 +502,22 @@ proxies:
   network: ws
   ws-opts:
     path: /e0856508-d693-450a-a099-455091dc4f25-vm
-- name: 🇫🇷 FR-Vmess-046
+- name: Vmess-049
+  type: vmess
+  server: 162.159.140.245
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: v2ray1.dozapp.xyz
+  network: ws
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 🇫🇷 FR-Vmess-050
   type: vmess
   server: 162.19.82.57
   port: 1270
@@ -476,7 +527,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-047
+- name: 🇺🇸 US-Vmess-051
   type: vmess
   server: 162.251.60.97
   port: 1270
@@ -486,7 +537,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-048
+- name: 🇺🇸 US-Vmess-052
   type: vmess
   server: 162.251.61.46
   port: 1270
@@ -496,7 +547,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-049
+- name: 🇺🇸 US-Vmess-053
   type: vmess
   server: 162.251.62.31
   port: 1270
@@ -506,7 +557,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-050
+- name: 🇺🇸 US-Vmess-054
   type: vmess
   server: 162.251.62.35
   port: 1270
@@ -516,7 +567,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-051
+- name: 🇺🇸 US-Vmess-055
   type: vmess
   server: 162.251.62.35
   port: 1270
@@ -527,7 +578,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   client-fingerprint: chrome
-- name: 🇺🇸 US-Vmess-052
+- name: 🇺🇸 US-Vmess-056
   type: vmess
   server: 162.251.62.42
   port: 1270
@@ -537,7 +588,8 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-053
+  client-fingerprint: chrome
+- name: 🇺🇸 US-Vmess-057
   type: vmess
   server: 162.251.62.44
   port: 1270
@@ -547,7 +599,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-054
+- name: 🇺🇸 US-Vmess-058
   type: vmess
   server: 167.88.63.37
   port: 1270
@@ -557,9 +609,9 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-055
+- name: 🇺🇸 US-Vmess-059
   type: vmess
-  server: 167.88.63.37
+  server: 167.88.63.39
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -567,9 +619,9 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-056
+- name: 🇺🇸 US-Vmess-060
   type: vmess
-  server: 167.88.63.99
+  server: 167.88.63.39
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -577,7 +629,17 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇯🇵 JP-Vmess-057
+- name: 🇺🇸 US-Vmess-061
+  type: vmess
+  server: 167.88.63.47
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇯🇵 JP-Vmess-062
   type: vmess
   server: 168.110.63.247
   port: 8081
@@ -590,7 +652,7 @@ proxies:
     path: /vless
     headers:
       Host: 168.110.63.247
-- name: 🇯🇵 JP-Vmess-058
+- name: Vmess-063
   type: vmess
   server: 168.138.43.75
   port: 80
@@ -603,7 +665,7 @@ proxies:
     path: /cctv13.m3u8
     headers:
       Host: 168.138.43.75
-- name: 🇺🇸 US-Vmess-059
+- name: 🇺🇸 US-Vmess-064
   type: vmess
   server: 169.197.142.22
   port: 18000
@@ -611,7 +673,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇦🇺 AU-Vmess-060
+- name: Vmess-065
   type: vmess
   server: 169.197.142.22
   port: 18000
@@ -619,7 +681,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: Vmess-061
+- name: 🇺🇸 US-Vmess-066
   type: vmess
   server: 169.197.142.22
   port: 18000
@@ -627,15 +689,15 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: Vmess-062
+- name: Vmess-067
   type: vmess
   server: 169.197.142.22
   port: 18000
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
-  cipher: auto
+  cipher: "none"
   udp: true
-- name: 🇺🇸 US-Vmess-063
+- name: 🇺🇸 US-Vmess-068
   type: vmess
   server: 169.197.142.68
   port: 1270
@@ -645,18 +707,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇨🇱 CL-Vmess-064
-  type: vmess
-  server: 170.239.86.176
-  port: 40708
-  uuid: 53005ac8-eed1-4e32-8183-7152e099877a
-  alterId: 0
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /arki?ed=2048
-- name: 🇺🇸 US-Vmess-065
+- name: 🇺🇸 US-Vmess-069
   type: vmess
   server: 172.111.36.123
   port: 1270
@@ -666,7 +717,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-066
+- name: 🇺🇸 US-Vmess-070
   type: vmess
   server: 172.111.36.126
   port: 1270
@@ -676,7 +727,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-067
+- name: 🇺🇸 US-Vmess-071
   type: vmess
   server: 172.111.36.137
   port: 1270
@@ -686,7 +737,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-068
+- name: 🇺🇸 US-Vmess-072
   type: vmess
   server: 172.111.36.147
   port: 1270
@@ -696,49 +747,9 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-069
-  type: vmess
-  server: 172.111.36.244
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-070
-  type: vmess
-  server: 172.111.36.244
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-071
-  type: vmess
-  server: 172.111.36.253
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-072
-  type: vmess
-  server: 172.111.38.246
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: 🇺🇸 US-Vmess-073
   type: vmess
-  server: 172.111.38.246
+  server: 172.111.36.244
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -748,21 +759,35 @@ proxies:
   servername: xmfhlpy.com
 - name: 🇺🇸 US-Vmess-074
   type: vmess
-  server: 172.245.106.236
-  port: 23567
-  uuid: 94b804fa-f7f0-4105-9544-ec667c876bee
+  server: 172.111.36.253
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   udp: true
+  tls: true
+  servername: xmfhlpy.com
 - name: 🇺🇸 US-Vmess-075
   type: vmess
-  server: 172.245.106.236
-  port: 52080
-  uuid: 069b590d-895b-4707-bf71-7c204c3f6e77
+  server: 172.111.38.246
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇨🇦 CA-Vmess-076
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇺🇸 US-Vmess-076
+  type: vmess
+  server: 172.111.38.246
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇨🇦 CA-Vmess-077
   type: vmess
   server: 172.64.145.93
   port: 443
@@ -777,86 +802,9 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- name: 🇨🇦 CA-Vmess-077
-  type: vmess
-  server: 172.64.229.21
-  port: 443
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: vmess.lbw666.dpdns.org
-  alpn:
-  - "null"
-  network: ws
-  ws-opts:
-    path: /ws?ed=2048
-    headers:
-      Host: vmess.lbw666.dpdns.org
 - name: Vmess-078
   type: vmess
-  server: 172.64.229.21
-  port: 443
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: vmess.lbw666.dpdns.org
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: vmess.lbw666.dpdns.org
-- name: Vmess-079
-  type: vmess
-  server: 172.66.203.67
-  port: 443
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: vmess.lbw666.dpdns.org
-  network: ws
-  ws-opts:
-    path: /ws?ed=2048
-    headers:
-      Host: vmess.lbw666.dpdns.org
-- name: Vmess-080
-  type: vmess
-  server: 172.67.152.183
-  port: 443
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: vmess.lbw666.dpdns.org
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: vmess.lbw666.dpdns.org
-- name: Vmess-081
-  type: vmess
-  server: 172.67.152.183
-  port: 443
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: vmess.lbw666.dpdns.org
-  network: ws
-  ws-opts:
-    path: /ws?ed=2048
-    headers:
-      Host: vmess.lbw666.dpdns.org
-- name: Vmess-082
-  type: vmess
-  server: 172.67.161.144
+  server: 172.64.155.209
   port: 8443
   uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
   alterId: 0
@@ -869,7 +817,159 @@ proxies:
     path: /lMnsZUN4/
     headers:
       Host: v2ray1.dozapp.xyz
-- name: 🇫🇷 FR-Vmess-083
+- name: Vmess-079
+  type: vmess
+  server: 172.64.229.21
+  port: 443
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🇺🇸 US-Vmess-080
+  type: vmess
+  server: 172.64.229.21
+  port: 443
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  network: ws
+  ws-opts:
+    path: /ws?ed=2048
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🇺🇸 US-Vmess-081
+  type: vmess
+  server: 172.64.80.1
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: v2ray1.dozapp.xyz
+  network: ws
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: Vmess-082
+  type: vmess
+  server: 172.66.203.67
+  port: 443
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: Vmess-083
+  type: vmess
+  server: 172.66.203.67
+  port: 443
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws?ed=2048
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: Vmess-084
+  type: vmess
+  server: 172.67.152.183
+  port: 443
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: vmess.lbw666.dpdns.org
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🇨🇦 CA-Vmess-085
+  type: vmess
+  server: 172.67.153.127
+  port: 443
+  uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: www.windowsmsidownloads.com
+  network: ws
+  ws-opts:
+    path: /truth
+    headers:
+      Host: www.windowsmsidownloads.com
+- name: Vmess-086
+  type: vmess
+  server: 172.67.167.78
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: v2ray1.dozapp.xyz
+  network: ws
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 🇺🇸 US-Vmess-087
+  type: vmess
+  server: 172.67.190.164
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+- name: Vmess-088
+  type: vmess
+  server: 172.67.190.164
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: guanwang.awsno.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+- name: 🇫🇷 FR-Vmess-089
   type: vmess
   server: 172.99.189.239
   port: 1270
@@ -879,7 +979,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇫🇷 FR-Vmess-084
+- name: 🇫🇷 FR-Vmess-090
   type: vmess
   server: 172.99.189.239
   port: 1270
@@ -889,7 +989,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇩🇪 DE-Vmess-085
+- name: 🇬🇧 GB-Vmess-091
   type: vmess
   server: 178.105.180.142
   port: 4443
@@ -897,7 +997,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇩🇪 DE-Vmess-086
+- name: 🇩🇪 DE-Vmess-092
   type: vmess
   server: 185.177.229.95
   port: 1270
@@ -907,7 +1007,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇫🇮 FI-Vmess-087
+- name: 🇫🇮 FI-Vmess-093
   type: vmess
   server: 185.212.149.7
   port: 2053
@@ -915,7 +1015,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇫🇮 FI-Vmess-088
+- name: 🇫🇮 FI-Vmess-094
   type: vmess
   server: 185.212.149.7
   port: 52080
@@ -923,7 +1023,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇫🇮 FI-Vmess-089
+- name: 🇫🇮 FI-Vmess-095
   type: vmess
   server: 185.212.149.7
   port: 52080
@@ -931,7 +1031,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇨🇭 CH-Vmess-090
+- name: 🇨🇭 CH-Vmess-096
   type: vmess
   server: 186.190.215.4
   port: 1270
@@ -941,7 +1041,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇨🇦 CA-Vmess-091
+- name: 🇨🇦 CA-Vmess-097
   type: vmess
   server: 188.114.96.1
   port: 443
@@ -956,7 +1056,22 @@ proxies:
     path: /truth
     headers:
       Host: www.windowsmsidownloads.com
-- name: 🇺🇸 US-Vmess-092
+- name: 🇨🇦 CA-Vmess-098
+  type: vmess
+  server: 188.114.96.2
+  port: 443
+  uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: www.windowsmsidownloads.com
+  network: ws
+  ws-opts:
+    path: /truth
+    headers:
+      Host: www.windowsmsidownloads.com
+- name: 🇺🇸 US-Vmess-099
   type: vmess
   server: 188.114.97.3
   port: 8443
@@ -971,87 +1086,9 @@ proxies:
     path: /lMnsZUN4/
     headers:
       Host: v2ray1.dozapp.xyz
-- name: 🇺🇸 US-Vmess-093
-  type: vmess
-  server: 188.114.97.6
-  port: 8443
-  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: v2ray1.dozapp.xyz
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  network: ws
-  ws-opts:
-    path: /lMnsZUN4/
-    headers:
-      Host: v2ray1.dozapp.xyz
-- name: 🇳🇱 NL-Vmess-094
+- name: 🇳🇱 NL-Vmess-100
   type: vmess
   server: 188.166.81.135
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇳🇱 NL-Vmess-095
-  type: vmess
-  server: 188.166.81.135
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇩🇪 DE-Vmess-096
-  type: vmess
-  server: 193.108.117.61
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇩🇪 DE-Vmess-097
-  type: vmess
-  server: 193.108.119.87
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇩🇪 DE-Vmess-098
-  type: vmess
-  server: 193.108.119.87
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇳🇱 NL-Vmess-099
-  type: vmess
-  server: 209.38.42.238
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇪🇺 EU-Vmess-100
-  type: vmess
-  server: 209.38.42.238
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -1061,6 +1098,55 @@ proxies:
   servername: xmfhlpy.com
 - name: 🇳🇱 NL-Vmess-101
   type: vmess
+  server: 188.166.81.135
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇩🇪 DE-Vmess-102
+  type: vmess
+  server: 193.108.117.61
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 🇩🇪 DE-Vmess-103
+  type: vmess
+  server: 193.108.119.87
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇩🇪 DE-Vmess-104
+  type: vmess
+  server: 193.108.119.87
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: Vmess-105
+  type: vmess
+  server: 195.133.135.238
+  port: 10086
+  uuid: b831381d-6324-4d53-ad4f-8cda48b30811
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: 🇳🇱 NL-Vmess-106
+  type: vmess
   server: 209.38.42.238
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -1069,7 +1155,17 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-102
+- name: 🇳🇱 NL-Vmess-107
+  type: vmess
+  server: 209.38.42.238
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇺🇸 US-Vmess-108
   type: vmess
   server: 216.106.182.225
   port: 1270
@@ -1079,7 +1175,17 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-103
+- name: 🇺🇸 US-Vmess-109
+  type: vmess
+  server: 216.106.182.225
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇺🇸 US-Vmess-110
   type: vmess
   server: 23.150.152.65
   port: 1270
@@ -1089,17 +1195,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇫🇷 FR-Vmess-104
-  type: vmess
-  server: 23.162.152.127
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇫🇷 FR-Vmess-105
+- name: 🇫🇷 FR-Vmess-111
   type: vmess
   server: 23.162.152.127
   port: 1270
@@ -1110,7 +1206,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   client-fingerprint: chrome
-- name: 🇨🇦 CA-Vmess-106
+- name: 🇨🇦 CA-Vmess-112
   type: vmess
   server: 23.162.200.198
   port: 18000
@@ -1118,7 +1214,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: Vmess-107
+- name: Vmess-113
   type: vmess
   server: 23.162.200.198
   port: 18000
@@ -1126,7 +1222,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇦🇺 AU-Vmess-108
+- name: Vmess-114
   type: vmess
   server: 23.162.200.198
   port: 18000
@@ -1134,15 +1230,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇦🇺 AU-Vmess-109
-  type: vmess
-  server: 23.162.200.198
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  udp: true
-- name: 🇺🇸 US-Vmess-110
+- name: 🇺🇸 US-Vmess-115
   type: vmess
   server: 38.107.226.5
   port: 1270
@@ -1152,7 +1240,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-111
+- name: 🇺🇸 US-Vmess-116
   type: vmess
   server: 38.107.226.5
   port: 1270
@@ -1162,30 +1250,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-112
-  type: vmess
-  server: 38.107.226.5
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇰🇿 KZ-Vmess-113
-  type: vmess
-  server: 38.107.234.57
-  port: 80
-  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-  alterId: 0
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /vmess/
-    headers:
-      Host: 38.107.234.57
-- name: 🇺🇸 US-Vmess-114
+- name: 🇺🇸 US-Vmess-117
   type: vmess
   server: 38.110.1.246
   port: 18000
@@ -1193,31 +1258,15 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇦🇺 AU-Vmess-115
+- name: Vmess-118
   type: vmess
   server: 38.110.1.246
   port: 18000
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
-  cipher: auto
+  cipher: "none"
   udp: true
-- name: 🇦🇺 AU-Vmess-116
-  type: vmess
-  server: 38.110.1.246
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  udp: true
-- name: Vmess-117
-  type: vmess
-  server: 38.110.1.246
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  udp: true
-- name: 🇺🇸 US-Vmess-118
+- name: 🇺🇸 US-Vmess-119
   type: vmess
   server: 38.128.66.212
   port: 1270
@@ -1227,7 +1276,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-119
+- name: 🇺🇸 US-Vmess-120
   type: vmess
   server: 38.128.66.241
   port: 1270
@@ -1237,7 +1286,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-120
+- name: 🇺🇸 US-Vmess-121
   type: vmess
   server: 38.128.66.249
   port: 1270
@@ -1247,7 +1296,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-121
+- name: 🇺🇸 US-Vmess-122
   type: vmess
   server: 38.143.66.142
   port: 1270
@@ -1257,7 +1306,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-122
+- name: 🇺🇸 US-Vmess-123
   type: vmess
   server: 38.22.17.197
   port: 1270
@@ -1267,7 +1316,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-123
+- name: 🇺🇸 US-Vmess-124
   type: vmess
   server: 38.22.17.251
   port: 1270
@@ -1277,7 +1326,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-124
+- name: 🇺🇸 US-Vmess-125
   type: vmess
   server: 38.22.17.64
   port: 1270
@@ -1287,7 +1336,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-125
+- name: 🇺🇸 US-Vmess-126
   type: vmess
   server: 38.22.17.89
   port: 1270
@@ -1297,7 +1346,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇲🇽 MX-Vmess-126
+- name: 🇲🇽 MX-Vmess-127
   type: vmess
   server: 38.60.224.173
   port: 32153
@@ -1305,16 +1354,6 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇺🇸 US-Vmess-127
-  type: vmess
-  server: 38.64.138.135
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: 🇺🇸 US-Vmess-128
   type: vmess
   server: 38.64.138.135
@@ -1367,7 +1406,7 @@ proxies:
   servername: xmfhlpy.com
 - name: 🇺🇸 US-Vmess-133
   type: vmess
-  server: 38.91.100.69
+  server: 38.91.106.159
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -1377,7 +1416,7 @@ proxies:
   servername: xmfhlpy.com
 - name: 🇺🇸 US-Vmess-134
   type: vmess
-  server: 38.91.106.159
+  server: 38.91.106.182
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -1387,7 +1426,7 @@ proxies:
   servername: xmfhlpy.com
 - name: 🇺🇸 US-Vmess-135
   type: vmess
-  server: 38.91.106.182
+  server: 38.91.107.188
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -1397,15 +1436,13 @@ proxies:
   servername: xmfhlpy.com
 - name: 🇺🇸 US-Vmess-136
   type: vmess
-  server: 38.91.107.188
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  server: 38.91.107.49
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: auto
   udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-137
+- name: Vmess-137
   type: vmess
   server: 38.91.107.49
   port: 18000
@@ -1421,7 +1458,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇦🇺 AU-Vmess-139
+- name: 🇺🇸 US-Vmess-139
   type: vmess
   server: 38.91.107.49
   port: 18000
@@ -1429,7 +1466,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇦🇺 AU-Vmess-140
+- name: Vmess-140
   type: vmess
   server: 38.91.107.49
   port: 18000
@@ -1437,15 +1474,36 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇦🇺 AU-Vmess-141
+- name: Vmess-141
   type: vmess
   server: 38.91.107.49
   port: 18000
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
-  cipher: auto
+  cipher: "none"
   udp: true
 - name: 🇺🇸 US-Vmess-142
+  type: vmess
+  server: 38.91.107.57
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇺🇸 US-Vmess-143
+  type: vmess
+  server: 38.91.107.57
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 🇺🇸 US-Vmess-144
   type: vmess
   server: 38.91.107.84
   port: 1270
@@ -1455,18 +1513,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇨🇳 CN-Vmess-143
-  type: vmess
-  server: 39.108.113.127
-  port: 10086
-  uuid: ce4d0652-11f8-4531-9c59-98ceaef8fd86
-  alterId: 0
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /
-- name: 🇰🇿 KZ-Vmess-144
+- name: 🇰🇿 KZ-Vmess-145
   type: vmess
   server: 3h-kazakhstan1.09vpn.com
   port: 80
@@ -1477,7 +1524,9 @@ proxies:
   network: ws
   ws-opts:
     path: /vmess/
-- name: 🇫🇷 FR-Vmess-145
+    headers:
+      Host: 3h-kazakhstan1.09vpn.com
+- name: 🇫🇷 FR-Vmess-146
   type: vmess
   server: 46.105.222.153
   port: 1270
@@ -1487,7 +1536,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇫🇷 FR-Vmess-146
+- name: 🇫🇷 FR-Vmess-147
   type: vmess
   server: 46.105.222.155
   port: 1270
@@ -1497,19 +1546,9 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇫🇷 FR-Vmess-147
-  type: vmess
-  server: 46.105.222.156
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: 🇫🇷 FR-Vmess-148
   type: vmess
-  server: 46.105.222.157
+  server: 46.105.222.156
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -1527,7 +1566,49 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: Vmess-150
+- name: 🇫🇷 FR-Vmess-150
+  type: vmess
+  server: 46.105.222.157
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇭🇰 HK-Vmess-151
+  type: vmess
+  server: 47.244.120.197
+  port: 44867
+  uuid: 845e6b08-2919-4290-ade0-5dc7dcea59ca
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /arki
+    headers:
+      Host: 47.244.120.197
+- name: 🇲🇾 MY-Vmess-152
+  type: vmess
+  server: 47.250.135.244
+  port: 10000
+  uuid: aedc66b8-99d7-4a21-8310-61870e7f870d
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: 🇬🇧 GB-Vmess-153
+  type: vmess
+  server: 57.129.132.223
+  port: 80
+  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /vmess/
+- name: Vmess-154
   type: vmess
   server: 57.129.132.223
   port: 80
@@ -1540,49 +1621,9 @@ proxies:
     path: /vmess/
     headers:
       Host: google.com
-- name: 🇸🇪 SE-Vmess-151
+- name: 🇸🇪 SE-Vmess-155
   type: vmess
   server: 62.93.166.184
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇸🇪 SE-Vmess-152
-  type: vmess
-  server: 62.93.166.184
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇸🇪 SE-Vmess-153
-  type: vmess
-  server: 62.93.166.184
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-154
-  type: vmess
-  server: 66.163.125.149
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 🇺🇸 US-Vmess-155
-  type: vmess
-  server: 66.163.125.51
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -1592,7 +1633,7 @@ proxies:
   servername: xmfhlpy.com
 - name: 🇺🇸 US-Vmess-156
   type: vmess
-  server: 67.220.74.197
+  server: 66.163.125.149
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -1602,6 +1643,36 @@ proxies:
   servername: xmfhlpy.com
 - name: 🇺🇸 US-Vmess-157
   type: vmess
+  server: 66.163.125.51
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇺🇸 US-Vmess-158
+  type: vmess
+  server: 67.220.74.188
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇺🇸 US-Vmess-159
+  type: vmess
+  server: 67.220.74.197
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: 🇺🇸 US-Vmess-160
+  type: vmess
   server: 67.220.74.250
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -1610,47 +1681,39 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇦🇺 AU-Vmess-158
+- name: Vmess-161
   type: vmess
   server: 67.220.85.46
   port: 18000
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: aes-128-gcm
-  udp: true
-- name: 🇦🇺 AU-Vmess-159
-  type: vmess
-  server: 67.220.85.46
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: aes-128-gcm
-  udp: true
-- name: 🇺🇸 US-Vmess-160
-  type: vmess
-  server: 67.220.85.46
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  udp: true
-- name: 🇦🇺 AU-Vmess-161
-  type: vmess
-  server: 67.220.85.46
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
   udp: true
 - name: Vmess-162
   type: vmess
-  server: 67.220.95.3
+  server: 67.220.85.46
   port: 18000
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
   cipher: aes-128-gcm
   udp: true
-- name: Vmess-163
+- name: 🇺🇸 US-Vmess-163
+  type: vmess
+  server: 67.220.85.46
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: Vmess-164
+  type: vmess
+  server: 67.220.85.46
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: Vmess-165
   type: vmess
   server: 67.220.95.3
   port: 18000
@@ -1658,7 +1721,15 @@ proxies:
   alterId: 0
   cipher: aes-128-gcm
   udp: true
-- name: 🇺🇸 US-Vmess-164
+- name: Vmess-166
+  type: vmess
+  server: 67.220.95.3
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: aes-128-gcm
+  udp: true
+- name: 🇺🇸 US-Vmess-167
   type: vmess
   server: 67.220.95.3
   port: 18000
@@ -1666,7 +1737,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇦🇺 AU-Vmess-165
+- name: Vmess-168
   type: vmess
   server: 67.220.95.3
   port: 18000
@@ -1674,7 +1745,23 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇺🇸 US-Vmess-166
+- name: Vmess-169
+  type: vmess
+  server: 67.220.95.3
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: Vmess-170
+  type: vmess
+  server: 67.220.95.3
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: 🇺🇸 US-Vmess-171
   type: vmess
   server: 67.220.95.49
   port: 1270
@@ -1684,7 +1771,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇫🇷 FR-Vmess-167
+- name: 🇫🇷 FR-Vmess-172
   type: vmess
   server: 79.137.99.183
   port: 1270
@@ -1694,7 +1781,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇸🇬 SG-Vmess-168
+- name: 🇸🇬 SG-Vmess-173
   type: vmess
   server: 8.222.172.146
   port: 54327
@@ -1705,9 +1792,7 @@ proxies:
   network: ws
   ws-opts:
     path: /pages
-    headers:
-      Host: 8.222.172.146
-- name: 🇺🇸 US-Vmess-169
+- name: 🇺🇸 US-Vmess-174
   type: vmess
   server: 84.17.41.2
   port: 18000
@@ -1715,7 +1800,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇦🇺 AU-Vmess-170
+- name: Vmess-175
   type: vmess
   server: 84.17.41.2
   port: 18000
@@ -1723,7 +1808,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇦🇺 AU-Vmess-171
+- name: Vmess-176
   type: vmess
   server: 84.17.41.2
   port: 18000
@@ -1731,7 +1816,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇦🇺 AU-Vmess-172
+- name: Vmess-177
   type: vmess
   server: 84.17.41.2
   port: 18000
@@ -1739,7 +1824,7 @@ proxies:
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇩🇪 DE-Vmess-173
+- name: 🇩🇪 DE-Vmess-178
   type: vmess
   server: 91.107.169.224
   port: 80
@@ -1753,7 +1838,7 @@ proxies:
     v2ray-http-upgrade: true
     headers:
       Host: google.whatsapp.snapp.torob.basalam.dns-look.space.
-- name: 🇫🇷 FR-Vmess-174
+- name: 🇫🇷 FR-Vmess-179
   type: vmess
   server: 91.134.35.72
   port: 1270
@@ -1763,19 +1848,22 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: 🇩🇪 DE-Vmess-175
+- name: 🇺🇸 US-Vmess-180
   type: vmess
-  server: avgobeat.org
+  server: US032012.westmgreen.com
   port: 443
-  uuid: ee716238-0808-4db5-a6be-145dab475114
+  uuid: 1f371cc0-5ff1-484b-a79b-aa76feb7de77
   alterId: 0
   cipher: auto
   udp: true
   tls: true
+  servername: US032012.westmgreen.com
   network: ws
   ws-opts:
-    path: /linkvws
-- name: Vmess-176
+    path: /wes
+    headers:
+      Host: US032012.westmgreen.com
+- name: 🇺🇸 US-Vmess-181
   type: vmess
   server: avgobeat.org
   port: 443
@@ -1790,7 +1878,7 @@ proxies:
     path: /linkvws
     headers:
       Host: avgobeat.org
-- name: 🇨🇦 CA-Vmess-177
+- name: Vmess-182
   type: vmess
   server: cf.0sm.com
   port: 443
@@ -1805,22 +1893,7 @@ proxies:
     path: /ws
     headers:
       Host: vmess.lbw666.dpdns.org
-- name: 🇨🇦 CA-Vmess-178
-  type: vmess
-  server: cf.877771.xyz
-  port: 443
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: vmess.lbw666.dpdns.org
-  network: ws
-  ws-opts:
-    path: /ws?ed=2048
-    headers:
-      Host: vmess.lbw666.dpdns.org
-- name: 🇺🇸 US-Vmess-179
+- name: Vmess-183
   type: vmess
   server: guanwang.awsno.com
   port: 443
@@ -1835,43 +1908,25 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- name: 🇯🇵 JP-Vmess-180
+- name: 🇸🇬 SG-Vmess-184
   type: vmess
-  server: iu49q4j-g04.jp02-e3-vm0.entry.fr0528.art
-  port: 11776
-  uuid: d687b024-a5cf-3433-8d06-1c99e2e28821
-  alterId: 1
-  cipher: auto
-  udp: true
-- name: 🇳🇱 NL-Vmess-181
-  type: vmess
-  server: leviko-nl5029.shopingggg.ir
+  server: jinx-production-8594e80b.up.railway.app
   port: 443
-  uuid: 598395e6-f4e3-46fa-ba85-0a8e48c9d677
+  uuid: 6ab4f509-c0f0-4bfb-b76e-1aa9de6c4ede
   alterId: 0
   cipher: auto
   udp: true
   tls: true
-  servername: cg1c13.waimaojd.com
+  servername: jinx-production-8594e80b.up.railway.app
+  client-fingerprint: edge
+  alpn:
+  - http/1.1
   network: ws
   ws-opts:
-    path: /api/v1/graphql
+    path: /gw/6f4927ab-3bdf-43a4-8d87-78976bdcc378?ed=2560
     headers:
-      Host: cg1c13.waimaojd.com
-- name: 🇭🇰 HK-Vmess-182
-  type: vmess
-  server: m.cnmjin.net
-  port: 16622
-  uuid: b49af8c9-0cf1-4212-8ed8-35b70d9f2cf4
-  alterId: 0
-  cipher: auto
-  udp: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: 3416cbe57b7c52733721859d4e23be39.mobgslb.tbcache.com
-- name: 🇸🇬 SG-Vmess-183
+      Host: jinx-production-8594e80b.up.railway.app
+- name: 🇺🇸 US-Vmess-185
   type: vmess
   server: news.zoom.us
   port: 8443
@@ -1886,37 +1941,39 @@ proxies:
     path: /
     headers:
       Host: matrix.phonicsindia.mobi
-- name: 🇸🇬 SG-Vmess-184
+- name: Vmess-186
   type: vmess
-  server: nsg1.anyco.vip
-  port: 443
-  uuid: 3811b24a-e41a-46ee-b477-a98209be07b1
+  server: pishambaku.hormozmobile10.ir
+  port: 47448
+  uuid: 0f8e3c1e-3a2e-4d70-ab4c-528f856ca6d4
   alterId: 0
   cipher: auto
   udp: true
-  tls: true
-  servername: nsg1.anyco.vip
-- name: Vmess-185
+- name: 🇮🇷 IR-Vmess-187
   type: vmess
   server: pishambaku.hormozmobile10.ir
   port: 61409
-  uuid: 075f34a6-eca1-4086-be97-796d112eef47
+  uuid: 163f11c8-b204-4c29-93eb-7148d7022a83
   alterId: 0
   cipher: auto
   udp: true
-- name: 🇸🇬 SG-Vmess-186
+- name: 🇮🇷 IR-Vmess-188
   type: vmess
-  server: sg-vm.5577472.xyz
-  port: 443
-  uuid: 367d1b1c-65b0-4b6c-a969-6eabc66e5824
+  server: sevira.helpower.ir
+  port: 31210
+  uuid: 987939f3-7e22-45a9-9cea-9f59b30aae0c
   alterId: 0
   cipher: auto
   udp: true
   tls: true
+  servername: sevira.helpower.ir
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
   network: ws
   ws-opts:
-    path: /vmess-argo
-- name: 🇸🇬 SG-Vmess-187
+    path: /spvm
+- name: Vmess-189
   type: vmess
   server: sg-vm.5577472.xyz
   port: 443
@@ -1929,7 +1986,65 @@ proxies:
   network: ws
   ws-opts:
     path: /vmess-argo
-- name: 🇺🇸 US-Vmess-188
+    headers:
+      Host: sg-vm.5577472.xyz
+- name: 🇨🇦 CA-Vmess-190
+  type: vmess
+  server: sg-vm.5577472.xyz
+  port: 443
+  uuid: 367d1b1c-65b0-4b6c-a969-6eabc66e5824
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: sg-vm.5577472.xyz
+  network: ws
+  ws-opts:
+    path: /vmess-argo?ed=2560
+    headers:
+      Host: sg-vm.5577472.xyz
+- name: Vmess-191
+  type: vmess
+  server: ww11.levikogjgfdd.ir
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: 🇸🇬 SG-Vmess-192
+  type: vmess
+  server: ww11.levikogjgfdd.ir
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  udp: true
+- name: 🇨🇦 CA-Vmess-193
+  type: vmess
+  server: www.chatgpt.com
+  port: 8080
+  uuid: 8733f945-6152-4c35-a835-e6576070f4c2
+  alterId: 0
+  cipher: auto
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: www.chatgpt.com.1.melodifypath.info
+- name: 🇨🇦 CA-Vmess-194
+  type: vmess
+  server: www.gptcloudai.com
+  port: 443
+  uuid: e70a5b70-f63c-4450-af8b-94990cdf80c0
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  network: ws
+  ws-opts:
+    path: /truth
+- name: Vmess-195
   type: vmess
   server: www.shopify.com
   port: 443
@@ -1944,18 +2059,19 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- name: Vmess-189
+- name: 🇩🇪 DE-Vmess-196
   type: vmess
-  server: www.windowssearchtools.com
-  port: 443
-  uuid: ba1116e2-8c2f-4e3d-8e50-c954360cf970
+  server: x4.topspeedarash.com
+  port: 42188
+  uuid: 71de2c01-72b3-41c2-ac0c-2bf40d0a615d
   alterId: 0
   cipher: auto
   udp: true
-  tls: true
-  servername: www.windowssearchtools.com
-  network: ws
-  ws-opts:
-    path: /truth
-    headers:
-      Host: www.windowssearchtools.com
+- name: 🇩🇪 DE-Vmess-197
+  type: vmess
+  server: x4.topspeedarash.com
+  port: 42188
+  uuid: a3d4ac0d-bd84-4503-91ca-407c0a27c385
+  alterId: 0
+  cipher: auto
+  udp: true
