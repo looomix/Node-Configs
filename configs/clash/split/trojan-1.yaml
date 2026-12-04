@@ -1,29 +1,6 @@
-# trojan 第 1 片，35 个节点，可作为 proxy-provider
+# trojan 第 1 片，43 个节点，可作为 proxy-provider
 proxies:
 - name: Trojan-001
-  type: trojan
-  server: 104.17.3.81
-  port: 443
-  password: 479a026c-03d0-4bd7-895b-146fc645cc58
-  udp: true
-  tls: true
-  servername: do3.srpcom.cloud
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /trojanws
-    headers:
-      Host: do3.srpcom.cloud
-- name: Trojan-002
-  type: trojan
-  server: 104.18.35.86
-  port: 2096
-  password: "123456"
-  udp: true
-  tls: true
-  servername: 321dfbc6.uir-9i6.pages.dev
-  skip-cert-verify: true
-- name: Trojan-003
   type: trojan
   server: 104.25.239.113
   port: 2053
@@ -34,7 +11,7 @@ proxies:
   network: ws
   ws-opts:
     path: /
-- name: 🇺🇸 US-Trojan-004
+- name: 🇺🇸 US-Trojan-002
   type: trojan
   server: 12.217.32.106
   port: 443
@@ -42,7 +19,8 @@ proxies:
   udp: true
   tls: true
   servername: a7x2a06a22.boredgamings.xyz
-- name: Trojan-005
+  skip-cert-verify: true
+- name: Trojan-003
   type: trojan
   server: 144.31.252.100
   port: 8443
@@ -55,107 +33,27 @@ proxies:
     path: /
     headers:
       Host: api.85s.me
-- name: Trojan-006
+- name: Trojan-004
   type: trojan
-  server: 167.82.76.7
+  server: 151.101.110.219
   port: 443
-  password: MiTiVPN
+  password: Mitivpn
   udp: true
   tls: true
-  servername: ssl.fastly.com
+  servername: global.fastly.com
+  client-fingerprint: chrome
   alpn:
   - http/1.1
   network: ws
   ws-opts:
-    path: /---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/NLSs---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN
+    path: /de
     headers:
-      Host: mitivpn---ss--s---mitivpn-33.global.ssl.fastly.net
-- name: Trojan-007
+      Host: 3-mitivpn.global.ssl.fastly.net
+- name: Trojan-005
   type: trojan
-  server: 169.197.140.214
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  udp: true
-  tls: true
-  servername: courses.discoverfreshgraduatejobsstartyourprofessionaljourney.com
-- name: Trojan-008
-  type: trojan
-  server: 170.101.101.53
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  udp: true
-  tls: true
-  servername: www.explorecreativejobsandenhanceyourcareerportfolio.com
-  client-fingerprint: chrome
-- name: Trojan-009
-  type: trojan
-  server: 216.152.147.152
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  udp: true
-  tls: true
-  servername: learn.connectingpeoplewithgreatjobs.com
-- name: Trojan-010
-  type: trojan
-  server: 216.152.147.74
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  udp: true
-  tls: true
-  servername: api.connectingpeoplewithgreatjobs.com
-- name: Trojan-011
-  type: trojan
-  server: 216.152.147.79
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  udp: true
-  tls: true
-  servername: blog.connectingpeoplewithgreatjobs.com
-- name: Trojan-012
-  type: trojan
-  server: 216.238.80.100
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  udp: true
-  tls: true
-  servername: connectwithtopemployersandfindidealjobs.com
-  client-fingerprint: chrome
-- name: 🇲🇾 MY-Trojan-013
-  type: trojan
-  server: 47.250.84.25
-  port: 443
-  password: 5931134d1cde66bf83a54acdfebe7ab2
-  udp: true
-  tls: true
-- name: Trojan-014
-  type: trojan
-  server: 66.163.127.155
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  udp: true
-  tls: true
-  servername: indyourperfectremotetechjobfromthecomfortofhome.com
-- name: Trojan-015
-  type: trojan
-  server: 66.163.127.215
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  udp: true
-  tls: true
-  servername: courses.indyourperfectremotetechjobfromthecomfortofhome.com
-- name: Trojan-016
-  type: trojan
-  server: 66.163.127.225
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  udp: true
-  tls: true
-  servername: cdn.indyourperfectremotetechjobfromthecomfortofhome.com
-- name: 🇨🇿 CZ-Trojan-017
-  type: trojan
-  server: 95.85.229.250
+  server: 153.52.153.2
   port: 2084
-  password: fBj_nEmjy8qYNvzzb2LGwY7yyCUjmYdQ
+  password: 9Dt_xYoKx_1Bqs0NFwCh503WH37kA9Wy
   udp: true
   tls: true
   servername: login.vk.com
@@ -166,7 +64,161 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: grpc-health-check
-- name: Trojan-018
+- name: Trojan-006
+  type: trojan
+  server: 169.197.140.214
+  port: 443
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+  udp: true
+  tls: true
+  servername: courses.discoverfreshgraduatejobsstartyourprofessionaljourney.com
+- name: Trojan-007
+  type: trojan
+  server: 170.101.101.53
+  port: 443
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+  udp: true
+  tls: true
+  servername: www.explorecreativejobsandenhanceyourcareerportfolio.com
+  client-fingerprint: chrome
+- name: 🇸🇬 SG-Trojan-008
+  type: trojan
+  server: 173.234.15.84
+  port: 48994
+  password: Z5lvhmLqSc
+  udp: true
+  tls: true
+  servername: 173.234.15.84
+  skip-cert-verify: true
+- name: 🇸🇪 SE-Trojan-009
+  type: trojan
+  server: 177.3.250.255
+  port: 2084
+  password: p_UQUoPBJrWFWpqZNVTZA7caokULoRbM
+  udp: true
+  tls: true
+  servername: login.vk.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: Xx3r5KsSKa1I8O3avmwMbgXOWj_-MqiqzTO_7BzBxyU
+    short-id: 58c5b3ee013bdc8f
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc-health-check
+- name: Trojan-010
+  type: trojan
+  server: 188.114.97.0
+  port: 443
+  password: e7TTceggMwUMg+aFN:F4
+  udp: true
+  tls: true
+  servername: Apkd964o1oghltGhhT0L0oF.PAGEs.DeV
+  client-fingerprint: android
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /tr/K6yFgCX8e93ySqOO4K?ed=2560
+    headers:
+      Host: apkd964o1oghltghht0l0of.pages.dev
+- name: Trojan-011
+  type: trojan
+  server: 199.232.78.101
+  port: 443
+  password: MiTiVPN
+  udp: true
+  tls: true
+  servername: ssl.fastly.com
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/NLSus---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN
+    headers:
+      Host: mitivpn---ss--s---mitivpn-11.global.ssl.fastly.net
+- name: Trojan-012
+  type: trojan
+  server: 216.152.147.152
+  port: 443
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+  udp: true
+  tls: true
+  servername: learn.connectingpeoplewithgreatjobs.com
+- name: Trojan-013
+  type: trojan
+  server: 216.152.147.74
+  port: 443
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+  udp: true
+  tls: true
+  servername: api.connectingpeoplewithgreatjobs.com
+- name: Trojan-014
+  type: trojan
+  server: 216.152.147.79
+  port: 443
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+  udp: true
+  tls: true
+  servername: blog.connectingpeoplewithgreatjobs.com
+- name: Trojan-015
+  type: trojan
+  server: 216.238.80.100
+  port: 443
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+  udp: true
+  tls: true
+  servername: connectwithtopemployersandfindidealjobs.com
+  client-fingerprint: chrome
+- name: 🇩🇪 DE-Trojan-016
+  type: trojan
+  server: 31.59.216.196
+  port: 2084
+  password: 8-4PoYAVxzem44dyykxxWRByCwSnBD6o
+  udp: true
+  tls: true
+  servername: login.vk.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: Xx3r5KsSKa1I8O3avmwMbgXOWj_-MqiqzTO_7BzBxyU
+    short-id: 58c5b3ee013bdc8f
+  network: grpc
+  grpc-opts:
+    grpc-service-name: grpc-health-check
+- name: Trojan-017
+  type: trojan
+  server: 45.80.111.7
+  port: 443
+  password: humanity
+  udp: true
+  tls: true
+  servername: www.calmlunch.com
+  network: ws
+  ws-opts:
+    path: /assignment
+- name: 🇲🇾 MY-Trojan-018
+  type: trojan
+  server: 47.250.84.25
+  port: 443
+  password: 5931134d1cde66bf83a54acdfebe7ab2
+  udp: true
+  tls: true
+- name: Trojan-019
+  type: trojan
+  server: 66.163.127.215
+  port: 443
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+  udp: true
+  tls: true
+  servername: courses.indyourperfectremotetechjobfromthecomfortofhome.com
+- name: Trojan-020
+  type: trojan
+  server: 66.163.127.225
+  port: 443
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+  udp: true
+  tls: true
+  servername: cdn.indyourperfectremotetechjobfromthecomfortofhome.com
+- name: Trojan-021
   type: trojan
   server: blog.findlocaljobnetworkandbuildcommunityconnections.com
   port: 443
@@ -174,64 +226,70 @@ proxies:
   udp: true
   tls: true
   servername: blog.findlocaljobnetworkandbuildcommunityconnections.com
-- name: Trojan-019
+- name: 🇰🇷 KR-Trojan-022
   type: trojan
-  server: dmz5wheeu21s.dzzz5penu56s.workers.dev
-  port: 443
-  password: 50414e45-4c5f-5a45-5553-303db41752fe
+  server: ddrr1.tube-cat.com
+  port: 24977
+  password: d7563108-615c-4338-a7bd-77f359869a4a
   udp: true
   tls: true
-  servername: dmz5wheeu21s.dzzz5penu56s.workers.dev
-  network: ws
-  ws-opts:
-    path: /stream/PANEL_ZEUS/303db41752fe
-    headers:
-      Host: dmz5wheeu21s.dzzz5penu56s.workers.dev
-- name: Trojan-020
-  type: trojan
-  server: fastly2.dunnexa.ir
-  port: 443
-  password: jcTG9WSWMJAmR4rv10xpww
-  udp: true
-  tls: true
-  servername: cdn.akamai.steamstatic.com
-  network: ws
-  ws-opts:
-    path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
-    headers:
-      Host: copy_az_channel_NUFiLTER_17i.global.ssl.fastly.net.
-- name: 🇨🇳 CN-Trojan-021
+  servername: r.kr2.cat.bilibili.com
+  skip-cert-verify: true
+- name: 🇨🇳 CN-Trojan-023
   type: trojan
   server: ja304.magiclampcloud.cn
   port: 59443
   password: 06cf12a7fab279375e55e2f0cfdef381
   udp: true
   tls: true
-- name: Trojan-022
+- name: 🇯🇵 JP-Trojan-024
   type: trojan
-  server: nl42.x8lab.org
+  server: jpk.wentibuxiaobuda.xyz
   port: 9443
-  password: pbGVzhhYSSVDvUeSDA49rHXeWA2UBNup
+  password: gfVP588mN_WKDUVTnHq18uO7fCdlDW76Wu0Zbd7vtzs
   udp: true
   tls: true
-  servername: patch.8ipgames.net
-  client-fingerprint: safari
+  servername: jpk.wentibuxiaobuda.xyz
+- name: Trojan-025
+  type: trojan
+  server: msl-fl-100.marshonet.store
+  port: 8228
+  password: gMUkHwfqLVQNr_Wb0GLnz8Vj-YAmHhAB
+  udp: true
+  tls: true
+  servername: msl-fl-100.marshonet.store
+  skip-cert-verify: true
+  network: grpc
+  grpc-opts:
+    grpc-service-name: trgrpc
+- name: Trojan-026
+  type: trojan
+  server: openai.com
+  port: 443
+  password: MITIVPN
+  udp: true
+  tls: true
+  servername: UsAba-bUbks.App-CloUd.IR
+  client-fingerprint: chrome
   alpn:
   - h2
   - http/1.1
-- name: 🇺🇸 US-Trojan-023
+  network: ws
+  ws-opts:
+    path: /---@MiTiVPN/---@MiTiVPN/---@MiTiVPN/---@MiTiVPN/---@MiTiVPN=U-S-a
+    headers:
+      Host: my-usjca-ohl.App-CloUd.IR
+- name: 🇫🇷 FR-Trojan-027
   type: trojan
-  server: nl42.x8lab.org
-  port: 9443
-  password: w7sqQabdD2phuV3bTbsdLSwG_nDFAjq2
+  server: ru-1.krugvpn.me
+  port: 443
+  password: loFIxnzejQ
   udp: true
   tls: true
-  servername: patch.8ipgames.net
-  client-fingerprint: safari
+  servername: n1.krugvpn.me
   alpn:
   - h2
-  - http/1.1
-- name: 🇫🇷 FR-Trojan-024
+- name: 🇫🇷 FR-Trojan-028
   type: trojan
   server: ru-1.krugvpn.me
   port: 443
@@ -242,7 +300,7 @@ proxies:
   client-fingerprint: android
   alpn:
   - h2
-- name: 🇫🇷 FR-Trojan-025
+- name: 🇫🇷 FR-Trojan-029
   type: trojan
   server: ru-1.krugvpn.me
   port: 443
@@ -253,7 +311,17 @@ proxies:
   client-fingerprint: ios
   alpn:
   - h2
-- name: 🇳🇱 NL-Trojan-026
+- name: 🇳🇱 NL-Trojan-030
+  type: trojan
+  server: ru-1.krugvpn.me
+  port: 2053
+  password: loFIxnzejQ
+  udp: true
+  tls: true
+  servername: n1.krugvpn.me
+  alpn:
+  - h2
+- name: 🇳🇱 NL-Trojan-031
   type: trojan
   server: ru-1.krugvpn.me
   port: 2053
@@ -264,7 +332,7 @@ proxies:
   client-fingerprint: ios
   alpn:
   - h2
-- name: 🇳🇱 NL-Trojan-027
+- name: 🇳🇱 NL-Trojan-032
   type: trojan
   server: ru-1.krugvpn.me
   port: 2053
@@ -275,7 +343,17 @@ proxies:
   client-fingerprint: safari
   alpn:
   - h2
-- name: 🇬🇧 GB-Trojan-028
+- name: 🇬🇧 GB-Trojan-033
+  type: trojan
+  server: ru-1.krugvpn.me
+  port: 2095
+  password: loFIxnzejQ
+  udp: true
+  tls: true
+  servername: n1.krugvpn.me
+  alpn:
+  - h2
+- name: 🇬🇧 GB-Trojan-034
   type: trojan
   server: ru-1.krugvpn.me
   port: 2095
@@ -286,7 +364,7 @@ proxies:
   client-fingerprint: edge
   alpn:
   - h2
-- name: 🇬🇧 GB-Trojan-029
+- name: 🇬🇧 GB-Trojan-035
   type: trojan
   server: ru-1.krugvpn.me
   port: 2095
@@ -297,7 +375,17 @@ proxies:
   client-fingerprint: ios
   alpn:
   - h2
-- name: 🇺🇸 US-Trojan-030
+- name: 🇺🇸 US-Trojan-036
+  type: trojan
+  server: ru-1.krugvpn.me
+  port: 2097
+  password: loFIxnzejQ
+  udp: true
+  tls: true
+  servername: n1.krugvpn.me
+  alpn:
+  - h2
+- name: 🇺🇸 US-Trojan-037
   type: trojan
   server: ru-1.krugvpn.me
   port: 2097
@@ -308,7 +396,7 @@ proxies:
   client-fingerprint: ios
   alpn:
   - h2
-- name: 🇺🇸 US-Trojan-031
+- name: 🇺🇸 US-Trojan-038
   type: trojan
   server: ru-1.krugvpn.me
   port: 2097
@@ -319,7 +407,17 @@ proxies:
   client-fingerprint: qq
   alpn:
   - h2
-- name: 🇫🇷 FR-Trojan-032
+- name: 🇫🇷 FR-Trojan-039
+  type: trojan
+  server: ru-1.krugvpn.me
+  port: 8443
+  password: loFIxnzejQ
+  udp: true
+  tls: true
+  servername: n1.krugvpn.me
+  alpn:
+  - h2
+- name: 🇫🇷 FR-Trojan-040
   type: trojan
   server: ru-1.krugvpn.me
   port: 8443
@@ -330,7 +428,7 @@ proxies:
   client-fingerprint: chrome
   alpn:
   - h2
-- name: 🇫🇷 FR-Trojan-033
+- name: 🇫🇷 FR-Trojan-041
   type: trojan
   server: ru-1.krugvpn.me
   port: 8443
@@ -341,11 +439,11 @@ proxies:
   client-fingerprint: ios
   alpn:
   - h2
-- name: Trojan-034
+- name: Trojan-042
   type: trojan
   server: sevira.helpower.ir
   port: 31211
-  password: i4bZdOpk05PtK4NdNfhmk7FsJWnz1SPt
+  password: Q7xholY8sXk4MDiAxxdmyE9N3QT06qLW
   udp: true
   tls: true
   servername: sevira.helpower.ir
@@ -353,15 +451,17 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: 🇬🇧 GB-Trojan-035
+- name: Trojan-043
   type: trojan
-  server: static.24ip.me
+  server: sopor-gpbs.amirkhanir20.workers.dev
   port: 443
-  password: Ue83bJYxUdBbpcm5wt7R32HR3HaCTWzx
+  password: e4ef5c9e-f4b1-4cc8-9389-1ae324700b25
   udp: true
   tls: true
-  servername: static.24ip.me
-  client-fingerprint: firefox
-  alpn:
-  - h2
-  - http/1.1
+  servername: sopor-gpbs.amirkhanir20.workers.dev
+  client-fingerprint: ios
+  network: ws
+  ws-opts:
+    path: /stream/DEVCOP/1ae324700b25?ed=2048
+    headers:
+      Host: sopor-gpbs.amirkhanir20.workers.dev
