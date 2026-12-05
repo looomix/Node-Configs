@@ -1,38 +1,40 @@
-# hysteria2 第 1 片，39 个节点，可作为 proxy-provider
+# hysteria2 第 1 片，54 个节点，可作为 proxy-provider
 proxies:
-- name: 🇺🇸 US-Hy2-001
+- name: Hy2-001
+  type: hysteria2
+  server: 103.118.211.224
+  port: 443
+  password: khy2_b31bfe07f728410ab1b34a393cdef611_IvsrJxXU8qOu5bbYtAKAjnwxemPr3yPlOmvmEPVRONU
+  sni: panel.kimicu.online
+  obfs: salamander
+  obfs-password: 6Fd7ZJIxGkeOXD1hU0HSvNvb-kGZh55j
+- name: Hy2-002
+  type: hysteria2
+  server: 103.246.219.152
+  port: 443
+  password: YlijfGmWucFyK7CWFSvhzNw9
+  sni: sky1.tw.fastline0927.com
+- name: Hy2-003
   type: hysteria2
   server: 132.243.167.204
   port: 443
   password: 96c05d38-f509-4968-8970-4a11918983ec
   sni: ch.alderfield.apruxdomain.xyz
-- name: 🇳🇱 NL-Hy2-002
+- name: 🇺🇸 US-Hy2-004
   type: hysteria2
-  server: 136.234.8.42
-  port: 4443
-  password: 5db78e15-0491-4c6f-a51e-1428bd7fcfcd
-  sni: nl-salad.fantoff.online
+  server: 135.126.21.63
+  port: 443
+  password: b8e72dea-29f0-41a5-94b0-b2be79085a67
+  sni: berlin.stopurban.ru
   alpn:
   - h3
-- name: 🇳🇱 NL-Hy2-003
-  type: hysteria2
-  server: 136.234.8.42
-  port: 4443
-  password: 5db78e15-0491-4c6f-a51e-1428bd7fcfcd
-  sni: nl-salad.fantoff.online
-- name: 🇨🇭 CH-Hy2-004
-  type: hysteria2
-  server: 140.238.213.114
-  port: 50160
-  password: 84a506ca5aca505696a454d828420b3f
-  sni: "off"
   skip-cert-verify: true
 - name: Hy2-005
   type: hysteria2
-  server: 147.45.126.191
+  server: 135.126.21.63
   port: 443
-  password: ab92c3c2-8ffa-4818-a54b-d901b00e348b
-  sni: barnaul.autorazbor.org
+  password: b8e72dea-29f0-41a5-94b0-b2be79085a67
+  sni: berlin.stopurban.ru
 - name: 🇭🇰 HK-Hy2-006
   type: hysteria2
   server: 152.32.254.68
@@ -41,7 +43,13 @@ proxies:
   sni: nas.aizhzo.com
   obfs: salamander
   obfs-password: 7M4RXPFcQyQEGbkxBPfXo4bilMhCW2U9
-- name: 🇦🇺 AU-Hy2-007
+- name: 🇳🇿 NZ-Hy2-007
+  type: hysteria2
+  server: 156.59.254.122
+  port: 443
+  password: UTMHi2CdZDhmWKEeBcdL9r3q
+  sni: sg.zen.fastline0927.com
+- name: 🇦🇺 AU-Hy2-008
   type: hysteria2
   server: 159.13.55.48
   port: 20000
@@ -49,31 +57,43 @@ proxies:
   sni: hy2-au2.whuiy.xyz
   obfs: salamander
   obfs-password: b42d90fa667942aebc734d60
-- name: 🇺🇸 US-Hy2-008
+- name: 🇺🇸 US-Hy2-009
   type: hysteria2
   server: 172.87.24.53
   port: 8443
   password: fce629d692a7b1ad71a17dae29d8b3c6
+  sni: 172.87.24.53
   skip-cert-verify: true
-- name: Hy2-009
+- name: 🇺🇸 US-Hy2-010
   type: hysteria2
-  server: 177.202.65.183
+  server: 172.87.24.53
+  port: 8443
+  password: fce629d692a7b1ad71a17dae29d8b3c6
+  sni: hy2k2p.local
+  skip-cert-verify: true
+- name: 🇧🇷 BR-Hy2-011
+  type: hysteria2
+  server: 177.3.221.167
   port: 443
   password: 96c05d38-f509-4968-8970-4a11918983ec
-  sni: fi.alderfield.apruxdomain.xyz
-- name: 🇷🇺 RU-Hy2-010
+  sni: de-reserv.alderfield.apruxdomain.xyz
+  alpn:
+  - h3
+  skip-cert-verify: true
+- name: 🇧🇷 BR-Hy2-012
   type: hysteria2
-  server: 194.113.235.224
+  server: 177.3.221.167
   port: 443
-  password: ab92c3c2-8ffa-4818-a54b-d901b00e348b
-  sni: voronezh.autorazbor.org
-- name: 🇷🇺 RU-Hy2-011
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: de-reserv.alderfield.apruxdomain.xyz
+- name: 🇧🇷 BR-Hy2-013
   type: hysteria2
-  server: 195.133.73.61
+  server: 177.3.221.167
   port: 443
-  password: 5db78e15-0491-4c6f-a51e-1428bd7fcfcd
-  sni: ru-forever-7.fantoff.online
-- name: Hy2-012
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: de-reserv.alderfield.apruxdomain.xyz
+  skip-cert-verify: true
+- name: 🇬🇧 GB-Hy2-014
   type: hysteria2
   server: 2.26.101.147
   port: 443
@@ -81,107 +101,156 @@ proxies:
   sni: se.alderfield.apruxdomain.xyz
   alpn:
   - h2
-- name: 🇵🇱 PL-Hy2-013
+- name: Hy2-015
+  type: hysteria2
+  server: 2.26.101.147
+  port: 443
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: se.alderfield.apruxdomain.xyz
+- name: 🇮🇩 ID-Hy2-016
   type: hysteria2
   server: 2.26.6.2
   port: 443
   password: 96c05d38-f509-4968-8970-4a11918983ec
   sni: pl.alderfield.apruxdomain.xyz
-- name: Hy2-014
+  alpn:
+  - h3
+- name: 🇵🇱 PL-Hy2-017
+  type: hysteria2
+  server: 2.26.6.2
+  port: 443
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: pl.alderfield.apruxdomain.xyz
+- name: 🇸🇦 SA-Hy2-018
   type: hysteria2
   server: 2.27.23.242
   port: 443
   password: 96c05d38-f509-4968-8970-4a11918983ec
   sni: se-reserv.alderfield.apruxdomain.xyz
-- name: Hy2-015
+  alpn:
+  - h3
+- name: 🇬🇧 GB-Hy2-019
+  type: hysteria2
+  server: 2.27.23.242
+  port: 443
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: se-reserv.alderfield.apruxdomain.xyz
+  alpn:
+  - h3
+  skip-cert-verify: true
+- name: 🇬🇧 GB-Hy2-020
+  type: hysteria2
+  server: 2.27.23.242
+  port: 443
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: se-reserv.alderfield.apruxdomain.xyz
+- name: 🇬🇧 GB-Hy2-021
+  type: hysteria2
+  server: 2.27.41.111
+  port: 443
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: de.alderfield.apruxdomain.xyz
+- name: 🇬🇧 GB-Hy2-022
+  type: hysteria2
+  server: 2.27.41.111
+  port: 443
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: de.alderfield.apruxdomain.xyz
+  skip-cert-verify: true
+- name: 🇦🇷 AR-Hy2-023
   type: hysteria2
   server: 201.58.182.202
   port: 443
   password: 96c05d38-f509-4968-8970-4a11918983ec
   sni: nl.alderfield.apruxdomain.xyz
-- name: 🇨🇿 CZ-Hy2-016
+  alpn:
+  - h3
+- name: 🇧🇷 BR-Hy2-024
+  type: hysteria2
+  server: 201.58.182.202
+  port: 443
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: nl.alderfield.apruxdomain.xyz
+- name: 🇯🇵 JP-Hy2-025
   type: hysteria2
   server: 209.33.171.73
   port: 443
   password: d283bbfe-d5cd-4576-bc1a-630a7a5ad829
   sni: counterorder.newbuzideas.org
-- name: 🇭🇰 HK-Hy2-017
+- name: Hy2-026
   type: hysteria2
-  server: 37.153.71.79
-  port: 4443
-  password: 5db78e15-0491-4c6f-a51e-1428bd7fcfcd
-  sni: ge-beer.fantoff.online
+  server: 31.56.187.52
+  port: 443
+  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
+  sni: ex.physics.rest
   alpn:
   - h3
-- name: 🇷🇺 RU-Hy2-018
+- name: 🇮🇷 IR-Hy2-027
   type: hysteria2
-  server: 37.153.71.79
-  port: 4443
-  password: 5db78e15-0491-4c6f-a51e-1428bd7fcfcd
-  sni: ge-beer.fantoff.online
-- name: 🇺🇸 US-Hy2-019
+  server: 31.56.187.52
+  port: 443
+  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
+  sni: ex.physics.rest
+- name: 🇺🇸 US-Hy2-028
   type: hysteria2
-  server: 38.76.150.108
-  port: 36712
-  password: AIcYjw5Oc9Rrrr9SGDUBbBIC
-  sni: "off"
+  server: 47.85.173.222
+  port: 8444
+  password: self:x6uDCwbYrdqPUcmotDvuGXOi
+  sni: vps.wannian.fun
+- name: 🇺🇸 US-Hy2-029
+  type: hysteria2
+  server: 47.89.232.46
+  port: 8443
+  password: 4afd4e1b1b0edd429b10d800a1cf64a7
+  sni: 47.89.232.46
   skip-cert-verify: true
-- name: 🇺🇸 US-Hy2-020
+- name: 🇺🇸 US-Hy2-030
   type: hysteria2
   server: 47.89.232.46
   port: 8443
   password: 4afd4e1b1b0edd429b10d800a1cf64a7
   sni: hysteria2.local
   skip-cert-verify: true
-- name: 🇫🇮 FI-Hy2-021
+- name: 🇺🇸 US-Hy2-031
   type: hysteria2
   server: 48.102.142.245
   port: 443
   password: 96c05d38-f509-4968-8970-4a11918983ec
   sni: fi-reserv.alderfield.apruxdomain.xyz
-- name: 🇺🇸 US-Hy2-022
+  alpn:
+  - h3
+  skip-cert-verify: true
+- name: 🇺🇸 US-Hy2-032
+  type: hysteria2
+  server: 48.102.142.245
+  port: 443
+  password: 26a4d668-904e-4fe9-874c-66860c593549
+  sni: fi-reserv.alderfield.apruxdomain.xyz
+- name: 🇫🇮 FI-Hy2-033
+  type: hysteria2
+  server: 48.102.142.245
+  port: 443
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: fi-reserv.alderfield.apruxdomain.xyz
+- name: Hy2-034
+  type: hysteria2
+  server: 48.102.202.77
+  port: 443
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: nl-reserv.alderfield.apruxdomain.xyz
+- name: 🇺🇸 US-Hy2-035
   type: hysteria2
   server: 50.7.38.243
   port: 443
   password: d4ca9415f0eac7897472e1e5b86d2e96
   sni: promo.betust.net
-- name: 🇷🇺 RU-Hy2-023
+- name: Hy2-036
   type: hysteria2
-  server: 62.113.105.235
-  port: 4443
-  password: 5db78e15-0491-4c6f-a51e-1428bd7fcfcd
-  sni: kraw-pl.fantoff.online
-  alpn:
-  - h3
-- name: 🇺🇸 US-Hy2-024
-  type: hysteria2
-  server: 66.94.121.46
+  server: 66.90.116.144
   port: 443
-  password: gf1:gfhysteria2024
-  sni: www.broadcom.com
-  skip-cert-verify: true
-- name: 🇯🇵 JP-Hy2-025
-  type: hysteria2
-  server: 8.211.175.236
-  port: 8443
-  password: u63SxILNwtrQZ7Y1ZrFaZfsA
-  sni: bing.com
-  skip-cert-verify: true
-- name: 🇷🇺 RU-Hy2-026
-  type: hysteria2
-  server: barnaul.autorazbor.org
-  port: 443
-  password: ab92c3c2-8ffa-4818-a54b-d901b00e348b
-  sni: barnaul.autorazbor.org
-  alpn:
-  - h3
-- name: Hy2-027
-  type: hysteria2
-  server: barnaul.autorazbor.org
-  port: 443
-  password: ab92c3c2-8ffa-4818-a54b-d901b00e348b
-  sni: barnaul.autorazbor.org
-- name: Hy2-028
+  password: ff7af332-575f-4078-b4cc-0c6945a90fa6
+  sni: app.streamru30.net
+- name: 🇧🇦 BA-Hy2-037
   type: hysteria2
   server: ch.alderfield.apruxdomain.xyz
   port: 443
@@ -189,7 +258,19 @@ proxies:
   sni: ch.alderfield.apruxdomain.xyz
   alpn:
   - h3
-- name: Hy2-029
+- name: 🇺🇸 US-Hy2-038
+  type: hysteria2
+  server: ch.alderfield.apruxdomain.xyz
+  port: 443
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: ch.alderfield.apruxdomain.xyz
+- name: Hy2-039
+  type: hysteria2
+  server: cn2.jp.fastline0927.com
+  port: 443
+  password: h_JYIv3UPQtWnndOyzshsUNJ
+  sni: cn2.jp.fastline0927.com
+- name: 🇺🇸 US-Hy2-040
   type: hysteria2
   server: fi-reserv.alderfield.apruxdomain.xyz
   port: 443
@@ -197,15 +278,26 @@ proxies:
   sni: fi-reserv.alderfield.apruxdomain.xyz
   alpn:
   - h3
-- name: Hy2-030
+- name: 🇨🇴 CO-Hy2-041
   type: hysteria2
-  server: fi.alderfield.apruxdomain.xyz
+  server: fi-reserv.alderfield.apruxdomain.xyz
   port: 443
   password: 96c05d38-f509-4968-8970-4a11918983ec
-  sni: fi.alderfield.apruxdomain.xyz
-  alpn:
-  - h3
-- name: Hy2-031
+  sni: fi-reserv.alderfield.apruxdomain.xyz
+- name: 🇯🇵 JP-Hy2-042
+  type: hysteria2
+  server: jpk.wentibuxiaobuda.xyz
+  port: 443
+  password: 36187bef1c708c82fd4099b9d70116ffd8c0f1f5bfd19cbb319eeb67899714f6
+  sni: jpk.wentibuxiaobuda.xyz
+  skip-cert-verify: true
+- name: Hy2-043
+  type: hysteria2
+  server: kd1.kr.fastline0927.com
+  port: 443
+  password: LYJ3SvPxkqdHy1HvgeJcPfFU
+  sni: kd1.kr.fastline0927.com
+- name: 🇧🇷 BR-Hy2-044
   type: hysteria2
   server: nl.alderfield.apruxdomain.xyz
   port: 443
@@ -213,7 +305,7 @@ proxies:
   sni: nl.alderfield.apruxdomain.xyz
   alpn:
   - h3
-- name: 🇧🇷 BR-Hy2-032
+- name: 🇧🇷 BR-Hy2-045
   type: hysteria2
   server: nl.alderfield.apruxdomain.xyz
   port: 443
@@ -222,15 +314,19 @@ proxies:
   alpn:
   - h3
   skip-cert-verify: true
-- name: Hy2-033
+- name: 🇬🇷 GR-Hy2-046
+  type: hysteria2
+  server: nl.alderfield.apruxdomain.xyz
+  port: 443
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: nl.alderfield.apruxdomain.xyz
+- name: 🇷🇺 RU-Hy2-047
   type: hysteria2
   server: pl.alderfield.apruxdomain.xyz
   port: 443
   password: 96c05d38-f509-4968-8970-4a11918983ec
   sni: pl.alderfield.apruxdomain.xyz
-  alpn:
-  - h3
-- name: Hy2-034
+- name: 🇬🇧 GB-Hy2-048
   type: hysteria2
   server: se-reserv.alderfield.apruxdomain.xyz
   port: 443
@@ -238,7 +334,14 @@ proxies:
   sni: se-reserv.alderfield.apruxdomain.xyz
   alpn:
   - h3
-- name: Hy2-035
+  skip-cert-verify: true
+- name: 🇲🇪 ME-Hy2-049
+  type: hysteria2
+  server: se-reserv.alderfield.apruxdomain.xyz
+  port: 443
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: se-reserv.alderfield.apruxdomain.xyz
+- name: 🇮🇳 IN-Hy2-050
   type: hysteria2
   server: se.alderfield.apruxdomain.xyz
   port: 443
@@ -246,29 +349,28 @@ proxies:
   sni: se.alderfield.apruxdomain.xyz
   alpn:
   - h2
-- name: 🇳🇱 NL-Hy2-036
+- name: 🇬🇧 GB-Hy2-051
   type: hysteria2
-  server: timeweb-1hmq5ehr3ievlnabv8l2.concept7.ru
+  server: se.alderfield.apruxdomain.xyz
   port: 443
-  password: 4cd1091c-efa7-44ef-a24d-be4c0ec63f64
-  sni: hysteria-gjrao4f1.concept7.ru
-  skip-cert-verify: true
-- name: 🇺🇸 US-Hy2-037
-  type: hysteria2
-  server: us6.h1cloud.asia
-  port: 26247
-  password: 3e0e0813-5be3-444e-b742-8a099794754c
-  sni: b1636ft.us17.h1clayd.shop
-  skip-cert-verify: true
-- name: Hy2-038
-  type: hysteria2
-  server: voronezh.autorazbor.org
-  port: 443
-  password: ab92c3c2-8ffa-4818-a54b-d901b00e348b
-  sni: voronezh.autorazbor.org
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: se.alderfield.apruxdomain.xyz
   alpn:
-  - h3
-- name: 🇺🇸 US-Hy2-039
+  - h2
+  skip-cert-verify: true
+- name: Hy2-052
+  type: hysteria2
+  server: se.alderfield.apruxdomain.xyz
+  port: 443
+  password: 96c05d38-f509-4968-8970-4a11918983ec
+  sni: se.alderfield.apruxdomain.xyz
+- name: Hy2-053
+  type: hysteria2
+  server: sky1.tw.fastline0927.com
+  port: 443
+  password: YlijfGmWucFyK7CWFSvhzNw9
+  sni: sky1.tw.fastline0927.com
+- name: 🇺🇸 US-Hy2-054
   type: hysteria2
   server: vps.wannian.fun
   port: 8444
