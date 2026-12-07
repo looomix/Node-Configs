@@ -1,26 +1,33 @@
-# trojan 第 1 片，69 个节点，可作为 proxy-provider
+# trojan 第 1 片，80 个节点，可作为 proxy-provider
 proxies:
-- name: 🇩🇪 DE-Trojan-001
+- name: Trojan-001
   type: trojan
-  server: 104.17.188.61
-  port: 443
-  password: 2a75f0b3-b82a-424d-888b-4ef2eb08654c
+  server: 104.18.31.193
+  port: 8443
+  password: 6706e59a-a61d-4a68-b35b-48dfa50c83ed
   udp: true
   tls: true
-  servername: de01.node.qixi.best
+  servername: mulaz-ahvn.fimaf-qzf4nv.workers.dev
   client-fingerprint: firefox
   network: ws
   ws-opts:
-    path: /download
+    path: /stream/DEVCOP/48dfa50c83ed/cf-direct?ed=2048
     headers:
-      Host: de01.node.qixi.best
-- name: Trojan-002
+      Host: mulaz-ahvn.fimaf-qzf4nv.workers.dev
+- name: 🇸🇬 SG-Trojan-002
   type: trojan
   server: 104.18.35.86
-  port: 443
-  password: humanity
+  port: 2096
+  password: "123456"
   udp: true
   tls: true
+  servername: 321dfbc6.uir-9i6.pages.dev
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: 321dfbc6.uir-9i6.pages.dev
 - name: Trojan-003
   type: trojan
   server: 104.25.239.113
@@ -79,7 +86,28 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: 🇺🇸 US-Trojan-008
+- name: Trojan-008
+  type: trojan
+  server: 151.115.101.137
+  port: 443
+  password: LWu8e6StnEM9z40X5PeBNpX6nGr97ZD3
+  udp: true
+  tls: true
+  servername: static.24ip.me
+  client-fingerprint: firefox
+  alpn:
+  - h2
+  - http/1.1
+- name: 🇸🇨 SC-Trojan-009
+  type: trojan
+  server: 156.226.174.41
+  port: 8773
+  password: afb659e0-ffab-471e-b682-696f8c5b3c47
+  udp: true
+  tls: true
+  servername: t21.emnode.top
+  skip-cert-verify: true
+- name: 🇩🇪 DE-Trojan-010
   type: trojan
   server: 157.254.38.210
   port: 20003
@@ -87,7 +115,18 @@ proxies:
   udp: true
   tls: true
   servername: hk.catxstar.com
-- name: 🇳🇱 NL-Trojan-009
+- name: 🇫🇷 FR-Trojan-011
+  type: trojan
+  server: 159.194.246.98
+  port: 443
+  password: 5GLNLmNZFM
+  udp: true
+  tls: true
+  servername: 159.194.246.98
+  client-fingerprint: ios
+  alpn:
+  - h2
+- name: 🇳🇱 NL-Trojan-012
   type: trojan
   server: 159.194.246.98
   port: 2053
@@ -98,7 +137,7 @@ proxies:
   client-fingerprint: ios
   alpn:
   - h2
-- name: 🇳🇱 NL-Trojan-010
+- name: 🇳🇱 NL-Trojan-013
   type: trojan
   server: 159.194.246.98
   port: 2053
@@ -109,14 +148,22 @@ proxies:
   client-fingerprint: ios
   alpn:
   - h2
-- name: 🇳🇱 NL-Trojan-011
+- name: 🇳🇱 NL-Trojan-014
   type: trojan
   server: 159.194.246.98
   port: 2053
   password: 5GLNLmNZFM
   udp: true
   tls: true
-- name: 🇩🇪 DE-Trojan-012
+- name: 🇳🇱 NL-Trojan-015
+  type: trojan
+  server: 159.194.246.98
+  port: 2053
+  password: 5GLNLmNZFM
+  udp: true
+  tls: true
+  servername: 159.194.246.98
+- name: 🇩🇪 DE-Trojan-016
   type: trojan
   server: 159.194.246.98
   port: 2083
@@ -127,51 +174,10 @@ proxies:
   client-fingerprint: ios
   alpn:
   - h2
-- name: 🇩🇪 DE-Trojan-013
+- name: 🇩🇪 DE-Trojan-017
   type: trojan
   server: 159.194.246.98
   port: 2083
-  password: 5GLNLmNZFM
-  udp: true
-  tls: true
-  skip-cert-verify: true
-  client-fingerprint: ios
-  alpn:
-  - h2
-- name: 🇷🇺 RU-Trojan-014
-  type: trojan
-  server: 159.194.246.98
-  port: 2083
-  password: 5GLNLmNZFM
-  udp: true
-  tls: true
-  servername: 159.194.246.98
-- name: 🇬🇧 GB-Trojan-015
-  type: trojan
-  server: 159.194.246.98
-  port: 2095
-  password: 5GLNLmNZFM
-  udp: true
-  tls: true
-  servername: 159.194.246.98
-  client-fingerprint: ios
-  alpn:
-  - h2
-- name: 🇺🇸 US-Trojan-016
-  type: trojan
-  server: 159.194.246.98
-  port: 2097
-  password: 5GLNLmNZFM
-  udp: true
-  tls: true
-  servername: 159.194.246.98
-  client-fingerprint: ios
-  alpn:
-  - h2
-- name: 🇺🇸 US-Trojan-017
-  type: trojan
-  server: 159.194.246.98
-  port: 2097
   password: 5GLNLmNZFM
   udp: true
   tls: true
@@ -182,6 +188,98 @@ proxies:
 - name: 🇫🇷 FR-Trojan-018
   type: trojan
   server: 159.194.246.98
+  port: 2083
+  password: 5GLNLmNZFM
+  udp: true
+  tls: true
+  servername: 159.194.246.98
+- name: 🇫🇷 FR-Trojan-019
+  type: trojan
+  server: 159.194.246.98
+  port: 2083
+  password: 5GLNLmNZFM
+  udp: true
+  tls: true
+  servername: 159.194.246.98
+  skip-cert-verify: true
+- name: 🇬🇧 GB-Trojan-020
+  type: trojan
+  server: 159.194.246.98
+  port: 2095
+  password: 5GLNLmNZFM
+  udp: true
+  tls: true
+  servername: 159.194.246.98
+  client-fingerprint: chrome
+  alpn:
+  - h2
+- name: 🇬🇧 GB-Trojan-021
+  type: trojan
+  server: 159.194.246.98
+  port: 2095
+  password: 5GLNLmNZFM
+  udp: true
+  tls: true
+  servername: 159.194.246.98
+  client-fingerprint: ios
+  alpn:
+  - h2
+- name: 🇬🇧 GB-Trojan-022
+  type: trojan
+  server: 159.194.246.98
+  port: 2095
+  password: 5GLNLmNZFM
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  client-fingerprint: ios
+  alpn:
+  - h2
+- name: 🇬🇧 GB-Trojan-023
+  type: trojan
+  server: 159.194.246.98
+  port: 2095
+  password: 5GLNLmNZFM
+  udp: true
+  tls: true
+  servername: 159.194.246.98
+- name: 🇺🇸 US-Trojan-024
+  type: trojan
+  server: 159.194.246.98
+  port: 2097
+  password: 5GLNLmNZFM
+  udp: true
+  tls: true
+  servername: 159.194.246.98
+  client-fingerprint: ios
+  alpn:
+  - h2
+- name: 🇺🇸 US-Trojan-025
+  type: trojan
+  server: 159.194.246.98
+  port: 2097
+  password: 5GLNLmNZFM
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  client-fingerprint: ios
+  alpn:
+  - h2
+- name: 🇺🇸 US-Trojan-026
+  type: trojan
+  server: 159.194.246.98
+  port: 2097
+  password: 5GLNLmNZFM
+  udp: true
+  tls: true
+  servername: 159.194.246.98
+  skip-cert-verify: true
+  client-fingerprint: ios
+  alpn:
+  - h2
+- name: 🇫🇷 FR-Trojan-027
+  type: trojan
+  server: 159.194.246.98
   port: 8443
   password: 5GLNLmNZFM
   udp: true
@@ -190,7 +288,7 @@ proxies:
   client-fingerprint: chrome
   alpn:
   - h2
-- name: 🇫🇷 FR-Trojan-019
+- name: 🇫🇷 FR-Trojan-028
   type: trojan
   server: 159.194.246.98
   port: 8443
@@ -201,7 +299,7 @@ proxies:
   client-fingerprint: ios
   alpn:
   - h2
-- name: 🇫🇷 FR-Trojan-020
+- name: 🇫🇷 FR-Trojan-029
   type: trojan
   server: 159.194.246.98
   port: 8443
@@ -212,7 +310,15 @@ proxies:
   client-fingerprint: ios
   alpn:
   - h2
-- name: Trojan-021
+- name: 🇫🇷 FR-Trojan-030
+  type: trojan
+  server: 159.194.246.98
+  port: 8443
+  password: 5GLNLmNZFM
+  udp: true
+  tls: true
+  servername: 159.194.246.98
+- name: Trojan-031
   type: trojan
   server: 169.197.140.214
   port: 443
@@ -220,7 +326,7 @@ proxies:
   udp: true
   tls: true
   servername: courses.discoverfreshgraduatejobsstartyourprofessionaljourney.com
-- name: Trojan-022
+- name: Trojan-032
   type: trojan
   server: 170.101.101.53
   port: 443
@@ -229,7 +335,7 @@ proxies:
   tls: true
   servername: www.explorecreativejobsandenhanceyourcareerportfolio.com
   client-fingerprint: chrome
-- name: 🇸🇬 SG-Trojan-023
+- name: 🇸🇬 SG-Trojan-033
   type: trojan
   server: 173.234.15.84
   port: 48994
@@ -238,7 +344,7 @@ proxies:
   tls: true
   servername: 173.234.15.84
   skip-cert-verify: true
-- name: 🇺🇸 US-Trojan-024
+- name: 🇺🇸 US-Trojan-034
   type: trojan
   server: 176.122.173.224
   port: 443
@@ -247,7 +353,7 @@ proxies:
   tls: true
   servername: 176.122.173.224
   skip-cert-verify: true
-- name: 🇳🇱 NL-Trojan-025
+- name: 🇧🇷 BR-Trojan-035
   type: trojan
   server: 177.202.92.11
   port: 443
@@ -259,7 +365,7 @@ proxies:
   network: ws
   ws-opts:
     path: /trojan
-- name: Trojan-026
+- name: Trojan-036
   type: trojan
   server: 185.141.60.248
   port: 8443
@@ -271,19 +377,7 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: Trojan-027
-  type: trojan
-  server: 190.93.246.83
-  port: 443
-  password: GanNiNiangJiBai-Gun
-  udp: true
-  tls: true
-  servername: ganniniang-hahaha.pages.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-- name: Trojan-028
+- name: Trojan-037
   type: trojan
   server: 199.232.78.101
   port: 443
@@ -298,20 +392,7 @@ proxies:
     path: /--TELEGRAM--TOOTFFARANGI
     headers:
       Host: mitivpn---ss--s---mitivpn-11.global.ssl.fastly.net
-- name: Trojan-029
-  type: trojan
-  server: 199.232.78.159
-  port: 443
-  password: jcTG9WSWMJAmR4rv10xpww
-  udp: true
-  tls: true
-  servername: cdn.akamai.steamstatic.com
-  network: ws
-  ws-opts:
-    path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
-    headers:
-      Host: copy_az_channel_NUFiLTER_10i.global.ssl.fastly.net.
-- name: Trojan-030
+- name: Trojan-038
   type: trojan
   server: 199.232.78.159
   port: 443
@@ -324,22 +405,7 @@ proxies:
     path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
     headers:
       Host: copy_az_channel_NUFiLTER_6i.global.ssl.fastly.net.
-- name: Trojan-031
-  type: trojan
-  server: 199.232.78.160
-  port: 443
-  password: MiTiVPN
-  udp: true
-  tls: true
-  servername: ssl.fastly.com
-  alpn:
-  - http/1.1
-  network: ws
-  ws-opts:
-    path: '@mehrosaboran'
-    headers:
-      Host: mitivpn---ss--s---mitivpn-44.global.ssl.fastly.net
-- name: 🇬🇧 GB-Trojan-032
+- name: 🇬🇧 GB-Trojan-039
   type: trojan
   server: 2.27.27.198
   port: 7443
@@ -351,7 +417,7 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: 🇬🇧 GB-Trojan-033
+- name: 🇬🇧 GB-Trojan-040
   type: trojan
   server: 2.27.27.198
   port: 7443
@@ -359,7 +425,7 @@ proxies:
   udp: true
   tls: true
   servername: norw.speedload.online
-- name: Trojan-034
+- name: Trojan-041
   type: trojan
   server: 216.152.147.152
   port: 443
@@ -367,7 +433,7 @@ proxies:
   udp: true
   tls: true
   servername: learn.connectingpeoplewithgreatjobs.com
-- name: Trojan-035
+- name: Trojan-042
   type: trojan
   server: 216.152.147.74
   port: 443
@@ -375,7 +441,7 @@ proxies:
   udp: true
   tls: true
   servername: api.connectingpeoplewithgreatjobs.com
-- name: Trojan-036
+- name: Trojan-043
   type: trojan
   server: 216.152.147.79
   port: 443
@@ -383,7 +449,15 @@ proxies:
   udp: true
   tls: true
   servername: blog.connectingpeoplewithgreatjobs.com
-- name: Trojan-037
+- name: Trojan-044
+  type: trojan
+  server: 216.152.155.59
+  port: 443
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+  udp: true
+  tls: true
+  servername: api.nextjobopportunityandclaimyouridealrole.com
+- name: Trojan-045
   type: trojan
   server: 216.238.80.100
   port: 443
@@ -392,7 +466,7 @@ proxies:
   tls: true
   servername: connectwithtopemployersandfindidealjobs.com
   client-fingerprint: chrome
-- name: 🇺🇸 US-Trojan-038
+- name: 🇺🇸 US-Trojan-046
   type: trojan
   server: 3.163.157.14
   port: 443
@@ -403,7 +477,7 @@ proxies:
   network: ws
   ws-opts:
     path: /trojan
-- name: 🇺🇸 US-Trojan-039
+- name: 🇺🇸 US-Trojan-047
   type: trojan
   server: 3.163.157.167
   port: 443
@@ -414,28 +488,28 @@ proxies:
   network: ws
   ws-opts:
     path: /trojan
-- name: Trojan-040
+- name: Trojan-048
   type: trojan
-  server: 43651efe.cf.877774.xyz
+  server: 31.77.138.33
   port: 443
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  password: dUM1T9ENeVo2XnH04YE7UrjuN-7MTM-w
   udp: true
   tls: true
-  servername: hkk-2-8hhh.ccc3cosmo.top
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /images
-    headers:
-      Host: hkk-2-8hhh.ccc3cosmo.top
-- name: 🇲🇾 MY-Trojan-041
+  servername: fl.global-cdn.org
+  client-fingerprint: firefox
+  alpn:
+  - h2
+  network: grpc
+  grpc-opts:
+    grpc-service-name: ajv
+- name: 🇲🇾 MY-Trojan-049
   type: trojan
   server: 47.250.84.25
   port: 443
   password: 5931134d1cde66bf83a54acdfebe7ab2
   udp: true
   tls: true
-- name: 🇨🇦 CA-Trojan-042
+- name: 🇨🇦 CA-Trojan-050
   type: trojan
   server: 53-us-1.lovebaipiao.net
   port: 2053
@@ -449,7 +523,7 @@ proxies:
     path: /images
     headers:
       Host: 53-us-1.lovebaipiao.net
-- name: 🇹🇼 TW-Trojan-043
+- name: 🇹🇼 TW-Trojan-051
   type: trojan
   server: 61.224.113.142
   port: 443
@@ -462,7 +536,7 @@ proxies:
     path: /images
     headers:
       Host: zhilegelian444.bpca2026.top
-- name: 🇫🇮 FI-Trojan-044
+- name: 🇺🇸 US-Trojan-052
   type: trojan
   server: 64.188.107.131
   port: 8443
@@ -474,7 +548,7 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: 🇺🇸 US-Trojan-045
+- name: 🇺🇸 US-Trojan-053
   type: trojan
   server: 64.188.107.131
   port: 8443
@@ -482,15 +556,7 @@ proxies:
   udp: true
   tls: true
   servername: flf.serverstats.ru
-- name: Trojan-046
-  type: trojan
-  server: 66.163.127.155
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  udp: true
-  tls: true
-  servername: indyourperfectremotetechjobfromthecomfortofhome.com
-- name: Trojan-047
+- name: Trojan-054
   type: trojan
   server: 66.163.127.215
   port: 443
@@ -498,7 +564,7 @@ proxies:
   udp: true
   tls: true
   servername: courses.indyourperfectremotetechjobfromthecomfortofhome.com
-- name: Trojan-048
+- name: Trojan-055
   type: trojan
   server: 66.163.127.225
   port: 443
@@ -506,7 +572,7 @@ proxies:
   udp: true
   tls: true
   servername: cdn.indyourperfectremotetechjobfromthecomfortofhome.com
-- name: 🇺🇸 US-Trojan-049
+- name: 🇺🇸 US-Trojan-056
   type: trojan
   server: 66.212.28.12
   port: 3756
@@ -514,7 +580,7 @@ proxies:
   udp: true
   tls: true
   servername: t06.emfast.top
-- name: 🇺🇸 US-Trojan-050
+- name: 🇺🇸 US-Trojan-057
   type: trojan
   server: 66.212.28.12
   port: 8620
@@ -522,7 +588,31 @@ proxies:
   udp: true
   tls: true
   servername: t07.emfast.top
-- name: Trojan-051
+- name: 🇫🇷 FR-Trojan-058
+  type: trojan
+  server: 77.216.138.73
+  port: 2083
+  password: 7b3109586b86483e3cfbe7acf298df37
+  udp: true
+  tls: true
+  servername: v.bitfabric.cam
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  - http/1.1
+- name: Trojan-059
+  type: trojan
+  server: 77.216.138.73
+  port: 2083
+  password: 7b3109586b86483e3cfbe7acf298df37
+  udp: true
+  tls: true
+  servername: v.bitfabric.cam
+  client-fingerprint: firefox
+  alpn:
+  - h2
+  - http/1.1
+- name: Trojan-060
   type: trojan
   server: 77.216.141.104
   port: 2083
@@ -534,21 +624,35 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: Trojan-052
+- name: Trojan-061
   type: trojan
-  server: 85.237.207.141
+  server: 77.239.98.161
   port: 443
   password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
   udp: true
   tls: true
-  servername: 44-ml-2.ccc4vortex.top
+  servername: 0o3vr2n5k2.bpuk2026.top
   skip-cert-verify: true
   network: ws
   ws-opts:
     path: /images
     headers:
-      Host: 44-ml-2.ccc4vortex.top
-- name: Trojan-053
+      Host: 0o3vr2n5k2.bpuk2026.top
+- name: 🇵🇱 PL-Trojan-062
+  type: trojan
+  server: 80.66.84.141
+  port: 443
+  password: 8Rwksc11m7WYkfscX5WMMTvwS0MmNBc7
+  udp: true
+  tls: true
+  servername: pl.sker.shop
+  client-fingerprint: firefox
+  alpn:
+  - h2
+  network: grpc
+  grpc-opts:
+    grpc-service-name: trgrpc
+- name: Trojan-063
   type: trojan
   server: blog.findlocaljobnetworkandbuildcommunityconnections.com
   port: 443
@@ -556,7 +660,21 @@ proxies:
   udp: true
   tls: true
   servername: blog.findlocaljobnetworkandbuildcommunityconnections.com
-- name: Trojan-054
+- name: 🇵🇱 PL-Trojan-064
+  type: trojan
+  server: bridge3.sker.shop
+  port: 443
+  password: 8Rwksc11m7WYkfscX5WMMTvwS0MmNBc7
+  udp: true
+  tls: true
+  servername: pl.sker.shop
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  network: grpc
+  grpc-opts:
+    grpc-service-name: trgrpc
+- name: Trojan-065
   type: trojan
   server: de01.node.qixi.best
   port: 443
@@ -570,21 +688,20 @@ proxies:
     path: /download
     headers:
       Host: de01.node.qixi.best
-- name: Trojan-055
+- name: Trojan-066
   type: trojan
-  server: eukhost.com
+  server: fastly2.dunnexa.ir
   port: 443
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  password: jcTG9WSWMJAmR4rv10xpww
   udp: true
   tls: true
-  servername: 0o3vr2n5k2.bpuk2026.top
-  skip-cert-verify: true
+  servername: cdn.akamai.steamstatic.com
   network: ws
   ws-opts:
-    path: /images
+    path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
     headers:
-      Host: 0o3vr2n5k2.bpuk2026.top
-- name: 🇬🇧 GB-Trojan-056
+      Host: copy_az_channel_NUFiLTER_17i.global.ssl.fastly.net.
+- name: 🇬🇧 GB-Trojan-067
   type: trojan
   server: fio.federal-usa.com
   port: 7443
@@ -596,7 +713,7 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: 🇬🇧 GB-Trojan-057
+- name: 🇬🇧 GB-Trojan-068
   type: trojan
   server: fio.federal-usa.com
   port: 7443
@@ -604,7 +721,7 @@ proxies:
   udp: true
   tls: true
   servername: fio.federal-usa.com
-- name: 🇺🇸 US-Trojan-058
+- name: 🇺🇸 US-Trojan-069
   type: trojan
   server: fr.pipewer.com
   port: 8443
@@ -615,22 +732,47 @@ proxies:
   client-fingerprint: firefox
   alpn:
   - http/1.1
-- name: 🇨🇳 CN-Trojan-059
+- name: 🇫🇷 FR-Trojan-070
+  type: trojan
+  server: fr.pipewer.com
+  port: 8443
+  password: 3T6zSwr1A1RXU-ym8BNd-wjRBm5KPV
+  udp: true
+  tls: true
+  servername: fr.pipewer.com
+- name: 🇸🇬 SG-Trojan-071
+  type: trojan
+  server: free.free-host.store
+  port: 443
+  password: gkar06wxcx9xu4uw
+  udp: true
+  tls: true
+  servername: www.googleapis.cn
+  skip-cert-verify: true
+- name: 🇨🇳 CN-Trojan-072
   type: trojan
   server: ja304.magiclampcloud.cn
   port: 59443
   password: 06cf12a7fab279375e55e2f0cfdef381
   udp: true
   tls: true
-- name: 🇩🇪 DE-Trojan-060
+- name: 🇳🇱 NL-Trojan-073
   type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  server: sapatapanel-production-f9010cd6.up.railway.app
+  port: 443
+  password: phv7n8E0GWJvKAOXpN6qgEdc3CmOSI-j
   udp: true
   tls: true
-  servername: hk.catxstar.com
-- name: Trojan-061
+  servername: sapatapanel-production-f9010cd6.up.railway.app
+  client-fingerprint: safari
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /live/852a0498-077f-470b-a77c-95f904c1363b?ed=2560
+    headers:
+      Host: sapatapanel-production-f9010cd6.up.railway.app
+- name: 🇩🇪 DE-Trojan-074
   type: trojan
   server: sclass-c2.catcat321.com
   port: 20003
@@ -639,7 +781,19 @@ proxies:
   tls: true
   servername: hk.catxstar.com
   skip-cert-verify: true
-- name: 🇺🇸 US-Trojan-062
+- name: 🇱🇻 LV-Trojan-075
+  type: trojan
+  server: static.24ip.me
+  port: 443
+  password: aDCk5ndEP4BSB60oUsAJHzS-xuGY6BFR
+  udp: true
+  tls: true
+  servername: static.24ip.me
+  client-fingerprint: firefox
+  alpn:
+  - h2
+  - http/1.1
+- name: 🇺🇸 US-Trojan-076
   type: trojan
   server: t06.emfast.top
   port: 3756
@@ -648,15 +802,7 @@ proxies:
   tls: true
   servername: t06.emfast.top
   client-fingerprint: chrome
-- name: 🇺🇸 US-Trojan-063
-  type: trojan
-  server: t07.emfast.top
-  port: 8620
-  password: afb659e0-ffab-471e-b682-696f8c5b3c47
-  udp: true
-  tls: true
-  servername: t07.emfast.top
-- name: 🇺🇸 US-Trojan-064
+- name: 🇺🇸 US-Trojan-077
   type: trojan
   server: t07.emfast.top
   port: 8620
@@ -665,31 +811,21 @@ proxies:
   tls: true
   servername: t07.emfast.top
   client-fingerprint: chrome
-- name: 🇩🇪 DE-Trojan-065
+- name: 🇸🇬 SG-Trojan-078
   type: trojan
-  server: v.bitfabric.cam
-  port: 2083
-  password: 7b3109586b86483e3cfbe7acf298df37
+  server: www.wto.org
+  port: 8443
+  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
   udp: true
   tls: true
-  servername: v.bitfabric.cam
-  alpn:
-  - h2
-  - http/1.1
-- name: Trojan-066
-  type: trojan
-  server: www.speedtest.net
-  port: 443
-  password: humanity
-  udp: true
-  tls: true
-  servername: www.calmlunch.com
+  servername: jiangjc.pages.dev
+  skip-cert-verify: true
   network: ws
   ws-opts:
-    path: /assignment
+    path: /
     headers:
-      Host: www.calmlunch.com
-- name: 🇹🇼 TW-Trojan-067
+      Host: jiangjc.pages.dev
+- name: 🇹🇼 TW-Trojan-079
   type: trojan
   server: zhilegelian3.bpca2026.top
   port: 443
@@ -702,7 +838,7 @@ proxies:
     path: /images
     headers:
       Host: zhilegelian3.bpca2026.top
-- name: 🇹🇼 TW-Trojan-068
+- name: 🇹🇼 TW-Trojan-080
   type: trojan
   server: zhilegelian444.bpca2026.top
   port: 443
@@ -710,20 +846,6 @@ proxies:
   udp: true
   tls: true
   servername: zhilegelian444.bpca2026.top
-  network: ws
-  ws-opts:
-    path: /images
-    headers:
-      Host: zhilegelian444.bpca2026.top
-- name: Trojan-069
-  type: trojan
-  server: zhilegelian444.bpca2026.top
-  port: 443
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  udp: true
-  tls: true
-  servername: zhilegelian444.bpca2026.top
-  skip-cert-verify: true
   network: ws
   ws-opts:
     path: /images
