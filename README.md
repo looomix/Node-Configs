@@ -2,14 +2,14 @@
 
 <p align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/looomix/Node-Configs/main.yml?style=flat-square&label=update" alt="Update" />
-  <img src="https://img.shields.io/badge/nodes-2717-blue?style=flat-square" alt="Nodes" />
+  <img src="https://img.shields.io/badge/nodes-2398-blue?style=flat-square" alt="Nodes" />
   <img src="https://img.shields.io/github/last-commit/looomix/Node-Configs?style=flat-square" alt="Last Commit" />
 </p>
 
 <p align="center">
   聚合公开节点，转换成 <b>Clash / mihomo</b> 可直接导入的配置<br>
-  每 12 小时自动更新 · 最后更新 <b>2026-12-07 15:44</b><br>
-  <sub>最近一次 TCP 探测：2441/2791 可连通（<b>87%</b>），已剔除 71 个拒绝连接的地址</sub>
+  每 12 小时自动更新 · 最后更新 <b>2026-12-08 09:46</b><br>
+  <sub>最近一次 TCP 探测：2159/2489 可连通（<b>87%</b>），已剔除 86 个拒绝连接的地址</sub>
 </p>
 
 ## 订阅
@@ -20,8 +20,8 @@
 |:---|:---|:---|
 | **Clash / mihomo** | [`config.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) · [镜像](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) | 节点 + 策略组 + 国内直连规则 |
 | **v2rayN / v2rayNG** | [`AllProtocols.txt`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.txt) · [`base64`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.b64.txt) | 原始分享链接（Karing / Hiddify 同样可用） |
-| **轻量版**（1205 节点） | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | 只含 hy2 / tuic / vless-reality |
-| **低延迟**（200 节点） | [`fast.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml) | 本次 TCP 握手最快的节点 |
+| **轻量版**（1072 节点） | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | 只含 hy2 / tuic / vless-reality |
+| **低延迟**（199 节点） | [`fast.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml) | 本次 TCP 握手最快的节点 |
 
 只要节点、不要规则：用 [`proxies.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/proxies.yaml) 作 `proxy-provider`。
 
@@ -31,7 +31,7 @@
 
 - 端口 `7890`，控制面板 `127.0.0.1:9090`。策略组：`🚀 节点选择`（手动选节点）、`♻️ 自动选择`（全局测速取最快）、地区组（`🇭🇰 HK` 这类，节点够多时才会出现）。
 
-> 配置里有 <b>328</b> 个 `network: xhttp` 节点，需要 mihomo ≥ 1.19（Clash Verge Rev 1.7+ / FlClash 0.8+）。版本过低会因 `unsupported network` 拒绝加载整份配置，改用轻量版即可。
+> 配置里有 <b>365</b> 个 `network: xhttp` 节点，需要 mihomo ≥ 1.19（Clash Verge Rev 1.7+ / FlClash 0.8+）。版本过低会因 `unsupported network` 拒绝加载整份配置，改用轻量版即可。
 
 ## 输出文件
 
