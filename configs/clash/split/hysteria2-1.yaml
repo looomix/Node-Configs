@@ -1,19 +1,40 @@
-# hysteria2 第 1 片，49 个节点，可作为 proxy-provider
+# hysteria2 第 1 片，77 个节点，可作为 proxy-provider
 proxies:
-- name: 🇷🇺 RU-Hy2-001
+- name: 🇺🇸 US-Hy2-001
+  type: hysteria2
+  server: 108.165.233.156
+  port: 444
+  password: a8dffcbf-d83e-4711-8694-3a865c39704f
+  sni: bg-sof-01.theunknows.com
+  alpn:
+  - h3
+- name: Hy2-002
+  type: hysteria2
+  server: 108.165.233.156
+  port: 444
+  password: a8dffcbf-d83e-4711-8694-3a865c39704f
+  sni: bg-sof-01.theunknows.com
+- name: 🇷🇺 RU-Hy2-003
   type: hysteria2
   server: 109.120.152.206
   port: 443
   password: 2eb3f0d0-c59d-441d-8a62-566ed6367005
   sni: ru-25-lz4j.new-wave-split.site
   skip-cert-verify: true
-- name: 🇳🇱 NL-Hy2-002
+- name: 🇨🇭 CH-Hy2-004
+  type: hysteria2
+  server: 140.238.213.114
+  port: 50160
+  password: 84a506ca5aca505696a454d828420b3f
+  sni: 140.238.213.114
+  skip-cert-verify: true
+- name: 🇳🇱 NL-Hy2-005
   type: hysteria2
   server: 146.103.102.187
   port: 443
   password: 9acefc01-f649-42f8-a09e-9d62414f140b
   sni: docs.blog-forme.ru
-- name: Hy2-003
+- name: Hy2-006
   type: hysteria2
   server: 151.236.114.252
   port: 8444
@@ -21,7 +42,7 @@ proxies:
   sni: o3.origincache.net
   alpn:
   - h3
-- name: 🇮🇷 IR-Hy2-004
+- name: 🇮🇷 IR-Hy2-007
   type: hysteria2
   server: 151.244.72.56
   port: 8444
@@ -29,7 +50,7 @@ proxies:
   sni: n-eu-kdcs.cedarloopsync.com
   obfs: salamander
   obfs-password: sKt8jyHeuoAfPlYZqNqULtZAknPZatHF
-- name: 🇺🇸 US-Hy2-005
+- name: 🇺🇸 US-Hy2-008
   type: hysteria2
   server: 153.52.146.11
   port: 443
@@ -38,111 +59,187 @@ proxies:
   alpn:
   - h3
   skip-cert-verify: true
-- name: 🇺🇸 US-Hy2-006
+- name: 🇺🇸 US-Hy2-009
   type: hysteria2
   server: 172.87.24.53
   port: 8443
   password: fce629d692a7b1ad71a17dae29d8b3c6
   skip-cert-verify: true
-- name: 🇺🇸 US-Hy2-007
+- name: 🇺🇸 US-Hy2-010
   type: hysteria2
   server: 172.87.24.53
   port: 8443
   password: fce629d692a7b1ad71a17dae29d8b3c6
   sni: 172.87.24.53
   skip-cert-verify: true
-- name: 🇧🇷 BR-Hy2-008
+- name: 🇺🇸 US-Hy2-011
   type: hysteria2
   server: 179.254.186.152
   port: 8443
   password: 2c11e026-9a44-47f4-9232-712c7a5288ce
   sni: portal-702s5.tokmods.top
+  skip-cert-verify: true
+  obfs: salamander
+  obfs-password: QDubtywIPbBBrO05cbzysuqjcsQf66JE
+- name: 🇷🇴 RO-Hy2-012
+  type: hysteria2
+  server: 185.156.44.99
+  port: 443
+  password: gf1:gfhysteria2024
+  sni: google.com
+  skip-cert-verify: true
+- name: 🇹🇷 TR-Hy2-013
+  type: hysteria2
+  server: 185.255.94.2
+  port: 444
+  password: a8dffcbf-d83e-4711-8694-3a865c39704f
+  sni: tr-bur-01.theunknows.com
   alpn:
   - h3
-  obfs: salamander
-  obfs-password: QDubtywIPbBBrO05cbzysuqjcsQf66JE
-- name: Hy2-009
+- name: Hy2-014
   type: hysteria2
-  server: 179.254.186.152
+  server: 185.255.94.2
+  port: 444
+  password: a8dffcbf-d83e-4711-8694-3a865c39704f
+  sni: tr-bur-01.theunknows.com
+- name: 🇧🇷 BR-Hy2-015
+  type: hysteria2
+  server: 187.54.7.221
   port: 8443
-  password: 2c11e026-9a44-47f4-9232-712c7a5288ce
-  sni: portal-702s5.tokmods.top
-  obfs: salamander
-  obfs-password: QDubtywIPbBBrO05cbzysuqjcsQf66JE
-- name: 🇬🇧 GB-Hy2-010
+  password: 12353c60-721a-49b2-bac2-4fb5077c4aa6
+  sni: ro.static-s3.org
+  alpn:
+  - h3
+- name: 🇦🇿 AZ-Hy2-016
   type: hysteria2
   server: 2.26.96.162
   port: 443
   password: a297506d-7144-40dd-95a8-8f36294ca7ba
   sni: nl.alderfield.apruxdomain.xyz
+- name: 🇺🇸 US-Hy2-017
+  type: hysteria2
+  server: 200.165.228.30
+  port: 443
+  password: de:KeEPe6sQMHPMhcquOfu2x0nDArSinU2N
+  sni: folio30.illustrates.help
   alpn:
   - h3
-- name: 🇧🇷 BR-Hy2-011
+- name: 🇬🇧 GB-Hy2-018
   type: hysteria2
-  server: 201.24.51.186
+  server: 200.165.228.30
   port: 443
-  password: 4fe6b45f9f1a4556b3161ce716e7ebd3
-  sni: ru12.abyssguard.online
-- name: 🇧🇷 BR-Hy2-012
+  password: gb:KeEPe6sQMHPMhcquOfu2x0nDArSinU2N
+  sni: folio30.illustrates.help
+  alpn:
+  - h3
+- name: 🇺🇸 US-Hy2-019
   type: hysteria2
-  server: 201.34.134.10
+  server: 200.165.228.30
   port: 443
-  password: 4fe6b45f9f1a4556b3161ce716e7ebd3
-  sni: ru12.abyssguard.online
-- name: 🇷🇺 RU-Hy2-013
+  password: us:KeEPe6sQMHPMhcquOfu2x0nDArSinU2N
+  sni: folio30.illustrates.help
+  alpn:
+  - h3
+- name: 🇺🇸 US-Hy2-020
   type: hysteria2
-  server: 217.199.254.76
+  server: 204.115.16.144
   port: 443
-  password: 4fe6b45f9f1a4556b3161ce716e7ebd3
-  sni: ru12.abyssguard.online
-- name: 🇩🇪 DE-Hy2-014
+  password: 12353c60-721a-49b2-bac2-4fb5077c4aa6
+  sni: jp-adapt.x7static.vip
+  alpn:
+  - h3
+- name: 🇩🇪 DE-Hy2-021
   type: hysteria2
   server: 31.58.118.183
   port: 443
   password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
   sni: dc1.evilnet.lat
-- name: Hy2-015
+  skip-cert-verify: true
+- name: 🇬🇧 GB-Hy2-022
   type: hysteria2
-  server: 37.18.14.174
-  port: 8444
-  password: 0d428835-f81a-4915-91bb-e450a4fafdf0
-  sni: o2.origincache.net
+  server: 31.77.111.84
+  port: 443
+  password: c89d44e6-a870-4d43-bffe-8813999c6408
+  sni: seh.moodweb.top
   alpn:
   - h3
-- name: 🇧🇪 BE-Hy2-016
+  obfs: salamander
+  obfs-password: cab59bccf46f0071ec7b87b7864ea2c15cc599b8249de642
+- name: 🇬🇧 GB-Hy2-023
+  type: hysteria2
+  server: 31.77.111.84
+  port: 443
+  password: c89d44e6-a870-4d43-bffe-8813999c6408
+  sni: seh.moodweb.top
+  obfs: salamander
+  obfs-password: cab59bccf46f0071ec7b87b7864ea2c15cc599b8249de642
+- name: 🇳🇱 NL-Hy2-024
   type: hysteria2
   server: 37.18.14.174
   port: 8444
   password: 0d428835-f81a-4915-91bb-e450a4fafdf0
   sni: o2.origincache.net
-- name: 🇺🇸 US-Hy2-017
+- name: 🇸🇮 SI-Hy2-025
+  type: hysteria2
+  server: 37.252.17.252
+  port: 443
+  password: gb:KeEPe6sQMHPMhcquOfu2x0nDArSinU2N
+  sni: atelier.asoft.help
+  alpn:
+  - h3
+- name: 🇺🇸 US-Hy2-026
+  type: hysteria2
+  server: 37.252.17.252
+  port: 443
+  password: us:KeEPe6sQMHPMhcquOfu2x0nDArSinU2N
+  sni: atelier.asoft.help
+  alpn:
+  - h3
+- name: 🇺🇸 US-Hy2-027
   type: hysteria2
   server: 38.76.150.108
   port: 36712
   password: AIcYjw5Oc9Rrrr9SGDUBbBIC
   sni: 38.76.150.108
   skip-cert-verify: true
-- name: 🇷🇺 RU-Hy2-018
+- name: 🇩🇪 DE-Hy2-028
+  type: hysteria2
+  server: 45.139.196.53
+  port: 443
+  password: 409d337a-0b96-44a4-a034-ff0febbbd2a5
+  sni: us.oneokser.com
+- name: 🇩🇪 DE-Hy2-029
+  type: hysteria2
+  server: 45.139.196.56
+  port: 443
+  password: 409d337a-0b96-44a4-a034-ff0febbbd2a5
+  sni: edge1.oneokser.com
+- name: 🇩🇪 DE-Hy2-030
+  type: hysteria2
+  server: 45.139.196.59
+  port: 443
+  password: 409d337a-0b96-44a4-a034-ff0febbbd2a5
+  sni: proxy.oneokser.com
+- name: 🇩🇪 DE-Hy2-031
+  type: hysteria2
+  server: 45.139.196.60
+  port: 443
+  password: 409d337a-0b96-44a4-a034-ff0febbbd2a5
+  sni: cache.oneokser.com
+- name: 🇷🇺 RU-Hy2-032
   type: hysteria2
   server: 45.152.113.35
   port: 443
   password: 31efe350-5dc4-0001-aa7b-d633100c52c8
   sni: svrwuvoncuaapgubkr.fcloudservices.site
-- name: 🇺🇸 US-Hy2-019
-  type: hysteria2
-  server: 47.89.232.46
-  port: 8443
-  password: 4afd4e1b1b0edd429b10d800a1cf64a7
-  sni: 47.89.232.46
-  skip-cert-verify: true
-- name: 🇺🇸 US-Hy2-020
+- name: 🇺🇸 US-Hy2-033
   type: hysteria2
   server: 47.89.232.46
   port: 8443
   password: 4afd4e1b1b0edd429b10d800a1cf64a7
   sni: hysteria2.local
   skip-cert-verify: true
-- name: 🇺🇸 US-Hy2-021
+- name: 🇺🇸 US-Hy2-034
   type: hysteria2
   server: 48.102.142.245
   port: 443
@@ -151,17 +248,7 @@ proxies:
   alpn:
   - h3
   skip-cert-verify: true
-- name: Hy2-022
-  type: hysteria2
-  server: 49.12.106.247
-  port: 8443
-  password: psTOQC1Rs6ZB2B69qPpZjopKqI_uiy6BA9VLJYHx3bY
-  sni: 49.12.106.247
-  alpn:
-  - h3
-  obfs: salamander
-  obfs-password: bGsXvXtL2Zg6qOCqIm1G9-sqr9qOcpsxZdnohYMUJdI
-- name: Hy2-023
+- name: Hy2-035
   type: hysteria2
   server: 49.12.106.247
   port: 8443
@@ -169,26 +256,28 @@ proxies:
   sni: 49.12.106.247
   obfs: salamander
   obfs-password: bGsXvXtL2Zg6qOCqIm1G9-sqr9qOcpsxZdnohYMUJdI
-- name: 🇺🇸 US-Hy2-024
+- name: 🇳🇱 NL-Hy2-036
+  type: hysteria2
+  server: 5.129.235.85
+  port: 443
+  password: gf1:gfhysteria2024
+  sni: google.com
+  skip-cert-verify: true
+- name: 🇺🇸 US-Hy2-037
   type: hysteria2
   server: 50.7.38.243
   port: 443
   password: d4ca9415f0eac7897472e1e5b86d2e96
   sni: promo.betust.net
-- name: 🇺🇸 US-Hy2-025
-  type: hysteria2
-  server: 66.94.121.46
-  port: 443
-  password: gf1:gfhysteria2024
-  sni: vk.com
   skip-cert-verify: true
-- name: 🇷🇴 RO-Hy2-026
+- name: 🇷🇴 RO-Hy2-038
   type: hysteria2
   server: 72.5.43.195
   port: 443
   password: 9f1c560b-441f-40a4-a5fd-14b81b53838e
   sni: buch-3.turbo-tunnel.com
-- name: 🇷🇺 RU-Hy2-027
+  skip-cert-verify: true
+- name: 🇷🇺 RU-Hy2-039
   type: hysteria2
   server: 78.159.250.204
   port: 8444
@@ -196,101 +285,62 @@ proxies:
   sni: o1.origincache.net
   alpn:
   - h3
-- name: 🇷🇺 RU-Hy2-028
+- name: 🇯🇵 JP-Hy2-040
   type: hysteria2
-  server: 81.177.219.10
+  server: 8.211.175.236
+  port: 8443
+  password: u63SxILNwtrQZ7Y1ZrFaZfsA
+  sni: 8.211.175.236
+  skip-cert-verify: true
+- name: 🇷🇺 RU-Hy2-041
+  type: hysteria2
+  server: 81.177.219.13
   port: 443
-  password: 1e93af79-4c6b-0001-9b68-aabba44efe57
-  sni: lglhxmimbuedtcpovu.fcloudservices.site
+  password: d985b3ed-d82f-0001-9b84-5919a0fb8774
+  sni: hqiffuhdkmjoppcgef.fcloudservices.site
   alpn:
   - h3
-- name: 🇷🇺 RU-Hy2-029
+- name: 🇷🇺 RU-Hy2-042
   type: hysteria2
-  server: 81.177.219.11
+  server: 81.177.219.13
   port: 443
-  password: 3509ffdb-56d3-0001-9dab-024864232100
-  sni: ytuytlybwiulxahxsm.fcloudservices.site
+  password: e527f6ef-0856-0001-9243-013f15fcd5eb
+  sni: hqiffuhdkmjoppcgef.fcloudservices.site
   alpn:
   - h3
-- name: 🇷🇺 RU-Hy2-030
+- name: 🇷🇺 RU-Hy2-043
   type: hysteria2
-  server: 81.177.219.11
+  server: 81.177.219.13
   port: 443
-  password: 42f3a2ea-af22-0001-82da-bae1f5450d59
-  sni: ytuytlybwiulxahxsm.fcloudservices.site
+  password: f23cd2e0-7910-0001-9a9e-d9772535a4d4
+  sni: hqiffuhdkmjoppcgef.fcloudservices.site
   alpn:
   - h3
-- name: 🇷🇺 RU-Hy2-031
+- name: 🇷🇺 RU-Hy2-044
   type: hysteria2
-  server: 81.177.219.11
+  server: 81.177.219.15
   port: 443
-  password: 60b8147c-24de-0001-8fec-05a3344b8696
-  sni: ytuytlybwiulxahxsm.fcloudservices.site
+  password: 66b56891-32fd-0001-9907-e9f9003dd191
+  sni: nrevoozbupcondsrbc.fcloudservices.site
   alpn:
   - h3
-- name: 🇷🇺 RU-Hy2-032
+- name: 🇷🇺 RU-Hy2-045
   type: hysteria2
-  server: 81.177.219.11
+  server: 81.177.219.15
   port: 443
-  password: 6e98f13a-49ad-0001-80ca-8365176ff24d
-  sni: ytuytlybwiulxahxsm.fcloudservices.site
+  password: 97efcb78-7fe1-0001-b038-4df3908e1d15
+  sni: nrevoozbupcondsrbc.fcloudservices.site
   alpn:
   - h3
-- name: 🇷🇺 RU-Hy2-033
+- name: 🇷🇺 RU-Hy2-046
   type: hysteria2
-  server: 81.177.219.11
+  server: 81.177.219.15
   port: 443
-  password: 9edfa909-54d8-0001-a576-08edb14fe0f3
-  sni: ytuytlybwiulxahxsm.fcloudservices.site
+  password: c5281566-08ae-0001-9e0e-bb6572ac67bf
+  sni: nrevoozbupcondsrbc.fcloudservices.site
   alpn:
   - h3
-- name: 🇷🇺 RU-Hy2-034
-  type: hysteria2
-  server: 81.177.219.11
-  port: 443
-  password: a2730804-4a05-0001-9e72-324bcb3eb17f
-  sni: ytuytlybwiulxahxsm.fcloudservices.site
-  alpn:
-  - h3
-- name: 🇷🇺 RU-Hy2-035
-  type: hysteria2
-  server: 81.177.219.11
-  port: 443
-  password: a6629da7-a3ab-0001-9f74-7069803ee41e
-  sni: ytuytlybwiulxahxsm.fcloudservices.site
-  alpn:
-  - h3
-- name: 🇷🇺 RU-Hy2-036
-  type: hysteria2
-  server: 81.177.219.11
-  port: 443
-  password: de5c96c3-51d4-0001-9c44-ca06547014f1
-  sni: ytuytlybwiulxahxsm.fcloudservices.site
-  alpn:
-  - h3
-- name: 🇷🇺 RU-Hy2-037
-  type: hysteria2
-  server: 81.177.219.12
-  port: 443
-  password: c24b31e6-6e53-0001-bf35-f04af90d632d
-  sni: vbfuaqixlbmcqehdmk.fcloudservices.site
-  alpn:
-  - h3
-- name: 🇷🇺 RU-Hy2-038
-  type: hysteria2
-  server: 81.177.219.3
-  port: 443
-  password: 0cb902e8-de2e-0001-9465-0a563f5efa2d
-  sni: qtxleqxhawoslllgdc.fcloudservices.site
-- name: 🇷🇺 RU-Hy2-039
-  type: hysteria2
-  server: 81.177.219.9
-  port: 443
-  password: 95317ccf-0184-0001-a6c9-2157338f3f94
-  sni: qospnctxoflmacqsro.fcloudservices.site
-  alpn:
-  - h3
-- name: 🇬🇧 GB-Hy2-040
+- name: 🇬🇧 GB-Hy2-047
   type: hysteria2
   server: 82.27.2.201
   port: 8444
@@ -298,7 +348,19 @@ proxies:
   sni: n-eu-oidh.amberfieldtech.com
   obfs: salamander
   obfs-password: s5QzprxeXIlUCLrTILWcY/n7XwLUTzYv
-- name: 🇺🇸 US-Hy2-041
+- name: Hy2-048
+  type: hysteria2
+  server: 89.40.70.197
+  port: 443
+  password: a4b069f8-c87a-424a-a196-46743963f06c
+  sni: big2.cf-data-sync.ru
+- name: Hy2-049
+  type: hysteria2
+  server: 89.45.45.159
+  port: 444
+  password: a8dffcbf-d83e-4711-8694-3a865c39704f
+  sni: tr-bur-02.theunknows.com
+- name: 🇺🇸 US-Hy2-050
   type: hysteria2
   server: berlin.stopurban.ru
   port: 443
@@ -307,18 +369,93 @@ proxies:
   alpn:
   - h3
   skip-cert-verify: true
-- name: Hy2-042
+- name: Hy2-051
   type: hysteria2
-  server: dc1.evilnet.lat
-  port: 443
-  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
-- name: Hy2-043
+  server: bg-sof-01.theunknows.com
+  port: 444
+  password: a8dffcbf-d83e-4711-8694-3a865c39704f
+  sni: bg-sof-01.theunknows.com
+  alpn:
+  - h3
+- name: 🇺🇸 US-Hy2-052
+  type: hysteria2
+  server: bg-sof-01.theunknows.com
+  port: 444
+  password: a8dffcbf-d83e-4711-8694-3a865c39704f
+  sni: bg-sof-01.theunknows.com
+- name: Hy2-053
+  type: hysteria2
+  server: credit.last-man-app.tokenized.name
+  port: 31502
+  password: 3ixaw517cxml1y9v
+  sni: credit.last-man-app.tokenized.name
+  obfs: salamander
+  obfs-password: i1zyg5s73ltoqjtn
+- name: Hy2-054
+  type: hysteria2
+  server: credit.last-man-app.tokenized.name
+  port: 31503
+  password: 3ixaw517cxml1y9v
+  sni: credit.last-man-app.tokenized.name
+  obfs: salamander
+  obfs-password: yk2qm9wy13f4skae
+- name: Hy2-055
+  type: hysteria2
+  server: credit.last-man-app.tokenized.name
+  port: 31505
+  password: 3ixaw517cxml1y9v
+  sni: credit.last-man-app.tokenized.name
+  obfs: salamander
+  obfs-password: loh0px1tcorccj9r
+- name: 🇺🇸 US-Hy2-056
+  type: hysteria2
+  server: credit.last-man-app.tokenized.name
+  port: 31506
+  password: 3ixaw517cxml1y9v
+  sni: credit.last-man-app.tokenized.name
+  obfs: salamander
+  obfs-password: dk2hvmwv6shbvzji
+- name: Hy2-057
   type: hysteria2
   server: dc1.evilnet.lat
   port: 443
   password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
   sni: dc1.evilnet.lat
-- name: Hy2-044
+- name: 🇩🇪 DE-Hy2-058
+  type: hysteria2
+  server: de28.h1cloud.net
+  port: 25469
+  password: ce519fe7-8b39-45bf-b696-329fd74870b8
+  sni: 90b787t.de32.h1clayd.shop
+  alpn:
+  - h3
+- name: 🇨🇿 CZ-Hy2-059
+  type: hysteria2
+  server: didi.roboniret.org
+  port: 443
+  password: 4163c5b9-524d-4272-848b-8c73e7a351e4
+  sni: didi.roboniret.org
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+- name: 🇨🇿 CZ-Hy2-060
+  type: hysteria2
+  server: ee.minonvpn.com
+  port: 443
+  password: c88aef5e-f53f-49e8-967e-dae4f4647eb2:c88aef5e-f53f-49e8-967e-dae4f4647eb2
+  sni: ee.minonvpn.com
+  alpn:
+  - h3
+- name: 🇺🇸 US-Hy2-061
+  type: hysteria2
+  server: img.chesslore.wiki
+  port: 443
+  password: 106a7dd1-8701-4016-82fb-eb75226390ff
+  sni: img.chesslore.wiki
+  alpn:
+  - h3
+- name: Hy2-062
   type: hysteria2
   server: itxa1poj.zibayeman.com
   port: 31229
@@ -328,7 +465,16 @@ proxies:
   - h3
   obfs: salamander
   obfs-password: 3o2w8n0teyh0syjs
-- name: 🇮🇷 IR-Hy2-045
+- name: 🇷🇺 RU-Hy2-063
+  type: hysteria2
+  server: kzrr.gosru.com
+  port: 443
+  password: 4163c5b9-524d-4272-848b-8c73e7a351e4
+  sni: kzrr.gosru.com
+  alpn:
+  - h3
+  - h2
+- name: 🇮🇷 IR-Hy2-064
   type: hysteria2
   server: n-eu-kdcs.cedarloopsync.com
   port: 8444
@@ -336,7 +482,7 @@ proxies:
   sni: n-eu-kdcs.cedarloopsync.com
   obfs: salamander
   obfs-password: sKt8jyHeuoAfPlYZqNqULtZAknPZatHF
-- name: 🇬🇧 GB-Hy2-046
+- name: 🇬🇧 GB-Hy2-065
   type: hysteria2
   server: n-eu-oidh.amberfieldtech.com
   port: 8444
@@ -344,24 +490,95 @@ proxies:
   sni: n-eu-oidh.amberfieldtech.com
   obfs: salamander
   obfs-password: s5QzprxeXIlUCLrTILWcY/n7XwLUTzYv
-- name: 🇸🇪 SE-Hy2-047
+- name: 🇬🇧 GB-Hy2-066
+  type: hysteria2
+  server: natures.mywire.org
+  port: 443
+  password: 9e6c4a8e-ce23-4616-90a7-d4ab442dad50
+  sni: natures.mywire.org
+  alpn:
+  - h3
+- name: 🇬🇧 GB-Hy2-067
+  type: hysteria2
+  server: natures.mywire.org
+  port: 443
+  password: 9e6c4a8e-ce23-4616-90a7-d4ab442dad50
+  sni: natures.mywire.org
+- name: 🇩🇪 DE-Hy2-068
+  type: hysteria2
+  server: nl.angelinavpn.com
+  port: 14443
+  password: 7ce0ea0c-34d8-4e4b-b4ed-cac22487e158
+  sni: top8hs.online
+- name: 🇩🇪 DE-Hy2-069
+  type: hysteria2
+  server: nl.angelinavpn.com
+  port: 14443
+  password: 7ce0ea0c-34d8-4e4b-b4ed-cac22487e158
+  sni: top8hs.online
+  skip-cert-verify: true
+- name: 🇬🇧 GB-Hy2-070
+  type: hysteria2
+  server: ru1.olympicvpn.online
+  port: 443
+  password: 8bbd1025-182e-4aa5-a745-6b8911ed4394
+  sni: ru1.olympicvpn.online
+  alpn:
+  - h3
+- name: 🇷🇺 RU-Hy2-071
+  type: hysteria2
+  server: rush.roboniret.org
+  port: 443
+  password: 4163c5b9-524d-4272-848b-8c73e7a351e4
+  sni: rush.roboniret.org
+  alpn:
+  - h3
+- name: Hy2-072
+  type: hysteria2
+  server: seh.moodweb.top
+  port: 443
+  password: c89d44e6-a870-4d43-bffe-8813999c6408
+  sni: seh.moodweb.top
+  alpn:
+  - h3
+  obfs: salamander
+  obfs-password: cab59bccf46f0071ec7b87b7864ea2c15cc599b8249de642
+- name: 🇸🇪 SE-Hy2-073
   type: hysteria2
   server: starlink-ft.251313.xyz
   port: 443
   password: https://xship.best
   sni: xship.top
   skip-cert-verify: true
-- name: 🇯🇵 JP-Hy2-048
+- name: Hy2-074
   type: hysteria2
-  server: tk-006.xiaoxiaobujidao.xyz
-  port: 443
-  password: ff664ac3-e1e8-4d3a-aa47-b76b89a1930e
-  sni: tk-006.xiaoxiaobujidao.xyz
-  skip-cert-verify: true
-- name: 🇭🇰 HK-Hy2-049
+  server: tr-bur-01.theunknows.com
+  port: 444
+  password: a8dffcbf-d83e-4711-8694-3a865c39704f
+  sni: tr-bur-01.theunknows.com
+  alpn:
+  - h3
+- name: Hy2-075
   type: hysteria2
-  server: vpn-hk-004.fastervpn.world
+  server: tr-bur-02.theunknows.com
+  port: 444
+  password: a8dffcbf-d83e-4711-8694-3a865c39704f
+  sni: tr-bur-02.theunknows.com
+  alpn:
+  - h3
+- name: 🇧🇷 BR-Hy2-076
+  type: hysteria2
+  server: tw111.gosru.com
   port: 443
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: vpn-hk-004.fastervpn.world
-  skip-cert-verify: true
+  password: 4163c5b9-524d-4272-848b-8c73e7a351e4
+  sni: tw111.gosru.com
+  alpn:
+  - h3
+- name: 🇺🇸 US-Hy2-077
+  type: hysteria2
+  server: vesper-4n7.stc.baby
+  port: 443
+  password: 12353c60-721a-49b2-bac2-4fb5077c4aa6
+  sni: vesper-4n7.stc.baby
+  alpn:
+  - h3
