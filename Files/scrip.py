@@ -677,6 +677,11 @@ def generate_readme(convert_stats, github_repo_path=GITHUB_REPO_PATH,
   <sub>{health_line(convert_stats.get('health') or {})}</sub>
 </p>
 
+> **使用前请先阅读 [免责声明](https://github.com/{github_repo_path}/blob/{github_branch}/DISCLAIMER.md)。**
+> 本项目只做数据聚合与格式转换，不运营节点、不收取费用、**不作任何担保**；
+> 无偿公开的节点由未知第三方运营，其运营者可记录、篡改、注入你的流量。
+> **请勿通过此类节点登录网上银行、支付、政务、企业内网等敏感系统。**
+
 ## 订阅
 
 把链接粘贴到客户端的「订阅 / 远程配置」即可。
@@ -714,8 +719,14 @@ def generate_readme(convert_stats, github_repo_path=GITHUB_REPO_PATH,
 
 ## 免责声明
 
-本项目只做公开数据的聚合与格式转换，不托管、不提供、不保证任何节点。
-节点均来自互联网公开来源，请在遵守所在地法律法规的前提下使用，风险自负。
+**本项目仅做公开数据的聚合与格式转换**：不运营、不托管、不提供任何节点或网络通道，不收取任何费用。输出内容全部抓取自互联网第三方公开来源，未经任何安全审计。
+
+本项目按「现状」提供，**不作任何明示或默示担保**，不保证节点可用、安全、稳定或持续更新；本页与 `configs/status.json` 中的存活率仅为某一探测点在该时刻的 TCP 握手结果，**不等于节点可用**。
+
+请在**遵守所在地法律法规（含跨境联网与网络安全相关规定）**的前提下使用，全部后果由使用者自行承担。本项目不面向未成年人。
+
+完整条款——包括知识产权与再分发限制、第三方来源说明、安全与隐私风险告知、责任限制及其法定边界、通知与删除流程——见 [`DISCLAIMER.md`](https://github.com/{github_repo_path}/blob/{github_branch}/DISCLAIMER.md)。**访问、克隆、订阅或使用即视为接受该文件全部内容。**
+
 问题请提交 [Issues](https://github.com/{github_repo_path}/issues)。
 """
 
