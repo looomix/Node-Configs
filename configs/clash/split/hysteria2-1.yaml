@@ -1,12 +1,19 @@
-# hysteria2 第 1 片，25 个节点，可作为 proxy-provider
+# hysteria2 第 1 片，18 个节点，可作为 proxy-provider
 proxies:
-- name: 🇳🇱 NL-Hy2-001
+- name: 🇺🇸 US-Hy2-001
+  type: hysteria2
+  server: 129.146.93.145
+  port: 443
+  password: 2621ab20b7e37eedec887eb440063566
+  sni: www.bing.com
+  skip-cert-verify: true
+- name: 🇧🇪 BE-Hy2-002
   type: hysteria2
   server: 146.103.102.187
   port: 443
   password: 9acefc01-f649-42f8-a09e-9d62414f140b
   sni: docs.blog-forme.ru
-- name: 🇺🇸 US-Hy2-002
+- name: 🇺🇸 US-Hy2-003
   type: hysteria2
   server: 153.52.146.11
   port: 443
@@ -15,27 +22,7 @@ proxies:
   alpn:
   - h3
   skip-cert-verify: true
-- name: 🇦🇺 AU-Hy2-003
-  type: hysteria2
-  server: 159.13.55.48
-  port: 20000
-  password: b42d90fa667942aebc734d60
-  sni: hy2-au2.whuiy.xyz
-  obfs: salamander
-  obfs-password: b42d90fa667942aebc734d60
-- name: 🇪🇬 EG-Hy2-004
-  type: hysteria2
-  server: 179.236.128.5
-  port: 443
-  password: 78a6a052-b09d-4004-b6f0-0afcf6dba8cd
-  sni: cli3495.de2-vk6.wcloud.su
-- name: Hy2-005
-  type: hysteria2
-  server: 194.146.47.110
-  port: 443
-  password: 5f9bc9fb-5e7b-46de-b745-b30ebdf2827d
-  sni: decoderkernel.newbuzideas.org
-- name: 🇩🇪 DE-Hy2-006
+- name: 🇩🇪 DE-Hy2-004
   type: hysteria2
   server: 212.227.235.66
   port: 8444
@@ -44,7 +31,7 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: BRSoROSPGCIHlaUB
-- name: 🇩🇪 DE-Hy2-007
+- name: 🇩🇪 DE-Hy2-005
   type: hysteria2
   server: 212.227.235.66
   port: 8445
@@ -53,26 +40,14 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: BRSoROSPGCIHlaUB
-- name: 🇩🇪 DE-Hy2-008
-  type: hysteria2
-  server: 217.60.94.247
-  port: 443
-  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
-  sni: dc1.evilnet.lat
-- name: Hy2-009
-  type: hysteria2
-  server: 31.58.118.183
-  port: 443
-  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
-  sni: dc1.evilnet.lat
-- name: 🇺🇸 US-Hy2-010
+- name: 🇺🇸 US-Hy2-006
   type: hysteria2
   server: 47.89.232.46
   port: 8443
   password: 4afd4e1b1b0edd429b10d800a1cf64a7
   sni: 47.89.232.46%2cus
   skip-cert-verify: true
-- name: 🇺🇸 US-Hy2-011
+- name: 🇺🇸 US-Hy2-007
   type: hysteria2
   server: 48.102.142.245
   port: 443
@@ -81,34 +56,14 @@ proxies:
   alpn:
   - h3
   skip-cert-verify: true
-- name: Hy2-012
-  type: hysteria2
-  server: 5.175.136.248
-  port: 443
-  password: 5f9bc9fb-5e7b-46de-b745-b30ebdf2827d
-  sni: parcelgamma.ratethatrestaurant.org
-- name: 🇩🇪 DE-Hy2-013
-  type: hysteria2
-  server: 5.175.138.200
-  port: 443
-  password: 50e5a764-4a91-477a-b7be-79a75a63feeb
-  sni: www.kanatetrad.com
-  alpn:
-  - h3
-- name: Hy2-014
-  type: hysteria2
-  server: 50.7.177.156
-  port: 443
-  password: 9f9f7f19-c093-4d06-b51d-6a14d6ca58cd
-  sni: media.syn2.site
-- name: 🇫🇷 FR-Hy2-015
+- name: 🇫🇷 FR-Hy2-008
   type: hysteria2
   server: 62.210.124.146
   port: 22000
   password: dongtaiwang.com
   sni: www.microsoft.com
   skip-cert-verify: true
-- name: 🇸🇬 SG-Hy2-016
+- name: 🇸🇬 SG-Hy2-009
   type: hysteria2
   server: 66.42.62.253
   port: 443
@@ -117,21 +72,28 @@ proxies:
   skip-cert-verify: true
   obfs: salamander
   obfs-password: DjFbPdJgVUbY3WtH3TgAn6T5Mkxqw6OY
-- name: 🇸🇬 SG-Hy2-017
+- name: 🇸🇬 SG-Hy2-010
   type: hysteria2
   server: 66.90.116.144
   port: 443
   password: ff7af332-575f-4078-b4cc-0c6945a90fa6
   sni: app.streamru30.net
-- name: 🇺🇸 US-Hy2-018
+- name: 🇩🇪 DE-Hy2-011
   type: hysteria2
-  server: 84.32.129.104
+  server: 77.73.70.123
   port: 443
-  password: 432a6c28-d3f3-4738-9324-a94141ae01f4
-  sni: hy-us-102-154.w-mebel.pro
+  password: 7f4686f2-2a5e-4eb7-971e-0b7404a742f1
+  sni: ru5.rapiragroup.top
   alpn:
   - h3
-- name: 🇺🇸 US-Hy2-019
+- name: 🇯🇵 JP-Hy2-012
+  type: hysteria2
+  server: 8.211.175.236
+  port: 8443
+  password: u63SxILNwtrQZ7Y1ZrFaZfsA
+  sni: "off"
+  skip-cert-verify: true
+- name: 🇵🇱 PL-Hy2-013
   type: hysteria2
   server: 84.32.129.92
   port: 443
@@ -139,13 +101,19 @@ proxies:
   sni: hy-us-102-154.w-mebel.pro
   alpn:
   - h3
-- name: 🇩🇪 DE-Hy2-020
+- name: 🇺🇿 UZ-Hy2-014
   type: hysteria2
-  server: 94.249.177.44
+  server: 84.32.214.165
   port: 443
-  password: 50e5a764-4a91-477a-b7be-79a75a63feeb
-  sni: suboard.net
-- name: 🇺🇸 US-Hy2-021
+  password: 432a6c28-d3f3-4738-9324-a94141ae01f4
+  sni: hy-lt-443.w-mebel.pro
+- name: 🇺🇸 US-Hy2-015
+  type: hysteria2
+  server: 88.216.57.204
+  port: 443
+  password: 432a6c28-d3f3-4738-9324-a94141ae01f4
+  sni: hy-us-102-154.w-mebel.pro
+- name: 🇺🇸 US-Hy2-016
   type: hysteria2
   server: berlin.stopurban.ru
   port: 443
@@ -154,29 +122,16 @@ proxies:
   alpn:
   - h3
   skip-cert-verify: true
-- name: 🇧🇷 BR-Hy2-022
+- name: 🇧🇷 BR-Hy2-017
   type: hysteria2
   server: cli3495.de2-vk6.wcloud.su
   port: 443
   password: 78a6a052-b09d-4004-b6f0-0afcf6dba8cd
   sni: cli3495.de2-vk6.wcloud.su
-- name: 🇧🇷 BR-Hy2-023
-  type: hysteria2
-  server: edge.rivenelo.top
-  port: 54183
-  password: 184b710d-9dff-46f7-8d9e-8d9969412d17
-  sni: edge.rivenelo.top
-- name: 🇺🇸 US-Hy2-024
+- name: 🇺🇸 US-Hy2-018
   type: hysteria2
   server: promo.betust.net
   port: 443
   password: d4ca9415f0eac7897472e1e5b86d2e96
   sni: promo.betust.net
-  skip-cert-verify: true
-- name: Hy2-025
-  type: hysteria2
-  server: vpn-kr-003.fastervpn.world
-  port: 443
-  password: H7mP2xY9kJ4nQ8wR5tF6vB3z
-  sni: vpn-kr-003.fastervpn.world
   skip-cert-verify: true
