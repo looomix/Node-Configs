@@ -1,6 +1,7 @@
-"""把分享链接（vmess/vless/trojan/ss/ssr/hysteria2/tuic）转换成 Clash 配置。
+"""Convert share links (vmess/vless/trojan/ss/ssr/hysteria2/tuic) into Clash configs.
 
-只做纯函数转换，不依赖网络。无法解析的链接统一返回 None，由调用方统计丢弃。
+Pure functions only, no network access. Links that cannot be parsed return None
+and are counted as dropped by the caller.
 """
 
 import base64
@@ -8,12 +9,13 @@ import json
 import re
 from urllib.parse import parse_qs, unquote, urlsplit
 
-# 各客户端真正认识的 Shadowsocks 加密方式。
+# Shadowsocks ciphers that clients actually recognize.
 #
-# 这里必须逐字匹配客户端实现的枚举：名字写错时 mihomo 不会「跳过这个
-# 节点」，而是在**解析配置**阶段报错并拒绝整份文件，用户那边看到的就是
-# 「无法导入」。典型例子是 chacha20-poly1305 —— 这个名字 mihomo 不认识，
-# 正式名称是 chacha20-ietf-poly1305（机场/订阅里两种写法都很常见）。
+# These must match the client's enum verbatim: when a name is wrong, mihomo does
+# not "skip that node" -- it errors out while **parsing the config** and rejects
+# the whole file, which users see as "failed to import". A typical example is
+# chacha20-poly1305, which mihomo does not know; the official name is
+# chacha20-ietf-poly1305 (both spellings are common in providers/subscriptions).
 CLASH_SS_CIPHERS = frozenset({
     'aes-128-gcm', 'aes-192-gcm', 'aes-256-gcm',
     'aes-128-cfb', 'aes-192-cfb', 'aes-256-cfb',
@@ -25,7 +27,7 @@ CLASH_SS_CIPHERS = frozenset({
     'none',
 })
 
-# 客户端互为别名/旧名的写法，统一收敛成规范名
+# Spellings that are aliases/legacy names between clients, normalized to canonical names.
 SS_CIPHER_ALIASES = {
     'chacha20-poly1305': 'chacha20-ietf-poly1305',
     'chacha20-poly1305-ietf': 'chacha20-ietf-poly1305',
@@ -40,8 +42,9 @@ SS_CIPHER_ALIASES = {
 
 SUPPORTED_TYPES = ('vmess', 'vless', 'trojan', 'ss', 'ssr', 'hysteria2', 'tuic')
 
-# scheme -> 提取分类。抓取端（scrip）与校验端（check_config）都以这一份为准，
-# 避免两边各写一套后出现「抓进来了却校验不过」或反向漏检。
+# scheme -> extraction category. Both the scraper (scrip) and the validator
+# (check_config) rely on this single table, so the two sides cannot drift into
+# "scraped but fails validation" or vice versa.
 SCHEME_TO_CATEGORY = {
     'vmess': 'Vmess',
     'vless': 'Vless',
@@ -55,16 +58,17 @@ SCHEME_TO_CATEGORY = {
     'hysteria2': 'Hysteria2',
 }
 
-# mihomo 的 transport 白名单。Xray 的写法跟 mihomo 不完全一致
-# （raw / gun / splithttp …），出现不认识的值时 mihomo 会直接
-# 「unsupported network」整份配置加载失败，所以先归一、再按白名单过滤。
+# mihomo transport whitelist. Xray's naming differs from mihomo's in places
+# (raw / gun / splithttp ...); on an unknown value mihomo fails to load the whole
+# config with "unsupported network", so normalize first and then filter by whitelist.
 #
-# `xhttp` 从 mihomo v1.19 起支持（实测 v1.19.34 通过），是目前最大的可回收来源：
-# 源站里有几百个 vless 用 xhttp/splithttp 传输，之前被整体丢弃。
+# `xhttp` has been supported since mihomo v1.19 (verified with v1.19.34) and is
+# currently the largest recoverable source: hundreds of vless nodes from upstream
+# sources use xhttp/splithttp transport and were previously dropped wholesale.
 CLASH_NETWORKS = frozenset({'tcp', 'ws', 'grpc', 'h2', 'httpupgrade', 'xhttp'})
 
-# xhttp 的 mode 是 mihomo 逐字匹配的枚举（大小写敏感，Auto/AUTO 都会报
-# `xhttp mode AUTO is not implemented yet`），只有这四个可用。
+# xhttp's mode is an enum matched verbatim by mihomo (case-sensitive; Auto/AUTO
+# fail with `xhttp mode AUTO is not implemented yet`), and only these four work.
 XHTTP_MODES = frozenset({'auto', 'packet-up', 'stream-one', 'stream-up'})
 
 NETWORK_ALIASES = {
@@ -78,14 +82,14 @@ NETWORK_ALIASES = {
 
 
 def normalize_network(value, default='tcp'):
-    """把各内核的 transport 写法收敛成统一名字。"""
+    """Collapse each core's transport spelling into one unified name."""
     text = str(value or '').strip().lower()
     if not text:
         return default
     return NETWORK_ALIASES.get(text, text)
 
 
-# uTLS 指纹白名单
+# uTLS fingerprint whitelist
 CLASH_FINGERPRINTS = ('chrome', 'firefox', 'safari', 'ios', 'android',
                       'edge', '360', 'qq', 'random', 'randomized')
 
@@ -94,9 +98,9 @@ HY2_OBFS_TYPES = frozenset({'salamander'})
 TUIC_CONGESTION = frozenset({'cubic', 'new_reno', 'bbr'})
 TUIC_UDP_RELAY = frozenset({'native', 'quic'})
 
-# SSR 的 protocol / obfs 取值同样是「认不出就整份配置失败」。
-# 下面两份清单是用 mihomo v1.19.34 逐个试出来的（auth_chain_c、verify_sha1、
-# tls_ticket 等都会被判定 unsupported）。
+# SSR's protocol / obfs values likewise fail the whole config when unrecognized.
+# The two lists below were tested one by one against mihomo v1.19.34 (auth_chain_c,
+# verify_sha1, tls_ticket, etc. are all reported as unsupported).
 SSR_PROTOCOLS = frozenset({
     'origin', 'auth_sha1_v4', 'auth_aes128_md5', 'auth_aes128_sha1',
     'auth_chain_a', 'auth_chain_b',
@@ -114,7 +118,7 @@ UUID_DASHED = re.compile(
     r'[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')
 _UUID_BARE = re.compile(r'^[0-9a-fA-F]{32}$')
 
-# 插件名归一：不同客户端/机场写法不一样
+# Plugin name normalization: clients and providers spell them differently.
 SS_PLUGIN_ALIASES = {
     'obfs': 'obfs-local',
     'obfs-local': 'obfs-local',
@@ -167,16 +171,17 @@ def _truthy(value):
 
 
 def normalize_ss_method(method):
-    """把各家写法不一的加密方式收敛成客户端认识的规范名。"""
+    """Collapse the different spellings of ciphers into the canonical client name."""
     method = str(method or '').strip().lower()
     return SS_CIPHER_ALIASES.get(method, method)
 
 
 def normalize_uuid(value):
-    """校验并规范化 UUID；不是合法 UUID 时返回空串。
+    """Validate and normalize a UUID; return an empty string if it is not valid.
 
-    mihomo 解析 vmess/vless 时会 `uuid.FromString`，格式不对就直接报错，
-    同样是「一个节点拖垮整份配置」，所以必须在解析阶段拦住。
+    mihomo calls `uuid.FromString` when parsing vmess/vless and errors out on a
+    bad format -- again "one node breaks the whole config" -- so it must be
+    stopped at the parsing stage.
     """
     text = str(value or '').strip().lower()
     if UUID_DASHED.match(text):
@@ -187,24 +192,24 @@ def normalize_uuid(value):
     return ''
 
 
-# REALITY 的 short-id 必须是偶数位十六进制（0~8 字节）
+# REALITY's short-id must be an even number of hex digits (0-8 bytes)
 SHORT_ID_RE = re.compile(r'^(?:[0-9a-fA-F]{2}){0,8}$')
 
 
 def normalize_short_id(value):
-    """REALITY 的 short-id 必须是偶数位十六进制；写错 mihomo 会整份配置报错。"""
+    """REALITY's short-id must be an even number of hex digits; a bad value fails the whole config in mihomo."""
     text = str(value or '').strip()
     return text.lower() if SHORT_ID_RE.match(text) else ''
 
 
 def normalize_fingerprint(value):
-    """把各家风格的指纹名映射到 uTLS 认识的名字；认不出返回空串。"""
+    """Map various fingerprint spellings to names uTLS recognizes; return '' if unknown."""
     text = str(value or '').strip().lower()
     if not text:
         return ''
     if text in CLASH_FINGERPRINTS:
         return text
-    # hello<浏览器>_<版本> 这类写法在源站很常见，取内含的浏览器名
+    # Spellings like hello<browser>_<version> are common in sources; take the browser name inside.
     for name in sorted(CLASH_FINGERPRINTS, key=len, reverse=True):
         if name in text:
             return name
@@ -224,7 +229,7 @@ def base64_byte_len(value):
 
 
 def ss_key_len_ok(method, password):
-    """2022-blake3 系列对密钥字节数有硬性要求，长度不对客户端会拒绝启动。"""
+    """The 2022-blake3 family has a hard key-length requirement; clients refuse to start if it is wrong."""
     if not method.startswith('2022-blake3'):
         return True
     need = 16 if 'aes-128' in method else 32
@@ -247,7 +252,7 @@ def _base_node(node_type, name, server, port):
 
 
 # --------------------------------------------------------------------------
-# 各协议解析
+# Per-protocol parsing
 # --------------------------------------------------------------------------
 
 def _parse_vmess(uri):
@@ -303,7 +308,7 @@ def _parse_vless(uri):
     node['network'] = normalize_network(_first(query, 'type'))
     node['path'] = _first(query, 'path') or '/'
     node['host'] = _first(query, 'host')
-    # xhttp / splithttp 的 mode（auto、packet-up、stream-up、stream-one）
+    # xhttp / splithttp mode (auto, packet-up, stream-up, stream-one)
     node['xhttp_mode'] = _first(query, 'mode')
     node['service_name'] = _first(query, 'serviceName', 'servicename') or (
         node['path'] if node['network'] == 'grpc' else '')
@@ -329,7 +334,8 @@ def _parse_trojan(uri):
         return None
 
     query = _query_dict(parts)
-    # 密码里可能含冒号，urlsplit 会把它拆成 username/password，这里拼回去
+    # Passwords may contain colons, which urlsplit splits into username/password;
+    # join them back together here.
     password = unquote(parts.username)
     if parts.password:
         password = f"{password}:{unquote(parts.password)}"
@@ -347,8 +353,9 @@ def _parse_trojan(uri):
     security = (_first(query, 'security') or 'tls').lower()
     node['tls'] = security != 'none'
     node['reality'] = security == 'reality'
-    # trojan + REALITY 也很常见（security=reality&pbk=...&sid=...）。
-    # 之前只读 security，密钥被丢掉后客户端会拿普通 TLS 去连，必然失败。
+    # trojan + REALITY is also common (security=reality&pbk=...&sid=...).
+    # It used to read only security, dropping the key, so clients connected with
+    # plain TLS and always failed.
     node['reality_pbk'] = _first(query, 'pbk')
     node['reality_sid'] = normalize_short_id(_first(query, 'sid'))
     if node['reality_pbk']:
@@ -396,7 +403,8 @@ def _parse_tuic(uri):
     else:
         node['uuid'] = userinfo
         node['password'] = unquote(parts.password or '')
-    # 32 位无横线的写法也统一补成标准 UUID，未规范化时留给出口闸判断
+    # Normalize the 32-char dashless form to a standard UUID too; unnormalized
+    # values are left for the exit gate to judge.
     node['uuid'] = normalize_uuid(node['uuid']) or node['uuid']
     node['sni'] = _first(query, 'sni', 'peer')
     node['alpn'] = _alpn_list(_first(query, 'alpn'))
@@ -408,7 +416,8 @@ def _parse_tuic(uri):
 
 
 def _parse_ss(uri):
-    # 有的源站用 shadowsocks:// 这个长写法，按固定长度截会切错位置
+    # Some sources use the long shadowsocks:// scheme; slicing by a fixed length
+    # would cut at the wrong position.
     _, body = uri.split('://', 1)
     name = ''
     if '#' in body:
@@ -455,8 +464,9 @@ def _parse_ss(uri):
     node['method'] = method
     node['password'] = password
 
-    # 插件参数形如 plugin=v2ray-plugin;mode=websocket;host=a.com;path=/ws
-    # 整串塞给客户端会直接失效，这里拆成插件名与参数两部分
+    # Plugin parameters look like plugin=v2ray-plugin;mode=websocket;host=a.com;path=/ws.
+    # Passing the whole string to the client silently breaks it, so split it into
+    # plugin name and options.
     raw_plugin = (query.get('plugin') or '').strip()
     plugin_name, plugin_opts = '', ''
     if raw_plugin:
@@ -518,7 +528,7 @@ _PARSERS = {
 
 
 def parse_uri(uri):
-    """把一条分享链接解析成统一的节点字典；无法解析返回 None。"""
+    """Parse a share link into a unified node dict; return None if it cannot be parsed."""
     if not isinstance(uri, str):
         return None
     uri = uri.strip()
@@ -542,13 +552,13 @@ def parse_uri(uri):
 
 
 def is_valid_ss(uri):
-    """判断一条 ss:// 是否真的是可用的 Shadowsocks 链接。"""
+    """Return whether an ss:// link is really a usable Shadowsocks link."""
     node = _parse_ss(uri) if isinstance(uri, str) and uri.startswith('ss://') else None
     return node is not None
 
 
 # --------------------------------------------------------------------------
-# Clash（mihomo / Clash.Meta）输出
+# Clash (mihomo / Clash.Meta) output
 # --------------------------------------------------------------------------
 
 def _clash_transport(proxy, node):
@@ -560,7 +570,7 @@ def _clash_transport(proxy, node):
             opts['headers'] = {'Host': node['host']}
         proxy['ws-opts'] = opts
     elif network == 'httpupgrade':
-        # mihomo 没有独立的 httpupgrade transport，等价写法是 ws + v2ray-http-upgrade
+        # mihomo has no standalone httpupgrade transport; the equivalent is ws + v2ray-http-upgrade.
         proxy['network'] = 'ws'
         opts = {'path': node.get('path') or '/', 'v2ray-http-upgrade': True}
         if node.get('host'):
@@ -578,9 +588,9 @@ def _clash_transport(proxy, node):
     elif network == 'xhttp':
         proxy['network'] = 'xhttp'
         opts = {'path': node.get('path') or '/'}
-        # mihomo 的 xhttp-opts.host 必须**是字符串**：写成数组会报
+        # mihomo's xhttp-opts.host **must be a string**: an array triggers
         # `expected type 'string', got unconvertible type '[]interface {}'`
-        # 而拒绝加载整份配置（与 h2-opts.host 正好相反，别混用）。
+        # and rejects the whole config (the opposite of h2-opts.host -- do not mix them up).
         if node.get('host'):
             opts['host'] = str(node['host'])
         mode = str(node.get('xhttp_mode') or '').strip().lower()
@@ -609,7 +619,7 @@ def _clash_tls(proxy, node):
 
 
 def _ss_plugin_options(node):
-    """把 plugin_opts 的 `k=v;k2=v2` 解析成字典，无值的裸键（如 tls）记为 true。"""
+    """Parse plugin_opts `k=v;k2=v2` into a dict; bare keys (like tls) become 'true'."""
     options = {}
     for item in (node.get('plugin_opts') or '').split(';'):
         item = item.strip()
@@ -624,14 +634,15 @@ def _ss_plugin_options(node):
 
 
 def _clash_ss_plugin(proxy, node):
-    """处理 Shadowsocks 插件；返回 False 表示该插件 Clash 无法表达。"""
+    """Handle the Shadowsocks plugin; return False if Clash cannot express it."""
     raw = (node.get('plugin') or '').strip().lower()
     if not raw:
         return True
 
     plugin = SS_PLUGIN_ALIASES.get(raw)
     if not plugin:
-        # 认不出的插件不能降级成裸 SS，否则客户端连得上端口却握手失败
+        # An unknown plugin must not be downgraded to bare SS, or clients connect
+        # to the port but fail the handshake.
         return False
 
     options = _ss_plugin_options(node)
@@ -670,7 +681,7 @@ def _clash_ss_plugin(proxy, node):
 
 
 def clash_proxy(node):
-    """节点字典 -> Clash proxy 条目；返回 None 表示 Clash 无法表达。"""
+    """Node dict -> Clash proxy entry; return None if Clash cannot express it."""
     name = node['name']
     proxy = {'name': name, 'type': node['type'],
              'server': node['server'], 'port': node['port']}
@@ -702,7 +713,8 @@ def clash_proxy(node):
         proxy['cipher'] = node['method']
         proxy['password'] = node['password']
         proxy['udp'] = True
-        # 插件映射失败时不能降级成裸 SS（会连不上），直接放弃这个节点
+        # A failed plugin mapping must not be downgraded to bare SS (it would not
+        # connect); drop the node instead.
         if not _clash_ss_plugin(proxy, node):
             return None
 
@@ -721,8 +733,8 @@ def clash_proxy(node):
         proxy['password'] = node['password']
         if node.get('sni'):
             proxy['sni'] = node['sni']
-        # hy2 走 HTTP/3，服务端通常只接受 h3；分享链接里的 alpn 丢掉会让
-        # QUIC 握手直接失败（表现为「节点能连但没流量」）。
+        # hy2 runs over HTTP/3 and servers usually only accept h3; dropping alpn
+        # from the share link makes the QUIC handshake fail ("node connects but no traffic").
         if node.get('alpn'):
             proxy['alpn'] = node['alpn']
         if node.get('insecure'):
@@ -749,12 +761,13 @@ def clash_proxy(node):
 
 
 # --------------------------------------------------------------------------
-# 出口前的最后一道闸
+# The last gate before output
 #
-# 客户端对「不认识的字段值」是**整份配置拒绝加载**，而不是跳过单条：
-# 加密方式写错、UUID 非法、2022 密钥长度不对、transport 不认识……任意一条都会让
-# 用户看到「导入失败」。所以每个节点在写入前都要过一遍白名单校验，宁可丢一条，
-# 也不能让 2000 条配置全部作废。
+# Clients **reject the whole config** on an "unrecognized field value" instead of
+# skipping a single entry: a wrong cipher, an invalid UUID, a wrong 2022 key
+# length, an unknown transport ... any one of them shows "import failed" to the
+# user. So every node goes through a whitelist validation before writing; better
+# to drop one node than invalidate 2000 entries of config.
 # --------------------------------------------------------------------------
 
 def _port_ok(port):
@@ -765,7 +778,7 @@ def _port_ok(port):
 
 
 def sanitize_clash_proxy(proxy, node):
-    """校验并修正 Clash proxy；返回 (proxy, '') 或 (None, 丢弃原因)。"""
+    """Validate and fix a Clash proxy; return (proxy, '') or (None, drop reason)."""
     if not proxy:
         return None, 'unsupported'
 
@@ -781,7 +794,7 @@ def sanitize_clash_proxy(proxy, node):
         if (node.get('network') or 'tcp').lower() not in CLASH_NETWORKS:
             return None, f"network:{node.get('network')}"
         if (node.get('network') or '').lower() == 'xhttp':
-            # 这两个字段写错都是「整份配置拒绝加载」，出口前再兜一次
+            # Both fields cause "reject the whole config" if wrong; double-check at the exit.
             opts = proxy.get('xhttp-opts')
             if isinstance(opts, dict):
                 if 'host' in opts and not isinstance(opts['host'], str):
@@ -811,7 +824,7 @@ def sanitize_clash_proxy(proxy, node):
             return None, f'key:{cipher}'
 
     if node_type == 'ssr':
-        # mihomo 对 SSR 的 protocol / obfs 也是整份配置级别的校验
+        # mihomo validates SSR protocol / obfs at the whole-config level too.
         protocol = str(proxy.get('protocol') or 'origin').lower()
         if protocol not in SSR_PROTOCOLS:
             return None, f'ssr-protocol:{protocol}'
@@ -831,8 +844,9 @@ def sanitize_clash_proxy(proxy, node):
         else:
             proxy.pop('client-fingerprint', None)
 
-    # security=reality 却没带 pbk 的链接一定连不上：客户端只会按普通 TLS 握手，
-    # 服务端却要求 REALITY，最终表现是「节点能连但没流量」。这类残片直接丢弃。
+    # A link with security=reality but no pbk can never connect: the client does a
+    # plain TLS handshake while the server demands REALITY, ending in "node
+    # connects but no traffic". Drop such fragments outright.
     if node.get('reality') and not node.get('reality_pbk'):
         return None, 'reality'
 
@@ -854,7 +868,7 @@ def sanitize_clash_proxy(proxy, node):
             proxy.pop('obfs-password', None)
 
     if node_type == 'tuic':
-        # mihomo 的 tuic 会把 uuid 当 UUID 解析，非法值同样是整份配置加载失败
+        # mihomo's tuic parses uuid as a UUID; an invalid value also fails the whole config.
         if not UUID_DASHED.match(str(proxy.get('uuid') or '')):
             return None, 'uuid'
         if proxy.get('congestion-controller') not in TUIC_CONGESTION:

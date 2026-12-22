@@ -7,62 +7,62 @@
 </p>
 
 <p align="center">
-  聚合公开节点，转换成 <b>Clash / mihomo</b> 可直接导入的配置<br>
-  每 12 小时自动更新 · 最后更新 <b>2026-12-22 04:59</b><br>
-  <sub>最近一次 TCP 探测：4147/4435 可连通（<b>94%</b>），已剔除 101 个拒绝连接的地址</sub>
+  Aggregates public proxy nodes and converts them into ready-to-import <b>Clash / mihomo</b> configs<br>
+  Auto-updated every 12 hours · Last updated <b>2026-12-22 04:59</b><br>
+  <sub>Latest TCP probe: 4147/4435 reachable (<b>94%</b>), 101 refused addresses removed</sub>
 </p>
 
-> **使用前请先阅读 [免责声明](https://github.com/looomix/Node-Configs/blob/main/DISCLAIMER.md)。**
-> 本项目只做数据聚合与格式转换，不运营节点、不收取费用、**不作任何担保**；
-> 无偿公开的节点由未知第三方运营，其运营者可记录、篡改、注入你的流量。
-> **请勿通过此类节点登录网上银行、支付、政务、企业内网等敏感系统。**
+> **Please read the [Disclaimer](https://github.com/looomix/Node-Configs/blob/main/DISCLAIMER.md) before use.**
+> This project only aggregates data and converts formats. It does not operate any nodes and charges no fees, and it provides **no warranty of any kind**;
+> freely published nodes are operated by unknown third parties, which can log, tamper with, or inject into your traffic.
+> **Do not use these nodes to sign in to online banking, payment systems, government services, corporate intranets, or any other sensitive system.**
 
-## 订阅
+## Subscription
 
-把链接粘贴到客户端的「订阅 / 远程配置」即可。
+Paste the link into your client's "Subscription / Remote Config" field.
 
-| 客户端 | 链接 | 说明 |
+| Client | Link | Notes |
 |:---|:---|:---|
-| **Clash / mihomo** | [`config.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) · [镜像](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) | 节点 + 策略组 + 国内直连规则 |
-| **v2rayN / v2rayNG** | [`AllProtocols.txt`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.txt) · [`base64`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.b64.txt) | 原始分享链接（Karing / Hiddify 同样可用） |
-| **轻量版**（1750 节点） | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | 只含 hy2 / tuic / vless-reality |
-| **低延迟**（200 节点） | [`fast.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml) | 本次 TCP 握手最快的节点 |
+| **Clash / mihomo** | [`config.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) · [Mirror](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) | Nodes + proxy groups + direct rules for China |
+| **v2rayN / v2rayNG** | [`AllProtocols.txt`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.txt) · [`base64`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.b64.txt) | Raw share links (also works with Karing / Hiddify) |
+| **Light** (1750 nodes) | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | hy2 / tuic / vless-reality only |
+| **Low-latency** (200 nodes) | [`fast.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml) | Fastest nodes by the latest TCP handshake |
 
-只要节点、不要规则：用 [`proxies.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/proxies.yaml) 作 `proxy-provider`。
+Nodes only, no rules: use [`proxies.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/proxies.yaml) as a `proxy-provider`.
 
-> `raw.githubusercontent.com` 报告 `EOF` / `connection reset` 时，换成上表的镜像地址。
+> If `raw.githubusercontent.com` reports `EOF` / `connection reset`, switch to the mirror address in the table above.
 
-## 客户端设置
+## Client settings
 
-- 端口 `7890`，控制面板 `127.0.0.1:9090`。策略组：`🚀 节点选择`（手动选节点）、`♻️ 自动选择`（全局测速取最快）、地区组（`🇭🇰 HK` 这类，节点够多时才会出现）。
+- Port `7890`, control panel `127.0.0.1:9090`. Proxy groups: `🚀 Proxy` (manual node selection), `♻️ Auto` (global speed test picks the fastest), and region groups (such as `🇭🇰 HK`, shown only when a region has enough nodes).
 
-> 配置里有 <b>244</b> 个 `network: xhttp` 节点，需要 mihomo ≥ 1.19（Clash Verge Rev 1.7+ / FlClash 0.8+）。版本过低会因 `unsupported network` 拒绝加载整份配置，改用轻量版即可。
+> The config contains <b>244</b> `network: xhttp` nodes, which require mihomo ≥ 1.19 (Clash Verge Rev 1.7+ / FlClash 0.8+). Older versions will reject the entire config with `unsupported network`; switch to the light edition instead.
 
-## 输出文件
+## Output files
 
-| 路径 | 内容 |
+| Path | Contents |
 |:---|:---|
-| `configs/clash/config.yaml` | 完整配置 |
-| `configs/clash/{light,fast}.yaml` | 轻量版 / 低延迟版 |
-| `configs/clash/proxies.yaml` | 仅节点，可作 `proxy-provider` |
-| `configs/clash/split/` | 按协议分片，每片 ≤300 节点 |
-| `configs/protocols/` | 按协议拆分的原始分享链接 |
-| `configs/status.json` · `configs/index.json` | 探测结果 · 节点与地区统计 |
+| `configs/clash/config.yaml` | Full config |
+| `configs/clash/{light,fast}.yaml` | Light / low-latency editions |
+| `configs/clash/proxies.yaml` | Nodes only; usable as a `proxy-provider` |
+| `configs/clash/split/` | Split by protocol, ≤300 nodes per file |
+| `configs/protocols/` | Raw share links grouped by protocol |
+| `configs/status.json` · `configs/index.json` | Probe results · node and region statistics |
 
-## 更新机制
+## Update mechanism
 
-抓取 `Files/urls.txt` → 按 `Files/key.json` 提取链接 → 解析去重 → TCP 探测 → 按 mihomo 字段白名单生成配置。
+Fetch `Files/urls.txt` → extract links using `Files/key.json` → parse and deduplicate → TCP probe → generate configs using the mihomo field whitelist.
 
-每次提交前跑 `pytest`、`check_config.py` 和真实 mihomo 内核加载校验，任一步失败都不提交；可用节点比上次下降超过 40% 时判定上游异常，本次直接失败、不写入任何文件。
+Before every commit, `pytest`, `check_config.py`, and a real mihomo core load check are run; if any step fails, nothing is committed. If the number of working nodes drops by more than 40% from the previous run, the upstream sources are considered faulty and the run fails without writing any files.
 
-## 免责声明
+## Disclaimer
 
-**本项目仅做公开数据的聚合与格式转换**：不运营、不托管、不提供任何节点或网络通道，不收取任何费用。输出内容全部抓取自互联网第三方公开来源，未经任何安全审计。
+**This project only aggregates public data and converts formats**: it does not operate, host, or provide any nodes or network channels, and charges no fees. All output is scraped from publicly available third-party sources on the internet and has not undergone any security audit.
 
-本项目按「现状」提供，**不作任何明示或默示担保**，不保证节点可用、安全、稳定或持续更新；本页与 `configs/status.json` 中的存活率仅为某一探测点在该时刻的 TCP 握手结果，**不等于节点可用**。
+This project is provided "as is", **without any express or implied warranty**, and does not guarantee that nodes are usable, safe, stable, or continuously updated. The alive ratio on this page and in `configs/status.json` is only the TCP handshake result of one probe point at one moment and **does not mean the nodes are usable**.
 
-请在**遵守所在地法律法规（含跨境联网与网络安全相关规定）**的前提下使用，全部后果由使用者自行承担。本项目不面向未成年人。
+Use it only in **compliance with the laws and regulations of your jurisdiction (including those on cross-border networking and network security)**; you bear all consequences. This project is not intended for minors.
 
-完整条款——包括知识产权与再分发限制、第三方来源说明、安全与隐私风险告知、责任限制及其法定边界、通知与删除流程——见 [`DISCLAIMER.md`](https://github.com/looomix/Node-Configs/blob/main/DISCLAIMER.md)。**访问、克隆、订阅或使用即视为接受该文件全部内容。**
+For the full terms — including intellectual property and redistribution restrictions, third-party source notices, security and privacy risk disclosures, limitation of liability and its legal boundaries, and notice-and-takedown procedures — see [`DISCLAIMER.md`](https://github.com/looomix/Node-Configs/blob/main/DISCLAIMER.md). **Accessing, cloning, subscribing to, or using this project constitutes acceptance of all of its terms.**
 
-问题请提交 [Issues](https://github.com/looomix/Node-Configs/issues)。
+Please report issues via [Issues](https://github.com/looomix/Node-Configs/issues).

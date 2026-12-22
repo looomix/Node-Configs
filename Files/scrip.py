@@ -1,11 +1,12 @@
-"""Node-Configs 主流程。
+"""Node-Configs main pipeline.
 
-抓取 urls.txt 里的公开订阅源 -> 提取分享链接 -> 解析成统一节点 -> TCP 存活探测
--> 按客户端白名单过滤 -> 生成 Clash 配置 -> 写 README 与统计。
+Fetch public subscription sources listed in urls.txt -> extract share links -> parse
+into unified nodes -> TCP health probe -> filter by the client whitelist -> generate
+Clash configs -> write README and statistics.
 
-用法：
-    python Files/scrip.py                 # CI 默认：全量生成
-    python Files/scrip.py --skip-health   # 本地调试：跳过网络探测，快很多
+Usage:
+    python Files/scrip.py                 # CI default: full generation
+    python Files/scrip.py --skip-health   # Local debugging: skip network probing, much faster
 """
 
 import argparse
@@ -46,20 +47,24 @@ FETCH_RETRIES = 3
 MAX_CONFIG_LENGTH = 1500
 MIN_PERCENT25_COUNT = 15
 
-# 分片：单文件节点太多时手机端解析会明显变慢，按协议切成每片不超过 N 个
+# Splitting: too many nodes in a single file noticeably slows parsing on mobile clients,
+# so split each protocol into chunks of at most N nodes.
 SPLIT_CHUNK = int(os.environ.get('SPLIT_CHUNK', '300'))
 
-# 熔断参数：可用节点数低于上次的 60% 且上次已超过 300 个时视为异常，直接中止
+# Circuit breaker: if the usable node count falls below 60% of the previous run and
+# the previous run had more than 300 nodes, treat it as an upstream failure and abort.
 MIN_NODE_RATIO = float(os.environ.get('MIN_NODE_RATIO', '0.6'))
 MIN_NODE_FLOOR = int(os.environ.get('MIN_NODE_FLOOR', '300'))
 
-# 低延迟子集：只收本次 TCP 握手 800ms 内、按耗时排序的前 N 个
+# Low-latency subset: only nodes whose TCP handshake took under 800ms, sorted, top N.
 FAST_COUNT = int(os.environ.get('FAST_COUNT', '200'))
 FAST_MAX_MS = int(os.environ.get('FAST_MAX_MS', '800'))
-# 排序用的耗时分桶：同一桶内按名字排，避免几毫秒的抖动就让整个文件重排
+# Latency buckets used for sorting: nodes in the same bucket sort by name, so a few
+# milliseconds of jitter does not reshuffle the whole file on every run.
 FAST_BUCKET_MS = 100
 
-# 地区分组：节点数最多的几个地区各建一个自动选择组，方便按地区手动挑线路
+# Region groups: create an automatic selection group for each of the most populated
+# regions, making it easy to pick routes by region manually.
 REGION_MIN_NODES = int(os.environ.get('REGION_MIN_NODES', '40'))
 REGION_MAX_GROUPS = int(os.environ.get('REGION_MAX_GROUPS', '6'))
 
@@ -71,14 +76,15 @@ USER_AGENT = f'Mozilla/5.0 (compatible; Node-Configs/2.1; +https://github.com/{G
 logging.basicConfig(level=logging.INFO,
                     format='%(asctime)s - %(levelname)s - %(message)s')
 
-# WireGuard 不在列表里：分享链接没有统一的 wireguard:// 语法，无法可靠还原
-# 公私钥与对端信息，抓进来也只会 100% 转换失败，所以连采集都不做。
+# WireGuard is not listed: share links have no unified wireguard:// syntax, so the
+# keys and peer information cannot be reliably reconstructed; anything scraped would
+# fail conversion 100% of the time, so it is not collected at all.
 PROTOCOL_CATEGORIES = [
     "Vmess", "Vless", "Trojan", "ShadowSocks", "ShadowSocksR",
     "Tuic", "Hysteria2",
 ]
 
-# 用于判断一段文本是否真的是订阅内容
+# Used to tell whether a block of text is really subscription content.
 PROTOCOL_MARKERS = (
     'vmess://', 'vless://', 'trojan://', 'ss://', 'ssr://',
     'shadowsocks://', 'tuic://', 'tuic5://', 'hy2://', 'hysteria2://',
@@ -89,7 +95,8 @@ SCHEME_BOUNDARY = re.compile(
     re.IGNORECASE,
 )
 
-# scheme 名按长度倒序，用于判断某个 `xx://` 是否其实是更长 scheme 的尾巴
+# Scheme names sorted from longest to shortest, used to tell whether an `xx://` is
+# actually the tail of a longer scheme.
 SCHEME_NAMES = ('shadowsocks', 'hysteria2', 'trojan', 'vless', 'vmess',
                 'tuic5', 'tuic', 'ssr', 'hy2', 'ss')
 
@@ -111,20 +118,21 @@ TYPE_LABELS = {
     'tuic': 'Tuic',
 }
 
-# 移动端轻量版保留的协议：hysteria2 / tuic 走 QUIC，弱网下握手成功率最高；
-# vless 只留 REALITY（不需要自签证书，被中间设备干扰的概率最低）。
+# Protocols kept in the mobile light edition: hysteria2 / tuic use QUIC and have the
+# highest handshake success rate on weak networks; for vless only REALITY is kept
+# (no self-signed certificate needed, lowest chance of interference by middleboxes).
 LIGHT_TYPES = frozenset({'hysteria2', 'tuic'})
 
 
 # --------------------------------------------------------------------------
-# 抓取与文本归一
+# Fetching and text normalization
 # --------------------------------------------------------------------------
 
 def decode_base64_subscription(text):
-    """整段响应若是 base64 订阅内容则解码为明文，否则返回 None。"""
+    """Decode a whole base64 subscription response to plain text, or return None."""
     if not isinstance(text, str) or not text.strip():
         return None
-    # base64 字母表里没有 `:`，已经带 `://` 的一定是明文，不必再试解码
+    # The base64 alphabet has no `:`, so anything containing `://` is already plain text.
     if '://' in text:
         return None
 
@@ -139,7 +147,8 @@ def decode_base64_subscription(text):
     except (ValueError, UnicodeDecodeError):
         return None
 
-    # 解码结果必须确实包含节点链接，避免把普通文本误判为 base64
+    # The decoded result must actually contain node links, so ordinary text is not
+    # mistaken for base64.
     if not any(marker in decoded.lower() for marker in PROTOCOL_MARKERS):
         return None
 
@@ -153,9 +162,10 @@ def extract_text_from_html(html):
     soup = BeautifulSoup(html, 'html.parser')
     for tag in soup(['script', 'style', 'noscript']):
         tag.decompose()
-    # stripped_strings 逐行取文本，避免嵌套标签导致的重复
+    # stripped_strings yields text line by line, avoiding duplicates from nested tags.
     parts = list(soup.stripped_strings)
-    # 部分源站把链接只放在 href / textarea 里，正文中看不到，需要单独捞出来
+    # Some sources only put links in href / textarea, invisible in the body text,
+    # so pull those out separately.
     for tag in soup.find_all(['a', 'textarea', 'input']):
         for attr in ('href', 'value'):
             value = tag.get(attr)
@@ -165,14 +175,14 @@ def extract_text_from_html(html):
 
 
 def normalize_body(body, content_type):
-    """把响应体统一转换成待匹配的纯文本，兼容 HTML 页面与 base64 订阅。"""
+    """Convert a response body into plain text to match against, handling HTML and base64."""
     text = body.decode('utf-8', 'ignore')
     looks_like_html = 'html' in (content_type or '').lower() and '<' in text
 
     if looks_like_html:
         plain_text = extract_text_from_html(text)
         decoded = decode_base64_subscription(text)
-        # 页面被 base64 包裹时，解码后的节点会更多
+        # If the page is wrapped in base64, the decoded result contains more nodes.
         if decoded and decoded.count('://') > plain_text.count('://'):
             return decoded
         return plain_text
@@ -182,7 +192,7 @@ def normalize_body(body, content_type):
 
 
 def load_urls(path):
-    """读取源列表：忽略空行与 `#` 注释，去重且保持顺序。"""
+    """Read the source list: ignore blank lines and `#` comments, deduplicate, keep order."""
     urls, seen = [], set()
     with open(path, 'r', encoding='utf-8') as f:
         for line in f:
@@ -215,11 +225,11 @@ async def fetch_url(session, url):
 
 
 # --------------------------------------------------------------------------
-# 链接提取与清洗
+# Link extraction and cleaning
 # --------------------------------------------------------------------------
 
 def filter_reason(config):
-    """返回被过滤的原因；返回 None 表示保留。"""
+    """Return the reason a link is filtered out; None means keep it."""
     if 'i_love_' in config.lower():
         return 'i_love_'
     if config.count('%25') >= MIN_PERCENT25_COUNT:
@@ -232,10 +242,11 @@ def filter_reason(config):
 
 
 def is_mislabeled_ss(config):
-    """部分源站把 Vless 节点错写成 ss://，这里做识别。
+    """Some sources mislabel Vless nodes as ss://; detect them here.
 
-    合法的 Shadowsocks 凭据必须能解出「已知加密方式:密码」，不可能是一个裸
-    UUID；因此「解不出 SS 凭据 + 凭据是 UUID + 带 vless 参数」基本可判定为错标。
+    Valid Shadowsocks credentials must decode to "known-cipher:password" and can
+    never be a bare UUID; therefore "cannot decode SS credentials + credentials are
+    a UUID + vless parameters present" is almost certainly a mislabel.
     """
     if str(config)[:5].lower() != 'ss://':
         return False
@@ -255,7 +266,7 @@ def is_mislabeled_ss(config):
 
 
 def is_scheme_tail(config, position, token):
-    """判断 position 处的 `token://` 是不是更长 scheme 的尾巴（`vless://` 里的 `ss://`）。"""
+    """Tell whether the `token://` at position is the tail of a longer scheme (`ss://` in `vless://`)."""
     for name in SCHEME_NAMES:
         if name == token or not name.endswith(token):
             continue
@@ -269,11 +280,12 @@ def is_scheme_tail(config, position, token):
 
 
 def split_glued_links(config):
-    """源站偶尔把两条链接直接粘在一起，这里按 scheme 边界拆开。
+    """Sources sometimes glue two links together; split them at scheme boundaries.
 
-    注意 `vless://` / `vmess://` 的第 4 个字符起就是 `ss://`，直接把零宽断言
-    当分隔符用会把 `vless://a` 切成 `vle` + `ss://a`，两条节点一起报废。
-    所以每个候选位置都要先回看，确认它不是更长 scheme 的尾巴。
+    Note that `vless://` / `vmess://` contain `ss://` starting at the 4th character;
+    using the zero-width lookahead directly as a separator would split `vless://a`
+    into `vle` + `ss://a` and destroy both nodes. So every candidate position is
+    checked first to confirm it is not the tail of a longer scheme.
     """
     if config.count('://') < 2:
         return [config]
@@ -294,14 +306,14 @@ def split_glued_links(config):
 
 
 def category_of(config):
-    """根据 scheme 判断一条链接属于哪个协议分类。"""
+    """Determine which protocol category a link belongs to from its scheme."""
     if '://' not in config:
         return None
     return SCHEME_TO_CATEGORY.get(config.split('://', 1)[0].lower())
 
 
 def find_matches(text, protocol_patterns):
-    """按协议正则提取节点，并统计被过滤掉的条目。"""
+    """Extract nodes with the per-protocol regexes and count filtered entries."""
     matches = {}
     stats = {'i_love_': 0, 'percent25': 0, 'too_long': 0,
              'double_encoded': 0, 'reclassified': 0}
@@ -323,7 +335,8 @@ def find_matches(text, protocol_patterns):
             for raw_item in pattern.findall(text):
                 for item in split_glued_links(raw_item.strip()):
                     item = item.strip()
-                    # 粘连拆分后，每条链接必须归到自己 scheme 对应的分类
+                    # After splitting glued links, each link must belong to the
+                    # category matching its own scheme.
                     if not item or category_of(item) != category:
                         continue
                     reason = filter_reason(item)
@@ -334,7 +347,8 @@ def find_matches(text, protocol_patterns):
         if found:
             matches[category] = found
 
-    # 把被源站错标成 ss:// 的 Vless 节点归位，避免生成无法使用的链接
+    # Move Vless nodes mislabeled by sources as ss:// to their proper category,
+    # avoiding unusable generated links.
     ss_configs = matches.get('ShadowSocks')
     if ss_configs:
         mislabeled = {c for c in ss_configs if is_mislabeled_ss(c)}
@@ -353,17 +367,18 @@ def find_matches(text, protocol_patterns):
 
 
 # --------------------------------------------------------------------------
-# 节点整理
+# Node organization
 # --------------------------------------------------------------------------
 
 def collect_nodes(final_configs):
-    """把各协议链接解析成统一节点。
+    """Parse each protocol's links into unified nodes.
 
-    返回 (nodes, skipped_by_protocol, valid_links)：
-      nodes       去重后的节点（同名同参数只留一份）；
-      skipped     各协议无法解析的条数；
-      valid_links 能解析的原始链接集合 —— 协议文件只输出这些，
-                  避免把残片写进 AllProtocols.txt 让客户端导入报错。
+    Returns (nodes, skipped_by_protocol, valid_links):
+      nodes       deduplicated nodes (same name and parameters kept only once);
+      skipped     number of unparseable entries per protocol;
+      valid_links set of raw links that parse successfully -- protocol files
+                  only output these, so fragments are not written into
+                  AllProtocols.txt and rejected by clients on import.
     """
     nodes = []
     skipped = {}
@@ -390,7 +405,7 @@ def collect_nodes(final_configs):
 
 
 def country_code(name):
-    """从节点名里的国旗 emoji 还原国家/地区代码（🇺🇸 -> US）。"""
+    """Recover the country/region code from the flag emoji in a node name (🇺🇸 -> US)."""
     match = FLAG_PATTERN.search(name or '')
     if not match:
         return ''
@@ -409,12 +424,14 @@ def _sort_params(node):
 
 
 def assign_unique_names(nodes):
-    """把节点名规范成 `🇺🇸 US-Vless-001` 这种可读且唯一的形式。
+    """Normalize node names into a readable, unique form such as `🇺🇸 US-Vless-001`.
 
-    源站给的节点名里混着大量广告（t.me 频道、机场推广）、纯编号和时间戳，
-    直接显示在客户端里既难看也无法分辨。这里只保留国旗（服务商自己标的，
-    比任何猜测都准）与协议信息，序号按协议 + 地址 + 端口稳定排序生成，
-    保证每次运行同一节点拿到的名字不变，客户端里看到的顺序也稳定。
+    Names from sources are full of ads (t.me channels, provider promotions), bare
+    numbers, and timestamps, which look ugly and are indistinguishable in clients.
+    Keep only the flag (set by the provider itself, more accurate than any guess)
+    and protocol info; generate the index by a stable sort on protocol + server +
+    port, so the same node gets the same name on every run and the order seen in
+    clients stays stable.
     """
     nodes.sort(key=lambda node: (node['type'], node['server'], node['port'],
                                  _sort_params(node)))
@@ -438,10 +455,11 @@ def select_light_nodes(nodes):
 
 
 def select_fast_nodes(nodes, latency, limit=FAST_COUNT, max_ms=FAST_MAX_MS):
-    """挑出本次 TCP 握手最快的节点。
+    """Pick the nodes with the fastest TCP handshake in this run.
 
-    排序键用「耗时分桶 + 名字」而不是原始毫秒数：同一批节点两次运行的
-    握手耗时相差几十毫秒很正常，直接按毫秒排会让整份文件每次都重排。
+    The sort key is "latency bucket + name" instead of raw milliseconds: handshake
+    time for the same nodes naturally varies by tens of milliseconds between runs,
+    and sorting by raw milliseconds would reshuffle the whole file every time.
     """
     candidates = []
     for node in nodes:
@@ -453,11 +471,11 @@ def select_fast_nodes(nodes, latency, limit=FAST_COUNT, max_ms=FAST_MAX_MS):
 
 
 # --------------------------------------------------------------------------
-# Clash 输出
+# Clash output
 # --------------------------------------------------------------------------
 
 def build_clash_proxies(nodes):
-    """节点 -> Clash proxy 列表，每个都过了白名单闸。"""
+    """Nodes -> Clash proxy list, each passing the whitelist gate."""
     proxies = []
     reasons = {}
     for node in nodes:
@@ -468,11 +486,12 @@ def build_clash_proxies(nodes):
         proxies.append(proxy)
     if reasons:
         detail = ", ".join(f"{k}={v}" for k, v in sorted(reasons.items()))
-        logging.warning(f"跳过 {sum(reasons.values())} 个会让 mihomo 拒绝加载的节点（{detail}）")
+        logging.warning(f"Skipped {sum(reasons.values())} nodes that would make mihomo reject the config ({detail})")
     return proxies
 
 
-# 连通性探针：gstatic 的 204 页面在国内外都稳定可达，且不返回正文
+# Connectivity probe target: gstatic's 204 page is reliably reachable both inside
+# and outside China and returns no body.
 CANDIDATE_URL = 'https://www.gstatic.com/generate_204'
 
 CLASH_RULES = [
@@ -481,19 +500,21 @@ CLASH_RULES = [
     'IP-CIDR,172.16.0.0/12,DIRECT,no-resolve',
     'IP-CIDR,192.168.0.0/16,DIRECT,no-resolve',
     'IP-CIDR,100.64.0.0/10,DIRECT,no-resolve',
-    # 只写内联规则：GEOSITE 需要额外下载 geosite.dat，拿不到时 mihomo 会
-    # 连整份配置一起拒绝加载 —— 而这恰好是最需要代理的场景
+    # Use inline rules only: GEOSITE requires downloading geosite.dat, and when it
+    # is unavailable mihomo rejects the entire config -- exactly in the scenario
+    # where a proxy is needed most.
     'DOMAIN-SUFFIX,cn,DIRECT',
     'GEOIP,CN,DIRECT',
-    'MATCH,🐟 漏网之鱼',
+    'MATCH,🐟 Fallback',
 ]
 
 
 def region_groups(proxies, region_map):
-    """按地区给节点数最多的几个国家/地区各建一个 url-test 组。
+    """Create a url-test group for each of the most populated countries/regions.
 
-    组名只用 ISO 代码（🇭🇰 HK），不做中文翻译：地区信息完全来自源站给的
-    国旗，翻译表只会多一套需要维护、又容易出错的映射。
+    Group names use only the ISO code (🇭🇰 HK) without translation: region info
+    comes entirely from the flag supplied by the source, and a translation table
+    would only add another mapping to maintain and get wrong.
     """
     buckets = {}
     for proxy in proxies:
@@ -511,16 +532,16 @@ def region_groups(proxies, region_map):
 
 
 def clash_document(proxies, region_map=None):
-    """把节点列表包成一份完整的 Clash 配置（含策略组与规则）。"""
+    """Wrap the node list into a complete Clash config (with proxy groups and rules)."""
     names = [proxy['name'] for proxy in proxies]
     regions = region_groups(proxies, region_map or {})
 
-    groups = [{'name': '🚀 节点选择', 'type': 'select',
-               'proxies': ((['♻️ 自动选择'] if names else [])
+    groups = [{'name': '🚀 Proxy', 'type': 'select',
+               'proxies': ((['♻️ Auto'] if names else [])
                            + [name for name, _ in regions]
                            + ['DIRECT'] + names)}]
     if names:
-        groups.append({'name': '♻️ 自动选择', 'type': 'url-test',
+        groups.append({'name': '♻️ Auto', 'type': 'url-test',
                        'url': CANDIDATE_URL,
                        'interval': 300, 'tolerance': 50, 'lazy': True,
                        'proxies': names})
@@ -529,8 +550,8 @@ def clash_document(proxies, region_map=None):
                        'url': CANDIDATE_URL,
                        'interval': 300, 'tolerance': 50, 'lazy': True,
                        'proxies': members})
-    groups.append({'name': '🐟 漏网之鱼', 'type': 'select',
-                   'proxies': ['🚀 节点选择', 'DIRECT']})
+    groups.append({'name': '🐟 Fallback', 'type': 'select',
+                   'proxies': ['🚀 Proxy', 'DIRECT']})
 
     return {
         'mixed-port': 7890,
@@ -552,10 +573,11 @@ def write_clash_document(proxies, path, header, region_map=None):
 
 
 def write_clash_splits(proxies, chunk=None):
-    """按协议把节点切成若干片，供 proxy-provider 分批加载。
+    """Split nodes by protocol into several files for proxy-provider batch loading.
 
-    单文件两千多个节点在 iOS 的 Stash / Shadowrocket 里解析会明显卡顿，
-    切成每片 ≤300 个后可以只订阅自己需要的协议。
+    Parsing more than two thousand nodes in a single file noticeably lags Stash /
+    Shadowrocket on iOS; splitting into chunks of ≤300 nodes lets users subscribe
+    only to the protocols they need.
     """
     chunk = max(1, int(chunk or SPLIT_CHUNK))
     if os.path.isdir(SPLIT_DIR):
@@ -575,15 +597,15 @@ def write_clash_splits(proxies, chunk=None):
             part = items[start:start + chunk]
             name = f'{ptype}-{part_index}.yaml'
             dump_yaml({'proxies': part}, os.path.join(SPLIT_DIR, name),
-                      header=f'# {ptype} 第 {part_index} 片，{len(part)} 个节点，'
-                             f'可作为 proxy-provider\n')
+                      header=f'# {ptype} part {part_index}, {len(part)} nodes, '
+                             f'usable as a proxy-provider\n')
             written.append((name, len(part)))
-    logging.info(f"生成 {len(written)} 个分片，共覆盖 {len(proxies)} 个节点")
+    logging.info(f"Generated {len(written)} split files covering {len(proxies)} nodes")
     return written
 
 
 def write_protocol_file(directory, name, items_set):
-    """把一组分享链接写成每行一条的文本；返回写入条数。"""
+    """Write a set of share links as one-per-line text; return the number written."""
     if not items_set:
         return 0
     path = os.path.join(directory, f"{name}.txt")
@@ -592,13 +614,13 @@ def write_protocol_file(directory, name, items_set):
             for item in sorted(items_set):
                 f.write(f"{item}\n")
     except OSError as e:
-        logging.critical(f"写入 {path} 失败：{e}")
+        logging.critical(f"Failed to write {path}: {e}")
         raise SystemExit(1)
     return len(items_set)
 
 
 def write_base64_subscription(path, links):
-    """额外出一份 base64 订阅，v2rayN / Karing 对它的兼容性最好。"""
+    """Also emit a base64 subscription, which has the best compatibility with v2rayN / Karing."""
     body = ''.join(f"{link}\n" for link in sorted(links))
     encoded = base64.b64encode(body.encode('utf-8')).decode('ascii')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
@@ -617,10 +639,10 @@ def write_json(path, payload):
 # --------------------------------------------------------------------------
 
 HEALTH_LINES = {
-    'disabled': "本次运行未启用存活探测",
-    'probe-unreliable': "本次探测连通率过低，判定为探测环境异常，未按探测结果剔除",
-    'too-many-dead': "本次探测拒绝连接的地址过多，判定为探测环境异常，未按探测结果剔除",
-    'too-few-nodes': "节点样本过少，本次未按探测结果剔除",
+    'disabled': "Health probe was not enabled for this run",
+    'probe-unreliable': "Reachability was too low this run; the probe environment was deemed unreliable, so no nodes were dropped based on probe results",
+    'too-many-dead': "Too many addresses refused connections this run; the probe environment was deemed unreliable, so no nodes were dropped based on probe results",
+    'too-few-nodes': "Node sample was too small; no nodes were dropped based on probe results this run",
 }
 
 
@@ -630,15 +652,15 @@ def health_line(health_summary):
         return HEALTH_LINES[reason]
     checked = health_summary.get('checked')
     if not checked:
-        return "本次运行未启用存活探测"
+        return "Health probe was not enabled for this run"
     ratio = health_summary.get('alive_ratio') or 0
-    return (f"最近一次 TCP 探测：{health_summary.get('alive', 0)}/{checked} 可连通"
-            f"（<b>{ratio:.0%}</b>），已剔除 {health_summary.get('dropped', 0)} 个拒绝连接的地址")
+    return (f"Latest TCP probe: {health_summary.get('alive', 0)}/{checked} reachable"
+            f" (<b>{ratio:.0%}</b>), {health_summary.get('dropped', 0)} refused addresses removed")
 
 
 def generate_readme(convert_stats, github_repo_path=GITHUB_REPO_PATH,
                     github_branch=GITHUB_BRANCH):
-    """生成 README。只写「怎么用」，实现细节留在代码注释里。"""
+    """Generate the README. It documents usage only; implementation details stay in code comments."""
     tz = pytz.timezone('Asia/Shanghai')
     now = datetime.now(tz)
 
@@ -649,19 +671,20 @@ def generate_readme(convert_stats, github_repo_path=GITHUB_REPO_PATH,
     fast_count = convert_stats.get('fast') or 0
     xhttp_count = convert_stats.get('xhttp') or 0
 
-    # 没有跑探测（或全部超时）时 fast.* 是空文件，不放进订阅表格免得误导
+    # When no probe ran (or everything timed out), fast.* is an empty file; leave it
+    # out of the subscription table to avoid misleading users.
     fast_row = ''
     if fast_count:
-        fast_row = (f"\n| **低延迟**（{fast_count} 节点） | "
+        fast_row = (f"\n| **Low-latency** ({fast_count} nodes) | "
                     f"[`fast.yaml`]({raw}/clash/fast.yaml) | "
-                    f"本次 TCP 握手最快的节点 |")
+                    f"Fastest nodes by the latest TCP handshake |")
 
     xhttp_note = ''
     if xhttp_count:
-        xhttp_note = (f"\n\n> 配置里有 <b>{xhttp_count}</b> 个 `network: xhttp` 节点，"
-                      f"需要 mihomo ≥ 1.19（Clash Verge Rev 1.7+ / FlClash 0.8+）。"
-                      f"版本过低会因 `unsupported network` 拒绝加载整份配置，"
-                      f"改用轻量版即可。")
+        xhttp_note = (f"\n\n> The config contains <b>{xhttp_count}</b> `network: xhttp` nodes, "
+                      f"which require mihomo ≥ 1.19 (Clash Verge Rev 1.7+ / FlClash 0.8+). "
+                      f"Older versions will reject the entire config with `unsupported network`; "
+                      f"switch to the light edition instead.")
 
     md = f"""# 🧩 Node-Configs
 
@@ -672,62 +695,62 @@ def generate_readme(convert_stats, github_repo_path=GITHUB_REPO_PATH,
 </p>
 
 <p align="center">
-  聚合公开节点，转换成 <b>Clash / mihomo</b> 可直接导入的配置<br>
-  每 12 小时自动更新 · 最后更新 <b>{now:%Y-%m-%d %H:%M}</b><br>
+  Aggregates public proxy nodes and converts them into ready-to-import <b>Clash / mihomo</b> configs<br>
+  Auto-updated every 12 hours · Last updated <b>{now:%Y-%m-%d %H:%M}</b><br>
   <sub>{health_line(convert_stats.get('health') or {})}</sub>
 </p>
 
-> **使用前请先阅读 [免责声明](https://github.com/{github_repo_path}/blob/{github_branch}/DISCLAIMER.md)。**
-> 本项目只做数据聚合与格式转换，不运营节点、不收取费用、**不作任何担保**；
-> 无偿公开的节点由未知第三方运营，其运营者可记录、篡改、注入你的流量。
-> **请勿通过此类节点登录网上银行、支付、政务、企业内网等敏感系统。**
+> **Please read the [Disclaimer](https://github.com/{github_repo_path}/blob/{github_branch}/DISCLAIMER.md) before use.**
+> This project only aggregates data and converts formats. It does not operate any nodes and charges no fees, and it provides **no warranty of any kind**;
+> freely published nodes are operated by unknown third parties, which can log, tamper with, or inject into your traffic.
+> **Do not use these nodes to sign in to online banking, payment systems, government services, corporate intranets, or any other sensitive system.**
 
-## 订阅
+## Subscription
 
-把链接粘贴到客户端的「订阅 / 远程配置」即可。
+Paste the link into your client's "Subscription / Remote Config" field.
 
-| 客户端 | 链接 | 说明 |
+| Client | Link | Notes |
 |:---|:---|:---|
-| **Clash / mihomo** | [`config.yaml`]({raw}/clash/config.yaml) · [镜像]({mirror}/clash/config.yaml) | 节点 + 策略组 + 国内直连规则 |
-| **v2rayN / v2rayNG** | [`AllProtocols.txt`]({raw}/protocols/AllProtocols.txt) · [`base64`]({raw}/protocols/AllProtocols.b64.txt) | 原始分享链接（Karing / Hiddify 同样可用） |
-| **轻量版**（{light_count} 节点） | [`light.yaml`]({raw}/clash/light.yaml) | 只含 hy2 / tuic / vless-reality |{fast_row}
+| **Clash / mihomo** | [`config.yaml`]({raw}/clash/config.yaml) · [Mirror]({mirror}/clash/config.yaml) | Nodes + proxy groups + direct rules for China |
+| **v2rayN / v2rayNG** | [`AllProtocols.txt`]({raw}/protocols/AllProtocols.txt) · [`base64`]({raw}/protocols/AllProtocols.b64.txt) | Raw share links (also works with Karing / Hiddify) |
+| **Light** ({light_count} nodes) | [`light.yaml`]({raw}/clash/light.yaml) | hy2 / tuic / vless-reality only |{fast_row}
 
-只要节点、不要规则：用 [`proxies.yaml`]({raw}/clash/proxies.yaml) 作 `proxy-provider`。
+Nodes only, no rules: use [`proxies.yaml`]({raw}/clash/proxies.yaml) as a `proxy-provider`.
 
-> `raw.githubusercontent.com` 报告 `EOF` / `connection reset` 时，换成上表的镜像地址。
+> If `raw.githubusercontent.com` reports `EOF` / `connection reset`, switch to the mirror address in the table above.
 
-## 客户端设置
+## Client settings
 
-- 端口 `7890`，控制面板 `127.0.0.1:9090`。策略组：`🚀 节点选择`（手动选节点）、`♻️ 自动选择`（全局测速取最快）、地区组（`🇭🇰 HK` 这类，节点够多时才会出现）。{xhttp_note}
+- Port `7890`, control panel `127.0.0.1:9090`. Proxy groups: `🚀 Proxy` (manual node selection), `♻️ Auto` (global speed test picks the fastest), and region groups (such as `🇭🇰 HK`, shown only when a region has enough nodes).{xhttp_note}
 
-## 输出文件
+## Output files
 
-| 路径 | 内容 |
+| Path | Contents |
 |:---|:---|
-| `configs/clash/config.yaml` | 完整配置 |
-| `configs/clash/{{light,fast}}.yaml` | 轻量版 / 低延迟版 |
-| `configs/clash/proxies.yaml` | 仅节点，可作 `proxy-provider` |
-| `configs/clash/split/` | 按协议分片，每片 ≤300 节点 |
-| `configs/protocols/` | 按协议拆分的原始分享链接 |
-| `configs/status.json` · `configs/index.json` | 探测结果 · 节点与地区统计 |
+| `configs/clash/config.yaml` | Full config |
+| `configs/clash/{{light,fast}}.yaml` | Light / low-latency editions |
+| `configs/clash/proxies.yaml` | Nodes only; usable as a `proxy-provider` |
+| `configs/clash/split/` | Split by protocol, ≤300 nodes per file |
+| `configs/protocols/` | Raw share links grouped by protocol |
+| `configs/status.json` · `configs/index.json` | Probe results · node and region statistics |
 
-## 更新机制
+## Update mechanism
 
-抓取 `Files/urls.txt` → 按 `Files/key.json` 提取链接 → 解析去重 → TCP 探测 → 按 mihomo 字段白名单生成配置。
+Fetch `Files/urls.txt` → extract links using `Files/key.json` → parse and deduplicate → TCP probe → generate configs using the mihomo field whitelist.
 
-每次提交前跑 `pytest`、`check_config.py` 和真实 mihomo 内核加载校验，任一步失败都不提交；可用节点比上次下降超过 40% 时判定上游异常，本次直接失败、不写入任何文件。
+Before every commit, `pytest`, `check_config.py`, and a real mihomo core load check are run; if any step fails, nothing is committed. If the number of working nodes drops by more than 40% from the previous run, the upstream sources are considered faulty and the run fails without writing any files.
 
-## 免责声明
+## Disclaimer
 
-**本项目仅做公开数据的聚合与格式转换**：不运营、不托管、不提供任何节点或网络通道，不收取任何费用。输出内容全部抓取自互联网第三方公开来源，未经任何安全审计。
+**This project only aggregates public data and converts formats**: it does not operate, host, or provide any nodes or network channels, and charges no fees. All output is scraped from publicly available third-party sources on the internet and has not undergone any security audit.
 
-本项目按「现状」提供，**不作任何明示或默示担保**，不保证节点可用、安全、稳定或持续更新；本页与 `configs/status.json` 中的存活率仅为某一探测点在该时刻的 TCP 握手结果，**不等于节点可用**。
+This project is provided "as is", **without any express or implied warranty**, and does not guarantee that nodes are usable, safe, stable, or continuously updated. The alive ratio on this page and in `configs/status.json` is only the TCP handshake result of one probe point at one moment and **does not mean the nodes are usable**.
 
-请在**遵守所在地法律法规（含跨境联网与网络安全相关规定）**的前提下使用，全部后果由使用者自行承担。本项目不面向未成年人。
+Use it only in **compliance with the laws and regulations of your jurisdiction (including those on cross-border networking and network security)**; you bear all consequences. This project is not intended for minors.
 
-完整条款——包括知识产权与再分发限制、第三方来源说明、安全与隐私风险告知、责任限制及其法定边界、通知与删除流程——见 [`DISCLAIMER.md`](https://github.com/{github_repo_path}/blob/{github_branch}/DISCLAIMER.md)。**访问、克隆、订阅或使用即视为接受该文件全部内容。**
+For the full terms — including intellectual property and redistribution restrictions, third-party source notices, security and privacy risk disclosures, limitation of liability and its legal boundaries, and notice-and-takedown procedures — see [`DISCLAIMER.md`](https://github.com/{github_repo_path}/blob/{github_branch}/DISCLAIMER.md). **Accessing, cloning, subscribing to, or using this project constitutes acceptance of all of its terms.**
 
-问题请提交 [Issues](https://github.com/{github_repo_path}/issues)。
+Please report issues via [Issues](https://github.com/{github_repo_path}/issues).
 """
 
     try:
@@ -740,11 +763,11 @@ def generate_readme(convert_stats, github_repo_path=GITHUB_REPO_PATH,
 
 
 # --------------------------------------------------------------------------
-# 统计与熔断
+# Statistics and circuit breaker
 # --------------------------------------------------------------------------
 
 def load_previous_stats():
-    """读取上一次成功运行的统计，用于熔断对比与源健康度累计。"""
+    """Load statistics from the last successful run for the circuit breaker and source health."""
     try:
         with open(STATS_FILE, 'r', encoding='utf-8') as f:
             data = json.load(f)
@@ -765,36 +788,38 @@ def _stat_int(stats, *keys):
 
 
 def enforce_node_floor(available, links, previous_stats=None):
-    """可用节点数较上次骤降时中止。
+    """Abort when the usable node count drops sharply from the previous run.
 
-    口径是「真正写进 Clash 配置的节点数」。上游源集体挂掉时脚本仍会「成功」
-    产出几百个节点，若直接提交就会把仓库里上千个有效节点覆盖成残缺版本，
-    所以这道闸必须在写文件之前。
+    The metric is "nodes actually written to the Clash config". When upstream
+    sources all go down, the script still "succeeds" with a few hundred nodes;
+    committing it would overwrite thousands of valid nodes in the repository with
+    a crippled version, so this gate must run before writing any files.
     """
     stats = previous_stats if previous_stats is not None else load_previous_stats()
     previous = _stat_int(stats, 'clash', 'converted')
     if previous < MIN_NODE_FLOOR:
-        logging.info(f"上次可用节点数 {previous} 低于熔断基线 {MIN_NODE_FLOOR}，跳过检查")
+        logging.info(f"Previous usable node count {previous} is below the circuit-breaker floor {MIN_NODE_FLOOR}, skipping check")
         return
 
     ratio = available / previous
     if ratio < MIN_NODE_RATIO:
         logging.critical(
-            f"熔断：可用节点数从 {previous} 降到 {available}（{ratio:.0%}，"
-            f"阈值 {MIN_NODE_RATIO:.0%}），疑似上游源大面积失败或探测环境异常。"
-            "本次未写入任何文件，也不会提交。"
-            f"确认是真实下降可删除 {os.path.basename(STATS_FILE)} 或调低 MIN_NODE_RATIO 后重跑。")
+            f"Circuit breaker: usable node count dropped from {previous} to {available} ({ratio:.0%}, "
+            f"threshold {MIN_NODE_RATIO:.0%}); upstream sources may have largely failed or the probe "
+            "environment is abnormal. No files were written and nothing will be committed. "
+            f"If the drop is real, delete {os.path.basename(STATS_FILE)} or lower MIN_NODE_RATIO and re-run.")
         raise SystemExit(3)
 
-    logging.info(f"熔断检查通过：{available} 个可用节点（上次 {previous}，"
-                 f"{ratio:.0%}，链接 {links} 条）")
+    logging.info(f"Circuit breaker check passed: {available} usable nodes (previous {previous}, "
+                 f"{ratio:.0%}, {links} links)")
 
 
 def report_source_health(source_counts, previous_stats):
-    """累计每个源连续零产出的次数，并把问题源标进 Actions 日志。
+    """Track consecutive zero-output runs per source and flag problem sources in Actions logs.
 
-    `sources_ok` 只看「有没有返回内容」，返回一页 404 也算成功，源悄悄失效时
-    没有任何信号。这里按「解析出的节点数」判断：连续 2 次为 0 就标红。
+    `sources_ok` only checks "did it return content", so a 404 page counts as
+    success and a silently dead source gives no signal. Here we judge by "nodes
+    parsed": 2 consecutive zeros mark it red.
     """
     streaks = previous_stats.get('source_zero_streak')
     streaks = streaks if isinstance(streaks, dict) else {}
@@ -811,11 +836,11 @@ def report_source_health(source_counts, previous_stats):
         streak += 1
         new_streaks[url] = streak
         if streak >= 2:
-            logging.error(f"源连续 {streak} 次解析出 0 个节点：{url}")
-            print(f"::error::节点源连续 {streak} 次解析出 0 个节点：{url}")
+            logging.error(f"Source returned 0 nodes for {streak} consecutive runs: {url}")
+            print(f"::error::Node source returned 0 nodes for {streak} consecutive runs: {url}")
         else:
-            logging.warning(f"源本次解析出 0 个节点：{url}")
-            print(f"::warning::节点源本次解析出 0 个节点：{url}")
+            logging.warning(f"Source returned 0 nodes this run: {url}")
+            print(f"::warning::Node source returned 0 nodes this run: {url}")
     return new_streaks
 
 
@@ -831,23 +856,24 @@ def save_stats(payload):
 
 
 # --------------------------------------------------------------------------
-# 主流程
+# Main pipeline
 # --------------------------------------------------------------------------
 
 def filter_subset(proxy_list, wanted_names, key):
-    """按名字集合从已过闸的条目里挑子集（light / fast 共用）。"""
+    """Pick a subset by name from already-gated entries (shared by light / fast)."""
     return [item for item in proxy_list if item[key] in wanted_names]
 
 
 async def main(args):
     if not os.path.exists(URLS_FILE) or not os.path.exists(KEYWORDS_FILE):
-        # 静默 return 会让 CI 继续用仓库里的旧配置"通过"校验并提交无变化的空跑
+        # Returning silently would let CI "pass" validation with the stale configs
+        # already in the repository and commit an empty no-op run.
         logging.critical("Input files not found: %s / %s", URLS_FILE, KEYWORDS_FILE)
         raise SystemExit(1)
 
     urls = load_urls(URLS_FILE)
     if not urls:
-        logging.critical(f"{URLS_FILE} 里没有有效的源地址")
+        logging.critical(f"No valid source URLs in {URLS_FILE}")
         raise SystemExit(1)
 
     with open(KEYWORDS_FILE, 'r', encoding='utf-8') as f:
@@ -858,7 +884,7 @@ async def main(args):
                          if category in PROTOCOL_CATEGORIES}
     missing = [c for c in PROTOCOL_CATEGORIES if c not in protocol_patterns]
     if missing:
-        logging.critical(f"key.json 缺少以下协议的正则：{', '.join(missing)}")
+        logging.critical(f"key.json is missing regexes for these protocols: {', '.join(missing)}")
         raise SystemExit(1)
 
     logging.info(f"Loaded {len(urls)} URLs and "
@@ -878,7 +904,8 @@ async def main(args):
     final_configs = {category: set() for category in protocol_patterns}
     filter_totals = {'i_love_': 0, 'percent25': 0, 'too_long': 0,
                      'double_encoded': 0, 'reclassified': 0}
-    # 每个源解析出的节点数：0 条意味着源失效，只看「有没有返回内容」是发现不了的
+    # Nodes parsed per source: 0 means the source is dead; "did it return content"
+    # alone cannot detect that.
     source_counts = {url: 0 for url in urls}
 
     logging.info("Processing pages for config extraction...")
@@ -910,7 +937,7 @@ async def main(args):
     previous_stats = load_previous_stats()
     source_streaks = report_source_health(source_counts, previous_stats)
 
-    # 解析成统一节点结构；探测放在命名之前，序号才能连续不留洞
+    # Parse into unified nodes; probing happens before naming so indices stay contiguous.
     nodes, skipped, valid_links = collect_nodes(final_configs)
     collected = len(nodes)
 
@@ -921,7 +948,8 @@ async def main(args):
     region_map = {node['name']: node['region'] for node in nodes}
 
     proxies = build_clash_proxies(nodes)
-    # 先在内存里算完再落盘：熔断触发时不能留下半套文件
+    # Compute everything in memory before writing: a circuit-breaker trip must not
+    # leave a half-written set of files behind.
     enforce_node_floor(len(proxies), len(extracted_links), previous_stats)
 
     light_names = {node['name'] for node in select_light_nodes(nodes)}
@@ -929,7 +957,7 @@ async def main(args):
 
     for directory in (CLASH_DIR,):
         os.makedirs(directory, exist_ok=True)
-    # 协议目录整体重建，避免已消失的协议留下旧文件
+    # Rebuild the protocol directory from scratch so removed protocols leave no stale files.
     if os.path.isdir(PROTOCOL_DIR):
         shutil.rmtree(PROTOCOL_DIR)
     os.makedirs(PROTOCOL_DIR, exist_ok=True)
@@ -941,19 +969,19 @@ async def main(args):
     write_base64_subscription(os.path.join(PROTOCOL_DIR, 'AllProtocols.b64.txt'),
                               valid_links)
 
-    header = 'Node-Configs 自动生成，配合 mihomo / Clash.Meta 内核使用'
+    header = 'Auto-generated by Node-Configs. Use with the mihomo / Clash.Meta core.'
     write_clash_document(proxies, os.path.join(CLASH_DIR, 'config.yaml'), header,
                          region_map)
     dump_yaml({'proxies': proxies}, os.path.join(CLASH_DIR, 'proxies.yaml'),
-              header='# Node-Configs 自动生成，可作为 proxy-provider 引用\n')
+              header='# Auto-generated by Node-Configs. Usable as a proxy-provider.\n')
 
     light_proxies = filter_subset(proxies, light_names, 'name')
     fast_proxies = filter_subset(proxies, fast_names, 'name')
     write_clash_document(light_proxies, os.path.join(CLASH_DIR, 'light.yaml'),
-                         'Node-Configs 自动生成（轻量版：hy2 / tuic / vless-reality）',
+                         'Auto-generated by Node-Configs (light edition: hy2 / tuic / vless-reality)',
                          region_map)
     write_clash_document(fast_proxies, os.path.join(CLASH_DIR, 'fast.yaml'),
-                         'Node-Configs 自动生成（低延迟版：本次 TCP 握手最快的节点）',
+                         'Auto-generated by Node-Configs (low-latency edition: fastest nodes by the latest TCP handshake)',
                          region_map)
 
     splits = write_clash_splits(proxies)
@@ -1019,9 +1047,9 @@ async def main(args):
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description='抓取公开节点并生成 Clash 配置')
+    parser = argparse.ArgumentParser(description='Scrape public nodes and generate Clash configs')
     parser.add_argument('--skip-health', action='store_true',
-                        help='跳过 TCP 存活探测（本地调试用；fast 版会为空）')
+                        help='Skip the TCP health probe (for local debugging; the fast edition will be empty)')
     return parser.parse_args()
 
 

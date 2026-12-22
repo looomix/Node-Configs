@@ -1,9 +1,11 @@
-"""YAML 输出与「裸标量」检测的公共实现。
+"""Shared implementation of YAML output and "bare scalar" detection.
 
-PyYAML 按 YAML 1.1 决定是否给字符串加引号，而 mihomo 按 YAML 1.2 解析：
-`short-id: 08` 在 1.1 里是字符串、在 1.2 里是整数 8，客户端解码十六进制失败后
-会拒绝加载整份配置。生成端（scrip）与校验端（check_config）必须用同一套判定，
-否则会出现「生成的没问题、自检却报错」的错觉，所以放在这里共用。
+PyYAML decides whether to quote a string according to YAML 1.1, while mihomo
+parses YAML 1.2: `short-id: 08` is a string in 1.1 but the integer 8 in 1.2, and
+the client rejects the whole config after failing to decode the hex value. The
+generator (scrip) and the validator (check_config) must use the same rule, or one
+gets the illusion that "generated fine but rejected by the self-check", so it
+lives here and is shared.
 """
 
 import re
@@ -20,7 +22,7 @@ RISKY_SCALAR = re.compile(
 
 
 class ConfigDumper(yaml.SafeDumper):
-    """字符串一律安全输出，避免被读成数字/布尔。"""
+    """Always emit strings safely so they are not read back as numbers/booleans."""
 
 
 def _represent_str(dumper, data):
@@ -32,7 +34,7 @@ ConfigDumper.add_representer(str, _represent_str)
 
 
 def dump_yaml(document, path, header=''):
-    """写出 YAML，可选文件头注释。"""
+    """Write YAML with an optional header comment."""
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         if header:
             f.write(header)

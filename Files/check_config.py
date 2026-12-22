@@ -1,13 +1,16 @@
-"""发布前自检：确认生成的配置能被客户端加载。
+"""Pre-publish self-check: make sure the generated configs can be loaded by clients.
 
-mihomo 遇到「不认识的字段值」时不会跳过该节点，而是拒绝加载整份配置，用户
-看到的就是「无法导入」。这个脚本在提交前把所有已知会触发整体失败的情况再验
-一遍，有问题直接让 CI 变红，避免坏配置被推到线上。
+When mihomo meets an "unrecognized field value" it does not skip that node -- it
+refuses to load the whole config, and users see "failed to import". This script
+re-verifies every known whole-file failure case before commit and fails CI on any
+problem, so broken configs never reach production.
 
-白名单一律从 converters 取，判定规则与生成端共用，不再各写一份 —— 之前两边
-各维护一套，改了一处忘另一处就会出现「生成时放行、自检时报错」或反向漏检。
+All whitelists come from converters, sharing the same rules as the generator
+instead of keeping a second copy -- the two sides used to maintain separate sets,
+and changing one while forgetting the other caused "allowed at generation but
+rejected by the check" or the reverse.
 
-用法：python Files/check_config.py [仓库根目录]
+Usage: python Files/check_config.py [repo-root]
 """
 
 import base64
@@ -22,7 +25,7 @@ import yaml
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SCRIPT_DIR)
 
-from converters import (  # noqa: E402  (需要在 sys.path 调整之后导入)
+from converters import (  # noqa: E402  (imported after sys.path adjustment)
     CLASH_FINGERPRINTS, CLASH_FLOWS, CLASH_NETWORKS, CLASH_SS_CIPHERS,
     HY2_OBFS_TYPES, SCHEME_TO_CATEGORY, SHORT_ID_RE, SSR_OBFS, SSR_PROTOCOLS,
     SUPPORTED_TYPES, TUIC_CONGESTION, TUIC_UDP_RELAY, UUID_DASHED,
@@ -37,7 +40,7 @@ SPLIT_DIR = os.path.join(CLASH_DIR, 'split')
 PROTOCOL_DIR = os.path.join(ROOT, 'configs', 'protocols')
 INDEX_FILE = os.path.join(ROOT, 'configs', 'index.json')
 
-# 这些字段在 YAML 1.2 里被读成 int/bool 后，客户端反序列化会直接失败
+# These fields, if read as int/bool by YAML 1.2, make client deserialization fail.
 STRING_FIELDS = {
     'name', 'server', 'uuid', 'password', 'sni', 'servername', 'cipher',
     'method', 'network', 'flow', 'client-fingerprint', 'obfs',
@@ -46,8 +49,9 @@ STRING_FIELDS = {
     'mode',
 }
 
-# protocols/ 下的文件名 -> 该文件允许出现的 scheme。
-# 直接由 converters 的 scheme 表反推，不再手写第二份，避免两边不同步。
+# File name under protocols/ -> schemes allowed in that file.
+# Derived directly from converters' scheme table instead of a second hand-written
+# copy, so the two cannot get out of sync.
 PROTOCOL_FILES = {
     category: tuple(scheme for scheme, owner in SCHEME_TO_CATEGORY.items()
                     if owner == category)
@@ -64,7 +68,7 @@ def fail(message):
 
 
 def scan_unquoted_scalars(path):
-    """找出被输出成裸数字/布尔的字符串字段。"""
+    """Find string fields emitted as bare numbers/booleans."""
     try:
         with open(path, 'r', encoding='utf-8') as f:
             lines = f.readlines()
@@ -80,8 +84,8 @@ def scan_unquoted_scalars(path):
         if value.startswith(('"', "'", '[', '{', '&', '*', '|', '>')):
             continue
         if RISKY_SCALAR.match(value):
-            fail(f'{os.path.basename(path)}:{number}: {key} 的值 {value!r} '
-                 f'未加引号，客户端会当成数字/布尔解析')
+            fail(f'{os.path.basename(path)}:{number}: value {value!r} of {key} is unquoted '
+                 f'and the client will parse it as a number/boolean')
 
 
 # --------------------------------------------------------------------------
@@ -91,115 +95,115 @@ def scan_unquoted_scalars(path):
 def validate_clash_proxy(proxy, where, seen_names):
     ptype = proxy.get('type')
     if ptype not in SUPPORTED_TYPES:
-        fail(f'{where}: 未知类型 {ptype}')
+        fail(f'{where}: unknown type {ptype}')
         return
     name = str(proxy.get('name') or '')
     if not name:
-        fail(f'{where}: name 为空')
+        fail(f'{where}: name is empty')
     elif name in seen_names:
-        fail(f'{where}: name 重复')
+        fail(f'{where}: duplicate name')
     seen_names.add(name)
 
     if not str(proxy.get('server') or '').strip():
-        fail(f'{where}: server 为空')
+        fail(f'{where}: server is empty')
     port = proxy.get('port')
     if not isinstance(port, int) or not 0 < port < 65536:
-        fail(f'{where}: port 非法 {port!r}')
+        fail(f'{where}: invalid port {port!r}')
 
     if ptype in ('vmess', 'vless'):
         if not UUID_DASHED.match(str(proxy.get('uuid') or '')):
-            fail(f'{where}: uuid 非法 {proxy.get("uuid")!r}')
+            fail(f'{where}: invalid uuid {proxy.get("uuid")!r}')
     if ptype in ('ss', 'ssr'):
         cipher = str(proxy.get('cipher') or '')
         if cipher not in CLASH_SS_CIPHERS:
-            fail(f'{where}: cipher 客户端不认识 {cipher!r}')
+            fail(f'{where}: cipher not recognized by the client {cipher!r}')
         if not ss_key_len_ok(cipher, proxy.get('password')):
-            fail(f'{where}: {cipher} 密钥长度不对')
+            fail(f'{where}: wrong key length for {cipher}')
     if ptype in ('ss', 'ssr', 'trojan', 'hysteria2', 'tuic'):
         if not str(proxy.get('password') or ''):
-            fail(f'{where}: password 为空')
+            fail(f'{where}: password is empty')
 
     network = proxy.get('network')
     if network is not None and network not in CLASH_NETWORKS:
-        fail(f'{where}: network 非法 {network!r}')
+        fail(f'{where}: invalid network {network!r}')
     if network == 'xhttp':
         opts = proxy.get('xhttp-opts') or {}
         host = opts.get('host')
         if host is not None and not isinstance(host, str):
-            fail(f'{where}: xhttp-opts.host 必须是字符串，实际 {type(host).__name__}')
+            fail(f'{where}: xhttp-opts.host must be a string, got {type(host).__name__}')
         mode = opts.get('mode')
         if mode is not None and str(mode) not in XHTTP_MODES:
-            fail(f'{where}: xhttp-opts.mode 不受支持 {mode!r}')
+            fail(f'{where}: xhttp-opts.mode unsupported {mode!r}')
     if network == 'h2':
         opts = proxy.get('h2-opts') or {}
         host = opts.get('host')
         if host is not None and not isinstance(host, list):
-            fail(f'{where}: h2-opts.host 必须是数组，实际 {type(host).__name__}')
+            fail(f'{where}: h2-opts.host must be an array, got {type(host).__name__}')
 
     fingerprint = proxy.get('client-fingerprint')
     if fingerprint and fingerprint not in CLASH_FINGERPRINTS:
-        fail(f'{where}: client-fingerprint 非法 {fingerprint!r}')
+        fail(f'{where}: invalid client-fingerprint {fingerprint!r}')
     flow = proxy.get('flow')
     if flow and flow not in CLASH_FLOWS:
-        fail(f'{where}: flow 非法 {flow!r}')
+        fail(f'{where}: invalid flow {flow!r}')
     if ptype == 'hysteria2':
         obfs = proxy.get('obfs')
         if obfs and obfs not in HY2_OBFS_TYPES:
-            fail(f'{where}: hysteria2 obfs 只支持 salamander，实际 {obfs!r}')
+            fail(f'{where}: hysteria2 obfs only supports salamander, got {obfs!r}')
         if obfs and not proxy.get('obfs-password'):
-            fail(f'{where}: hysteria2 启用 obfs 但缺少 obfs-password')
+            fail(f'{where}: hysteria2 obfs enabled but obfs-password is missing')
     reality = proxy.get('reality-opts')
     if reality:
         if base64_byte_len(reality.get('public-key')) != 32:
-            fail(f'{where}: reality public-key 非法')
+            fail(f'{where}: invalid reality public-key')
         short_id = reality.get('short-id')
         if short_id is not None and not SHORT_ID_RE.match(str(short_id)):
-            fail(f'{where}: reality short-id 非法 {short_id!r}')
+            fail(f'{where}: invalid reality short-id {short_id!r}')
     if ptype == 'ssr':
         if str(proxy.get('protocol') or 'origin').lower() not in SSR_PROTOCOLS:
-            fail(f'{where}: ssr protocol 不受支持 {proxy.get("protocol")!r}')
+            fail(f'{where}: unsupported ssr protocol {proxy.get("protocol")!r}')
         if str(proxy.get('obfs') or 'plain').lower() not in SSR_OBFS:
-            fail(f'{where}: ssr obfs 不受支持 {proxy.get("obfs")!r}')
+            fail(f'{where}: unsupported ssr obfs {proxy.get("obfs")!r}')
     if ptype == 'tuic':
         if not UUID_DASHED.match(str(proxy.get('uuid') or '')):
-            fail(f'{where}: tuic uuid 非法 {proxy.get("uuid")!r}')
+            fail(f'{where}: invalid tuic uuid {proxy.get("uuid")!r}')
         if proxy.get('congestion-controller') not in (None, *TUIC_CONGESTION):
-            fail(f'{where}: tuic congestion-controller 非法')
+            fail(f'{where}: invalid tuic congestion-controller')
         if proxy.get('udp-relay-mode') not in (None, *TUIC_UDP_RELAY):
-            fail(f'{where}: tuic udp-relay-mode 非法')
+            fail(f'{where}: invalid tuic udp-relay-mode')
     if ptype == 'vmess':
         cipher = str(proxy.get('cipher') or 'auto')
         if cipher not in V2RAY_SECURITY:
-            fail(f'{where}: vmess cipher 非法 {cipher!r}')
+            fail(f'{where}: invalid vmess cipher {cipher!r}')
 
 
 def load_clash(path, label):
     if not os.path.exists(path):
-        fail(f'缺少 {label}')
+        fail(f'missing {label}')
         return None
     try:
         with open(path, 'r', encoding='utf-8') as f:
             return yaml.safe_load(f) or {}
     except (OSError, yaml.YAMLError) as e:
-        fail(f'{label}: YAML 解析失败 {e}')
+        fail(f'{label}: YAML parse failed {e}')
         return None
 
 
 def check_clash_file(path, label, require_groups=False):
-    """校验一份 Clash 文件，返回 (节点数, 节点名集合)。"""
+    """Validate one Clash file; return (node count, set of node names)."""
     config = load_clash(path, label)
     if config is None:
         return 0, set()
 
     proxies = config.get('proxies')
     if not isinstance(proxies, list):
-        fail(f'{label}: proxies 不是列表')
+        fail(f'{label}: proxies is not a list')
         return 0, set()
 
     names = set()
     for index, proxy in enumerate(proxies):
         if not isinstance(proxy, dict):
-            fail(f'{label}#{index}: 不是对象')
+            fail(f'{label}#{index}: not an object')
             continue
         validate_clash_proxy(proxy, f'{label}#{index} {proxy.get("name")}', names)
 
@@ -207,23 +211,23 @@ def check_clash_file(path, label, require_groups=False):
 
     if require_groups:
         group_names = {g.get('name') for g in config.get('proxy-groups') or []}
-        # 分组引用的节点必须真实存在，否则 mihomo 报 "proxy not found"
+        # Nodes referenced by groups must actually exist, or mihomo reports "proxy not found".
         for group in config.get('proxy-groups') or []:
             for target in group.get('proxies') or []:
                 if target in names or target in ('DIRECT', 'REJECT'):
                     continue
                 if target in group_names:
                     continue
-                fail(f"{label} proxy-group {group.get('name')}: 引用了不存在的节点 {target!r}")
+                fail(f"{label} proxy-group {group.get('name')}: references a nonexistent node {target!r}")
         rules = config.get('rules') or []
         if not rules:
-            fail(f'{label}: 缺少 rules')
-        # MATCH 指向的策略组必须存在，否则整份配置拒绝加载
+            fail(f'{label}: missing rules')
+        # The proxy group targeted by MATCH must exist, or the whole config is rejected.
         for rule in rules:
             if isinstance(rule, str) and rule.startswith('MATCH,'):
                 target = rule.split(',', 1)[1].strip()
                 if target not in group_names and target != 'DIRECT':
-                    fail(f'{label}: MATCH 指向不存在的策略组 {target!r}')
+                    fail(f'{label}: MATCH points to a nonexistent proxy group {target!r}')
     return len(proxies), names
 
 
@@ -234,37 +238,37 @@ def check_clash():
         sub_count, sub_names = check_clash_file(os.path.join(CLASH_DIR, name),
                                                 name, require_groups=True)
         if sub_count and count and not sub_names <= names:
-            fail(f'{name}: 含 {len(sub_names - names)} 个不在 config.yaml 里的节点')
+            fail(f'{name}: contains {len(sub_names - names)} nodes not in config.yaml')
         if sub_count > count:
-            fail(f'{name} 的节点数 {sub_count} 大于完整配置 {count}')
+            fail(f'{name} has {sub_count} nodes, more than the full config ({count})')
 
     provider = os.path.join(CLASH_DIR, 'proxies.yaml')
     if os.path.exists(provider):
         provider_count, _ = check_clash_file(provider, 'proxies.yaml')
         if provider_count != count:
-            fail('proxies.yaml 与 config.yaml 的节点数不一致')
+            fail('proxies.yaml and config.yaml have different node counts')
 
-    # 分片：每个文件只含 proxies，节点条目同样要过白名单
+    # Splits: each file contains only proxies, and every node entry must pass the whitelist too.
     for path in sorted(glob.glob(os.path.join(SPLIT_DIR, '*.yaml'))):
         check_clash_file(path, f'split/{os.path.basename(path)}')
     return count
 
 
 # --------------------------------------------------------------------------
-# 协议文本与索引
+# Protocol text files and index
 # --------------------------------------------------------------------------
 
 def check_protocol_files():
     all_path = os.path.join(PROTOCOL_DIR, 'AllProtocols.txt')
     if not os.path.exists(all_path):
-        fail('缺少 AllProtocols.txt')
+        fail('missing AllProtocols.txt')
         return
     with open(all_path, 'r', encoding='utf-8') as f:
         all_links = {line.strip() for line in f if line.strip()}
 
     for link in sorted(all_links):
         if parse_uri(link) is None:
-            fail(f'AllProtocols.txt 里有无法解析的链接：{link[:60]}')
+            fail(f'AllProtocols.txt contains an unparseable link: {link[:60]}')
 
     for name, schemes in PROTOCOL_FILES.items():
         path = os.path.join(PROTOCOL_DIR, f'{name}.txt')
@@ -273,11 +277,11 @@ def check_protocol_files():
         with open(path, 'r', encoding='utf-8') as f:
             links = {line.strip() for line in f if line.strip()}
         if not links <= all_links:
-            fail(f'{name}.txt: 含 {len(links - all_links)} 条不在 AllProtocols.txt 里的链接')
+            fail(f'{name}.txt: contains {len(links - all_links)} links not in AllProtocols.txt')
         for link in sorted(links):
             scheme = link.split('://', 1)[0].lower()
             if scheme not in schemes:
-                fail(f'{name}.txt: 链接 scheme 不符（{scheme}）：{link[:60]}')
+                fail(f'{name}.txt: link scheme mismatch ({scheme}): {link[:60]}')
 
     b64_path = os.path.join(PROTOCOL_DIR, 'AllProtocols.b64.txt')
     if os.path.exists(b64_path):
@@ -286,24 +290,24 @@ def check_protocol_files():
         try:
             decoded = base64.b64decode(raw, validate=True).decode('utf-8')
         except (ValueError, UnicodeDecodeError) as e:
-            fail(f'AllProtocols.b64.txt 无法解码：{e}')
+            fail(f'AllProtocols.b64.txt cannot be decoded: {e}')
         else:
             if {line.strip() for line in decoded.splitlines() if line.strip()} != all_links:
-                fail('AllProtocols.b64.txt 与 AllProtocols.txt 内容不一致')
+                fail('AllProtocols.b64.txt content differs from AllProtocols.txt')
 
 
 def check_index(clash_count):
     if not os.path.exists(INDEX_FILE):
-        fail('缺少 configs/index.json')
+        fail('missing configs/index.json')
         return
     try:
         with open(INDEX_FILE, 'r', encoding='utf-8') as f:
             index = json.load(f)
     except (OSError, ValueError) as e:
-        fail(f'index.json 解析失败 {e}')
+        fail(f'failed to parse index.json: {e}')
         return
     if index.get('clash') != clash_count:
-        fail(f"index.json: clash={index.get('clash')} 与 config.yaml({clash_count}) 不一致")
+        fail(f"index.json: clash={index.get('clash')} does not match config.yaml ({clash_count})")
 
 
 def main():
@@ -312,14 +316,14 @@ def main():
     check_index(clash_count)
 
     if errors:
-        print(f'配置校验失败，共 {len(errors)} 处：')
+        print(f'Config validation failed with {len(errors)} error(s):')
         for message in errors[:40]:
             print('  -', message)
         if len(errors) > 40:
-            print(f'  ... 另有 {len(errors) - 40} 处')
+            print(f'  ... and {len(errors) - 40} more')
         return 1
 
-    print(f'配置校验通过：clash {clash_count} 个节点')
+    print(f'Config validation passed: {clash_count} Clash nodes')
     return 0
 
 

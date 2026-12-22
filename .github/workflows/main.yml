@@ -61,28 +61,28 @@ jobs:
               except Exception:
                   return default
           stats = load('stats.json', {})
-          lines = ['## Node-Configs 运行摘要', '']
+          lines = ['## Node-Configs Run Summary', '']
           if stats:
               lines += [
-                  '| 指标 | 数值 |', '|:---|:---|',
-                  f"| 提取链接 | {stats.get('extracted', 0)} |",
-                  f"| 可用链接 | {stats.get('links', 0)} |",
-                  f"| Clash 节点 | {stats.get('clash', 0)} |",
-                  f"| 轻量版 / 低延迟 | {stats.get('light', 0)} / {stats.get('fast', 0)} |",
-                  f"| 分片文件 | {stats.get('splits', 0)} |",
-                  f"| 源 | {stats.get('sources_ok', 0)}/{stats.get('sources_total', 0)} |",
+                  '| Metric | Value |', '|:---|:---|',
+                  f"| Extracted links | {stats.get('extracted', 0)} |",
+                  f"| Usable links | {stats.get('links', 0)} |",
+                  f"| Clash nodes | {stats.get('clash', 0)} |",
+                  f"| Light / Low-latency | {stats.get('light', 0)} / {stats.get('fast', 0)} |",
+                  f"| Split files | {stats.get('splits', 0)} |",
+                  f"| Sources | {stats.get('sources_ok', 0)}/{stats.get('sources_total', 0)} |",
               ]
           health = stats.get('health') or {}
           if health:
-              lines += ['', '存活探测：{alive}/{checked} 可连通（{ratio}），剔除 {dropped}{reason}'.format(
+              lines += ['', 'Health probe: {alive}/{checked} reachable ({ratio}), dropped {dropped}{reason}'.format(
                   alive=health.get('alive', 0), checked=health.get('checked', 0),
                   ratio=f"{float(health.get('alive_ratio') or 0):.1%}",
                   dropped=health.get('dropped', 0),
-                  reason=f"（跳过原因：{health['skipped_reason']}）"
+                  reason=f" (skip reason: {health['skipped_reason']})"
                          if health.get('skipped_reason') else '')]
           zero = [u for u, n in (stats.get('source_zero_streak') or {}).items() if n]
           if zero:
-              lines += ['', '零产出源：'] + [f'- `{u}`' for u in zero]
+              lines += ['', 'Sources with zero output:'] + [f'- `{u}`' for u in zero]
           summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
           if summary_path:
               with open(summary_path, 'a', encoding='utf-8') as f:
@@ -93,7 +93,7 @@ jobs:
 
       - name: Validate generated configs
         run: |
-          python Files/check_config.py || { echo "生成的配置无法被客户端加载，已阻止提交"; exit 1; }
+          python Files/check_config.py || { echo "Generated configs cannot be loaded by clients; commit blocked"; exit 1; }
 
       - name: Validate with real kernels
         run: |
@@ -107,11 +107,11 @@ jobs:
             for cfg in configs/clash/config.yaml configs/clash/light.yaml configs/clash/fast.yaml; do
               [ -s "$cfg" ] || continue
               /tmp/mihomo -t -d /tmp/mihomo-home -f "$cfg" \
-                || { echo "mihomo 内核拒绝加载 $cfg"; exit 1; }
-              echo "mihomo 校验通过：$cfg"
+                || { echo "mihomo core rejected $cfg"; exit 1; }
+              echo "mihomo validation passed: $cfg"
             done
           else
-            echo "::warning::mihomo 下载失败，跳过真实内核校验（Python 自检已通过）"
+            echo "::warning::Failed to download mihomo; skipping real core validation (Python self-check passed)"
           fi
 
       - name: Configure Git
@@ -130,18 +130,19 @@ jobs:
 
           git commit -m "$MSG"
 
-          # 生成物每次都是全量重算，合并冲突没有意义：推送被其他运行抢先时，
-          # 直接把本次生成结果重新落在远端最新提交之上，而不是去 rebase 一堆 YAML。
+          # Generated outputs are fully recomputed every run, so merging conflicts is
+          # pointless: when a push is beaten by another run, replay this run's result
+          # directly on top of the latest remote commit instead of rebasing YAML.
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then
               echo "Pushed on attempt $attempt"
               exit 0
             fi
-            echo "推送被拒绝（远端已有新提交），以本次生成结果重新提交，第 $attempt 次重试"
+            echo "Push rejected (new remote commit); re-committing this run's output, retry $attempt"
             git fetch --depth 1 origin main
             git reset --soft origin/main
             git add -A
-            git commit -m "$MSG" || { echo "内容与远端一致，无需提交"; exit 0; }
+            git commit -m "$MSG" || { echo "Content matches remote; nothing to commit"; exit 0; }
             sleep 5
           done
-          echo "连续 3 次推送失败"; exit 1
+          echo "Push failed 3 consecutive times"; exit 1

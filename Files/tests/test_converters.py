@@ -1,8 +1,9 @@
-"""转换器单测。
+"""Unit tests for the converters.
 
-覆盖的都是「一个节点写坏 → 整份配置被客户端拒绝加载」的分支：
-加密方式、UUID、REALITY 密钥、传输层、插件、密钥长度。历史上这几个地方
-各出过一次事故，加用例是为了以后改白名单时能被立刻挡住。
+They cover the branches where "one bad node -> the client rejects the whole
+config": cipher, UUID, REALITY key, transport, plugin, key length. Each of these
+has caused an incident in the past; the cases are here so future whitelist
+changes are caught immediately.
 """
 
 import base64
@@ -13,7 +14,7 @@ import pytest
 import converters as cv
 
 UUID = '11112222-3333-4444-5555-666677778888'
-# 32 字节 base64，去掉补位后 43 个字符，正是 REALITY public-key 的合法形态
+# 32 bytes in base64: 43 characters without padding, exactly the valid form of a REALITY public-key
 PBK = base64.b64encode(b'\x01' * 32).decode().rstrip('=')
 
 
@@ -27,12 +28,12 @@ def make_vless(query='', fragment='n', userinfo=UUID):
 
 def make_clash(node):
     proxy, reason = cv.sanitize_clash_proxy(cv.clash_proxy(node), node)
-    assert reason == '' or proxy is None, f'既返回了 proxy 又有 reason={reason}'
+    assert reason == '' or proxy is None, f'returned both a proxy and reason={reason}'
     return proxy
 
 
 # --------------------------------------------------------------------------
-# 基础解析
+# Basic parsing
 # --------------------------------------------------------------------------
 
 def test_parse_vless_reality_keeps_keys():
@@ -49,7 +50,7 @@ def test_parse_vless_reality_keeps_keys():
 
 
 def test_trojan_reality_keeps_keys():
-    """trojan + REALITY 曾经只读 security，pbk/sid 被丢掉导致全部连不上。"""
+    """trojan + REALITY used to read only security; pbk/sid were dropped and nothing connected."""
     node = cv.parse_uri(
         f'trojan://pass@1.2.3.4:443?security=reality&pbk={PBK}&sid=ab&sni=a.com#t')
     assert node['reality_pbk'] == PBK
@@ -63,7 +64,7 @@ def test_invalid_reality_pbk_is_dropped():
 
 
 def test_reality_without_pbk_is_dropped():
-    """只写了 security=reality、没带 pbk 的残片一定连不上，出口闸要拦住。"""
+    """A fragment with security=reality but no pbk can never connect; the exit gate must stop it."""
     node = cv.parse_uri(make_vless('security=reality&sni=a.com&type=tcp'))
     assert node['reality'] is True
     proxy, reason = cv.sanitize_clash_proxy(cv.clash_proxy(node), node)
@@ -75,9 +76,9 @@ def test_reality_without_pbk_is_dropped():
     ('ab12', 'ab12'),
     ('ABCD', 'abcd'),
     ('', ''),
-    ('a', ''),        # 奇数位
-    ('xyz', ''),      # 非十六进制
-    ('1234567890abcdef00', ''),  # 超过 8 字节
+    ('a', ''),        # odd number of digits
+    ('xyz', ''),      # not hex
+    ('1234567890abcdef00', ''),  # longer than 8 bytes
 ])
 def test_short_id_normalization(sid, expected):
     assert cv.normalize_short_id(sid) == expected
@@ -112,7 +113,7 @@ def test_vmess_bare_uuid_is_expanded():
 
 
 def test_mislabeled_ss_is_parseable_as_ss():
-    """ss://<UUID> 这种源站错标，parse_uri 侧仍可能解析失败，交给 scrip 纠正。"""
+    """For source-side mislabels like ss://<UUID>, parse_uri may still fail; scrip corrects it."""
     assert cv.is_valid_ss(f'ss://{UUID}@1.2.3.4:443?security=reality') is False
 
 
@@ -121,7 +122,7 @@ def test_mislabeled_ss_is_parseable_as_ss():
 # --------------------------------------------------------------------------
 
 def test_shadowsocks_long_scheme():
-    """shadowsocks:// 长写法曾按 len('ss://') 截断导致整条解析失败。"""
+    """The long shadowsocks:// spelling used to be sliced by len('ss://'), breaking parsing."""
     uri = 'shadowsocks://' + b64('aes-256-gcm:pass') + '@1.2.3.4:8388#n'
     node = cv.parse_uri(uri)
     assert node is not None
@@ -149,7 +150,7 @@ def test_ss_2022_key_length():
     good = base64.b64encode(b'\x01' * 32).decode()
 
     bad_node = cv.parse_uri(f'ss://2022-blake3-aes-256-gcm:{short}@1.2.3.4:8388#x')
-    assert bad_node is not None, '解析阶段不拦，交给出口闸'
+    assert bad_node is not None, 'not blocked at parse time; left to the exit gate'
     assert make_clash(bad_node) is None
 
     good_node = cv.parse_uri(f'ss://2022-blake3-aes-256-gcm:{good}@1.2.3.4:8388#x')
@@ -173,7 +174,7 @@ def test_ss_obfs_plugin_maps_to_clash():
 
 
 # --------------------------------------------------------------------------
-# 传输层
+# Transport
 # --------------------------------------------------------------------------
 
 @pytest.mark.parametrize('raw,expected', [
@@ -206,12 +207,12 @@ def test_xhttp_mode_whitelist(raw_mode, kept):
 
 
 def test_xhttp_host_must_be_string():
-    """mihomo 的 xhttp-opts.host 是字符串，h2-opts.host 才是数组。"""
+    """mihomo's xhttp-opts.host is a string; only h2-opts.host is an array."""
     node = cv.parse_uri(make_vless('type=xhttp&path=%2Fx&host=a.com&security=tls'))
     proxy = make_clash(node)
     assert isinstance(proxy['xhttp-opts']['host'], str)
 
-    # 即使上游给成非字符串，出口闸也要修正成字符串
+    # Even if upstream supplies a non-string, the exit gate must fix it to a string.
     node['network'] = 'xhttp'
     broken = {'name': 'x', 'type': 'vless', 'server': '1.2.3.4', 'port': 443,
               'uuid': UUID, 'network': 'xhttp',
@@ -241,13 +242,13 @@ def test_unsupported_network_dropped():
 
 
 # --------------------------------------------------------------------------
-# 其它协议
+# Other protocols
 # --------------------------------------------------------------------------
 
 def test_hysteria2_obfs_requires_password():
     node = cv.parse_uri('hysteria2://pass@1.2.3.4:443?sni=a.com&obfs=salamander#h')
     proxy = make_clash(node)
-    assert 'obfs' not in proxy, '缺少 obfs-password 时不能只写 obfs'
+    assert 'obfs' not in proxy, 'must not emit obfs alone without obfs-password'
 
     node = cv.parse_uri(
         'hysteria2://pass@1.2.3.4:443?sni=a.com&obfs=salamander&obfs-password=pw#h')
@@ -272,7 +273,7 @@ def test_tuic_enums_are_pruned():
 
 
 def test_tuic_invalid_uuid_is_dropped():
-    """tuic 的 uuid 非法时 mihomo 会拒绝整份配置，必须在出口闸拦住。"""
+    """mihomo rejects the whole config on an invalid tuic uuid; the exit gate must stop it."""
     node = cv.parse_uri('tuic://not-a-uuid:pass@1.2.3.4:443#t')
     proxy, reason = cv.sanitize_clash_proxy(cv.clash_proxy(node), node)
     assert proxy is None
@@ -291,8 +292,8 @@ def test_ssr_type_is_parseable():
 @pytest.mark.parametrize('protocol,obfs', [
     ('origin', 'plain'),
     ('auth_chain_a', 'tls1.2_ticket_auth'),
-    ('verify_sha1', 'plain'),      # 不支持
-    ('origin', 'tls_ticket'),      # 不支持
+    ('verify_sha1', 'plain'),      # unsupported
+    ('origin', 'tls_ticket'),      # unsupported
 ])
 def test_ssr_protocol_obfs_whitelist(protocol, obfs):
     main = f'1.2.3.4:8388:{protocol}:aes-256-cfb:{obfs}:{b64("pass")}'
@@ -342,7 +343,7 @@ def test_empty_server_or_port_rejected():
 
 
 def test_hysteria2_keeps_alpn_for_quic():
-    """hy2 走 HTTP/3，丢掉 alpn 会让 QUIC 握手失败（节点能连但没流量）。"""
+    """hy2 runs over HTTP/3; dropping alpn makes the QUIC handshake fail (node connects but no traffic)."""
     node = cv.parse_uri('hysteria2://pass@1.2.3.4:443?sni=a.com&alpn=h3#h')
     proxy = make_clash(node)
     assert proxy['alpn'] == ['h3']

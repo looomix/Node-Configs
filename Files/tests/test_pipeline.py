@@ -1,4 +1,4 @@
-"""抓取/清洗环节的单测：粘连链接拆分、命名、存活剔除策略。"""
+"""Unit tests for scraping/cleaning: splitting glued links, naming, and health filtering."""
 
 import base64
 
@@ -7,7 +7,7 @@ import scrip
 
 
 # --------------------------------------------------------------------------
-# 粘连链接拆分
+# Splitting glued links
 # --------------------------------------------------------------------------
 
 def test_split_single_link_untouched():
@@ -25,7 +25,7 @@ def test_split_vless_pair():
 
 
 def test_split_does_not_cut_at_ss_inside_vless():
-    """`vless://` 的第 4 个字符起就是 `ss://`，曾经被切成 'vle' + 'ss://...'。"""
+    """`ss://` starts at the 4th character of `vless://`, which used to be cut into 'vle' + 'ss://...'."""
     pieces = scrip.split_glued_links('vless://abc@a.com:443#n')
     assert pieces == ['vless://abc@a.com:443#n']
 
@@ -45,7 +45,7 @@ def test_split_keeps_each_link_in_its_own_category():
 
 
 # --------------------------------------------------------------------------
-# 过滤规则
+# Filter rules
 # --------------------------------------------------------------------------
 
 def test_filter_reason():
@@ -60,22 +60,22 @@ def test_mislabeled_ss_detection():
     uuid = '11112222-3333-4444-5555-666677778888'
     assert scrip.is_mislabeled_ss(f'ss://{uuid}@a.com:443?security=reality') is True
     assert scrip.is_mislabeled_ss(f'ss://{uuid}@a.com:443?encryption=none') is True
-    # 真正的 shadowsocks 不能误判
+    # A real Shadowsocks link must not be misjudged
     assert scrip.is_mislabeled_ss(
         'ss://YWVzLTI1Ni1nY206cGFzcw==@a.com:8388#n') is False
-    # 既不是 UUID 也没有 vless 参数
+    # Neither a UUID nor vless parameters
     assert scrip.is_mislabeled_ss('ss://user@a.com:443') is False
 
 
 # --------------------------------------------------------------------------
-# 命名
+# Naming
 # --------------------------------------------------------------------------
 
 def test_assign_unique_names_is_stable_and_unique():
     def sample():
         return [
             {'type': 'vless', 'server': '1.2.3.4', 'port': 443,
-             'uuid': 'b', 'name': '🚀 t.me/广告频道'},
+             'uuid': 'b', 'name': '🚀 t.me/ad channel'},
             {'type': 'vless', 'server': '1.2.3.4', 'port': 443,
              'uuid': 'a', 'name': '🇺🇸 US Node'},
             {'type': 'ss', 'server': '5.6.7.8', 'port': 8388,
@@ -89,7 +89,7 @@ def test_assign_unique_names_is_stable_and_unique():
     assert all('t.me' not in name for name in names)
     assert any(name.startswith('🇺🇸 US-Vless') for name in names)
 
-    # 同样的输入再跑一次（名字来自源站），结果必须完全一致
+    # Running the same input again (names come from sources) must give identical results
     again = sample()
     scrip.assign_unique_names(again)
     assert [node['name'] for node in again] == names
@@ -97,12 +97,12 @@ def test_assign_unique_names_is_stable_and_unique():
 
 def test_country_code_from_flag():
     assert scrip.country_code('🇺🇸 US') == 'US'
-    assert scrip.country_code('🇯🇵 日本') == 'JP'
+    assert scrip.country_code('🇯🇵 Japan') == 'JP'
     assert scrip.country_code('no flag') == ''
 
 
 # --------------------------------------------------------------------------
-# 存活剔除策略
+# Health filtering policy
 # --------------------------------------------------------------------------
 
 def make_nodes(count, proto='vless'):
@@ -123,7 +123,7 @@ def test_filter_keeps_timeout_drops_refused():
 
 
 def test_filter_skips_when_too_many_dead():
-    """一大半地址被 RST 时更可能是探测环境问题，不能把节点全删了。"""
+    """When more than half the addresses are RST, it is more likely a probe environment issue; do not delete all nodes."""
     nodes = make_nodes(100)
     results = {i: ('refused' if i < 70 else 'alive') for i in range(100)}
     kept, summary = health.filter_unreachable(nodes, results)
@@ -167,16 +167,16 @@ def test_summarize_by_protocol():
 
 
 # --------------------------------------------------------------------------
-# 源列表与外发文件
+# Source list and emitted files
 # --------------------------------------------------------------------------
 
 def test_load_urls_skips_comments_and_duplicates(tmp_path):
     path = tmp_path / 'urls.txt'
     path.write_text(
-        '# 这是注释\n'
+        '# this is a comment\n'
         'https://a.com/sub\n'
         '\n'
-        'https://b.com/sub  # 行尾注释\n'
+        'https://b.com/sub  # trailing comment\n'
         'https://a.com/sub\n',
         encoding='utf-8')
     assert scrip.load_urls(str(path)) == ['https://a.com/sub', 'https://b.com/sub']
@@ -202,7 +202,7 @@ def test_collect_nodes_returns_only_parseable_links():
 
 
 # --------------------------------------------------------------------------
-# 低延迟子集
+# Low-latency subset
 # --------------------------------------------------------------------------
 
 def test_select_fast_nodes_orders_by_bucket_then_name():
@@ -214,7 +214,7 @@ def test_select_fast_nodes_orders_by_bucket_then_name():
     latency = {('vless', 'a', '443'): 130, ('vless', 'b', '443'): 120,
                ('vless', 'c', '443'): 250}
     picked = scrip.select_fast_nodes(nodes, latency)
-    # 120 与 130 落在同一分桶（100ms），按名字排；250 落在下一桶
+    # 120 and 130 fall in the same bucket (100ms) and sort by name; 250 falls in the next bucket
     assert [node['name'] for node in picked] == ['a', 'b', 'c']
 
 
@@ -235,7 +235,7 @@ def test_select_fast_nodes_respects_limit():
 
 
 # --------------------------------------------------------------------------
-# 地区分组
+# Region groups
 # --------------------------------------------------------------------------
 
 def test_region_groups_skip_small_regions():
@@ -260,11 +260,11 @@ def test_clash_document_groups_only_reference_existing_names():
             assert (target in node_names or target in group_names
                     or target in ('DIRECT', 'REJECT'))
     assert '🇯🇵 JP' in group_names
-    assert '🚀 节点选择' in group_names
-    assert document['rules'][-1] == 'MATCH,🐟 漏网之鱼'
+    assert '🚀 Proxy' in group_names
+    assert document['rules'][-1] == 'MATCH,🐟 Fallback'
 
 
 def test_clash_document_without_nodes_stays_loadable():
     document = scrip.clash_document([], {})
     assert document['proxies'] == []
-    assert [group['name'] for group in document['proxy-groups']] == ['🚀 节点选择', '🐟 漏网之鱼']
+    assert [group['name'] for group in document['proxy-groups']] == ['🚀 Proxy', '🐟 Fallback']
