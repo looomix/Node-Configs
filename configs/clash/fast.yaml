@@ -6,7 +6,7 @@ log-level: info
 ipv6: false
 external-controller: 127.0.0.1:9090
 proxies:
-- name: 🇨🇦 CA-Hy2-009
+- name: 🇨🇦 CA-Hy2-010
   type: hysteria2
   server: 201.24.203.196
   port: 443
@@ -77,19 +77,19 @@ proxies:
   cipher: aes-256-gcm
   password: itzvpn@321
   udp: true
-- name: 🇺🇸 US-SS-026
+- name: 🇳🇱 NL-SS-024
   type: ss
-  server: 137.184.89.151
+  server: 136.176.200.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US-SS-027
+- name: 🇹🇼 TW-SS-025
   type: ss
-  server: 138.197.89.234
-  port: 28960
-  cipher: chacha20-ietf-poly1305
-  password: DZRy4Q3QH0jUGfKFl2jDCZ
+  server: 136.176.200.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: 🇷🇴 RO-SS-031
   type: ss
@@ -108,13 +108,6 @@ proxies:
 - name: 🇹🇷 TR-SS-033
   type: ss
   server: 139.64.164.123
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US-SS-034
-  type: ss
-  server: 139.64.164.78
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1386,19 +1379,26 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-810
-  type: ss
-  server: 78.105.114.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: 🇪🇸 ES-SS-941
   type: ss
   server: 84.20.18.99
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇯🇵 JP-SS-944
+  type: ss
+  server: 84.247.155.196
+  port: 80
+  cipher: aes-256-gcm
+  password: 3eOFeNssde7PYYMv
+  udp: true
+- name: 🇯🇵 JP-SS-945
+  type: ss
+  server: 84.247.155.196
+  port: 443
+  cipher: aes-256-gcm
+  password: 3eOFeNssde7PYYMv
   udp: true
 - name: 🇦🇲 AM-SS-978
   type: ss
@@ -1413,7 +1413,7 @@ proxy-groups:
   proxies:
   - ♻️ Auto
   - DIRECT
-  - 🇨🇦 CA-Hy2-009
+  - 🇨🇦 CA-Hy2-010
   - 🇺🇸 US-SS-006
   - 🇺🇸 US-SS-011
   - 🇺🇸 US-SS-012
@@ -1423,12 +1423,11 @@ proxy-groups:
   - 🇺🇸 US-SS-016
   - 🇨🇦 CA-SS-022
   - 🇺🇸 US-SS-023
-  - 🇺🇸 US-SS-026
-  - 🇺🇸 US-SS-027
+  - 🇳🇱 NL-SS-024
+  - 🇹🇼 TW-SS-025
   - 🇷🇴 RO-SS-031
   - 🇲🇪 ME-SS-032
   - 🇹🇷 TR-SS-033
-  - 🇺🇸 US-SS-034
   - 🇶🇦 QA-SS-038
   - 🇫🇮 FI-SS-039
   - SS-042
@@ -1610,8 +1609,9 @@ proxy-groups:
   - 🇮🇱 IL-SS-806
   - 🇸🇬 SG-SS-807
   - SS-809
-  - SS-810
   - 🇪🇸 ES-SS-941
+  - 🇯🇵 JP-SS-944
+  - 🇯🇵 JP-SS-945
   - 🇦🇲 AM-SS-978
 - name: ♻️ Auto
   type: url-test
@@ -1620,7 +1620,7 @@ proxy-groups:
   tolerance: 50
   lazy: true
   proxies:
-  - 🇨🇦 CA-Hy2-009
+  - 🇨🇦 CA-Hy2-010
   - 🇺🇸 US-SS-006
   - 🇺🇸 US-SS-011
   - 🇺🇸 US-SS-012
@@ -1630,12 +1630,11 @@ proxy-groups:
   - 🇺🇸 US-SS-016
   - 🇨🇦 CA-SS-022
   - 🇺🇸 US-SS-023
-  - 🇺🇸 US-SS-026
-  - 🇺🇸 US-SS-027
+  - 🇳🇱 NL-SS-024
+  - 🇹🇼 TW-SS-025
   - 🇷🇴 RO-SS-031
   - 🇲🇪 ME-SS-032
   - 🇹🇷 TR-SS-033
-  - 🇺🇸 US-SS-034
   - 🇶🇦 QA-SS-038
   - 🇫🇮 FI-SS-039
   - SS-042
@@ -1817,8 +1816,9 @@ proxy-groups:
   - 🇮🇱 IL-SS-806
   - 🇸🇬 SG-SS-807
   - SS-809
-  - SS-810
   - 🇪🇸 ES-SS-941
+  - 🇯🇵 JP-SS-944
+  - 🇯🇵 JP-SS-945
   - 🇦🇲 AM-SS-978
 - name: 🐟 Fallback
   type: select
