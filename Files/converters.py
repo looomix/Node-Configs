@@ -1,13 +1,14 @@
-"""Convert share links (vmess/vless/trojan/ss/ssr/hysteria2/tuic) into Clash configs.
+"""Convert share links (vmess/vless/trojan/ss/ssr/hysteria2/tuic/masque) into Clash configs.
 
 Pure functions only, no network access. Links that cannot be parsed return None
 and are counted as dropped by the caller.
 """
 
 import base64
+import ipaddress
 import json
 import re
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import parse_qs, quote, unquote, urlsplit
 
 # Shadowsocks ciphers that clients actually recognize.
 #
@@ -40,7 +41,7 @@ SS_CIPHER_ALIASES = {
     'dummy': 'none',
 }
 
-SUPPORTED_TYPES = ('vmess', 'vless', 'trojan', 'ss', 'ssr', 'hysteria2', 'tuic')
+SUPPORTED_TYPES = ('vmess', 'vless', 'trojan', 'ss', 'ssr', 'hysteria2', 'tuic', 'masque')
 
 # scheme -> extraction category. Both the scraper (scrip) and the validator
 # (check_config) rely on this single table, so the two sides cannot drift into
@@ -97,6 +98,13 @@ CLASH_FLOWS = frozenset({'xtls-rprx-vision', 'xtls-rprx-vision-udp443'})
 HY2_OBFS_TYPES = frozenset({'salamander'})
 TUIC_CONGESTION = frozenset({'cubic', 'new_reno', 'bbr'})
 TUIC_UDP_RELAY = frozenset({'native', 'quic'})
+
+# WARP MASQUE (Cloudflare's CONNECT-IP tunnel over HTTP/3). mihomo parses
+# `type: masque` since v1.19.20 (h2: 1.19.24+, h3-l4proxy: 1.19.28+), and like
+# every other protocol an unknown field value makes it reject the whole config
+# instead of skipping one node. The field whitelist mirrors mihomo's
+# outbound.MasqueOption (`proxy:"..."` tags).
+MASQUE_NETWORKS = frozenset({'h3', 'h2', 'h3-l4proxy'})
 
 # SSR's protocol / obfs values likewise fail the whole config when unrecognized.
 # The two lists below were tested one by one against mihomo v1.19.34 (auth_chain_c,
@@ -234,6 +242,29 @@ def ss_key_len_ok(method, password):
         return True
     need = 16 if 'aes-128' in method else 32
     return base64_byte_len(password) == need
+
+
+def masque_key_ok(value):
+    """MASQUE keys are base64 DER (SEC1 EC private key / SPKI public key); a bad key fails the whole config."""
+    text = str(value or '').strip()
+    if not text:
+        return False
+    try:
+        raw = base64.b64decode(text, validate=True)
+    except Exception:
+        return False
+    return len(raw) >= 60 and raw[0] == 0x30
+
+
+def _ip_ok(value):
+    text = str(value or '').strip().split('/')[0]
+    if not text:
+        return False
+    try:
+        ipaddress.ip_address(text)
+    except ValueError:
+        return False
+    return True
 
 
 def _name_from_fragment(fragment):
@@ -515,6 +546,99 @@ def _parse_ssr(uri):
     return node
 
 
+def _masque_node(name, server, port):
+    if not server or not port:
+        return None
+    return {'type': 'masque', 'name': name, 'server': server, 'port': port}
+
+
+def _masque_dns(value):
+    if isinstance(value, str):
+        items = value.split(',')
+    elif isinstance(value, (list, tuple)):
+        items = value
+    else:
+        return []
+    return [str(item).strip() for item in items if str(item).strip()]
+
+
+def _parse_masque(uri):
+    """Shadowrocket / ClashMi `masque://host:port?publicKey=&privateKey=...#name` link."""
+    parts = urlsplit(uri)
+    node = _masque_node(_name_from_fragment(parts.fragment),
+                        (parts.hostname or '').strip('[]'), _as_int(parts.port))
+    if not node:
+        return None
+
+    query = _query_dict(parts)
+    node['private_key'] = _first(query, 'privateKey', 'private-key', 'private_key')
+    node['public_key'] = _first(query, 'publicKey', 'public-key', 'public_key')
+    if not node['private_key'] or not node['public_key']:
+        return None
+    node['ip'] = _first(query, 'ip')
+    node['ipv6'] = _first(query, 'ipv6')
+    node['sni'] = _first(query, 'sni')
+    node['uri'] = _first(query, 'uri')
+    node['mtu'] = _as_int(_first(query, 'mtu'), 0)
+    node['udp'] = _truthy(_first(query, 'udp') or '1')
+    node['dns'] = _masque_dns(_first(query, 'dns'))
+    node['remote_dns_resolve'] = bool(node['dns']) and _truthy(_first(query, 'remote-dns-resolve') or '1')
+    node['congestion_controller'] = _first(query, 'cc', 'congestion-controller')
+    node['network'] = _first(query, 'network').lower()
+    return node
+
+
+def parse_masque_proxy(proxy):
+    """mihomo `type: masque` proxy mapping (from Files/masque/proxies.yaml) -> unified node."""
+    if not isinstance(proxy, dict):
+        return None
+    server = str(proxy.get('server') or '').strip().strip('[]')
+    node = _masque_node(str(proxy.get('name') or '').strip(), server,
+                        _as_int(proxy.get('port')))
+    if not node:
+        return None
+    node['private_key'] = str(proxy.get('private-key') or '').strip()
+    node['public_key'] = str(proxy.get('public-key') or '').strip()
+    if not node['private_key'] or not node['public_key']:
+        return None
+    node['ip'] = str(proxy.get('ip') or '').strip()
+    node['ipv6'] = str(proxy.get('ipv6') or '').strip()
+    node['sni'] = str(proxy.get('sni') or '').strip()
+    node['uri'] = str(proxy.get('uri') or '').strip()
+    node['mtu'] = _as_int(proxy.get('mtu'), 0)
+    node['udp'] = _truthy(proxy.get('udp', True))
+    node['dns'] = _masque_dns(proxy.get('dns'))
+    node['remote_dns_resolve'] = bool(node['dns']) and _truthy(proxy.get('remote-dns-resolve'))
+    node['congestion_controller'] = str(proxy.get('congestion-controller') or '').strip()
+    node['network'] = str(proxy.get('network') or '').strip().lower()
+    return node
+
+
+def masque_node_to_uri(node):
+    """Unified masque node -> Shadowrocket-compatible `masque://` share link."""
+    host = str(node['server'])
+    if ':' in host and not host.startswith('['):
+        host = f'[{host}]'
+    params = [
+        ('publicKey', node.get('public_key', '')),
+        ('privateKey', node.get('private_key', '')),
+    ]
+    if node.get('ip'):
+        params.append(('ip', node['ip']))
+    if node.get('ipv6'):
+        params.append(('ipv6', node['ipv6']))
+    if node.get('dns'):
+        params.append(('dns', ','.join(node['dns'])))
+    params.append(('udp', '1' if node.get('udp', True) else '0'))
+    if node.get('mtu'):
+        params.append(('mtu', str(node['mtu'])))
+    if node.get('sni'):
+        params.append(('sni', node['sni']))
+    query = '&'.join(f'{key}={quote(str(value), safe="")}' for key, value in params if value != '')
+    name = quote(str(node.get('name') or ''), safe='')
+    return f'masque://{host}:{node["port"]}?{query}#{name}'
+
+
 _PARSERS = {
     'vmess': _parse_vmess,
     'vless': _parse_vless,
@@ -524,6 +648,7 @@ _PARSERS = {
     'hysteria2': _parse_hysteria2,
     'tuic': _parse_tuic,
     'tuic5': _parse_tuic,
+    'masque': _parse_masque,
 }
 
 
@@ -757,6 +882,28 @@ def clash_proxy(node):
         if node.get('insecure'):
             proxy['skip-cert-verify'] = True
 
+    elif node_type == 'masque':
+        proxy['private-key'] = node['private_key']
+        proxy['public-key'] = node['public_key']
+        if node.get('ip'):
+            proxy['ip'] = node['ip']
+        if node.get('ipv6'):
+            proxy['ipv6'] = node['ipv6']
+        if node.get('uri'):
+            proxy['uri'] = node['uri']
+        if node.get('sni'):
+            proxy['sni'] = node['sni']
+        if node.get('mtu'):
+            proxy['mtu'] = node['mtu']
+        proxy['udp'] = bool(node.get('udp', True))
+        if node.get('network'):
+            proxy['network'] = node['network']
+        if node.get('congestion_controller'):
+            proxy['congestion-controller'] = node['congestion_controller']
+        if node.get('remote_dns_resolve') and node.get('dns'):
+            proxy['remote-dns-resolve'] = True
+            proxy['dns'] = list(node['dns'])
+
     return proxy
 
 
@@ -875,6 +1022,49 @@ def sanitize_clash_proxy(proxy, node):
             proxy.pop('congestion-controller', None)
         if proxy.get('udp-relay-mode') not in TUIC_UDP_RELAY:
             proxy.pop('udp-relay-mode', None)
+
+    if node_type == 'masque':
+        # mihomo parses both keys while loading the config; one bad key rejects the whole file.
+        if not masque_key_ok(proxy.get('private-key')) or not masque_key_ok(proxy.get('public-key')):
+            return None, 'masque-key'
+        # mihomo errors with "missing local address" when neither ip nor ipv6 is usable.
+        if not _ip_ok(proxy.get('ip')) and not _ip_ok(proxy.get('ipv6')):
+            return None, 'masque-ip'
+        for field in ('ip', 'ipv6'):
+            value = proxy.get(field)
+            if value and not _ip_ok(value):
+                proxy.pop(field, None)
+        mtu = proxy.get('mtu')
+        if mtu is not None:
+            try:
+                mtu = int(mtu)
+            except (TypeError, ValueError):
+                proxy.pop('mtu', None)
+            else:
+                if 576 <= mtu <= 65535:
+                    proxy['mtu'] = mtu
+                else:
+                    proxy.pop('mtu', None)
+        network = str(proxy.get('network') or '').lower()
+        if network:
+            if network in MASQUE_NETWORKS:
+                proxy['network'] = network
+            else:
+                proxy.pop('network', None)
+        controller = str(proxy.get('congestion-controller') or '').lower()
+        if controller:
+            if controller in TUIC_CONGESTION:
+                proxy['congestion-controller'] = controller
+            else:
+                proxy.pop('congestion-controller', None)
+        dns = proxy.get('dns')
+        clean_dns = [str(item).strip() for item in dns if _ip_ok(item)] if isinstance(dns, list) else []
+        if proxy.get('remote-dns-resolve') and clean_dns:
+            proxy['remote-dns-resolve'] = True
+            proxy['dns'] = clean_dns
+        else:
+            proxy.pop('remote-dns-resolve', None)
+            proxy.pop('dns', None)
 
     alpn = proxy.get('alpn')
     if alpn:

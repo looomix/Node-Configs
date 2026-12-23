@@ -47,6 +47,11 @@ ENABLED = os.environ.get('HEALTH_CHECK', '1').lower() not in ('0', 'false', 'no'
 _ALIVE, _REFUSED, _UNKNOWN = 'alive', 'refused', 'unknown'
 
 
+def _skip_probe(node):
+    """MASQUE tunnels over QUIC/UDP; a TCP handshake says nothing about it, so never probe or drop it here."""
+    return str(node.get('type') or '').lower() == 'masque'
+
+
 def endpoint_key(node):
     """The physical endpoint of a node. Multiple credentials on the same server:port share one probe result."""
     return (str(node.get('type') or ''), str(node.get('server') or ''),
@@ -215,12 +220,21 @@ async def check(nodes):
         return [], {'checked': 0, 'alive': 0, 'unreachable': 0,
                     'unknown': 0, 'alive_ratio': 0, 'dropped': 0}, {}
 
+    skipped = [node for node in nodes if _skip_probe(node)]
+    probeable = [node for node in nodes if not _skip_probe(node)]
+    if not probeable:
+        return list(nodes), {'checked': 0, 'alive': 0, 'unreachable': 0,
+                             'unknown': 0, 'alive_ratio': 0, 'dropped': 0,
+                             'probe_skipped': len(skipped)}, {}
+
     logging.info(f"Health probe: {len(nodes)} nodes, timeout {DEFAULT_TIMEOUT:g}s, "
                  f"concurrency {DEFAULT_CONCURRENCY}")
-    results, latency = await probe_nodes(nodes)
-    kept, summary = filter_unreachable(nodes, results)
+    results, latency = await probe_nodes(probeable)
+    kept, summary = filter_unreachable(probeable, results)
+    if skipped:
+        summary['probe_skipped'] = len(skipped)
     logging.info(
         f"Health probe results: alive {summary['alive']}, refused {summary['unreachable']}, "
         f"no response {summary['unknown']}, alive ratio {summary['alive_ratio']:.1%}, "
         f"dropped {summary['dropped']}")
-    return kept, summary, latency
+    return kept + skipped, summary, latency

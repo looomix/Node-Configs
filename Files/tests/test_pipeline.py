@@ -1,5 +1,6 @@
 """Unit tests for scraping/cleaning: splitting glued links, naming, and health filtering."""
 
+import asyncio
 import base64
 
 import health
@@ -268,3 +269,71 @@ def test_clash_document_without_nodes_stays_loadable():
     document = scrip.clash_document([], {})
     assert document['proxies'] == []
     assert [group['name'] for group in document['proxy-groups']] == ['🚀 Proxy', '🐟 Fallback']
+
+
+# --------------------------------------------------------------------------
+# WARP MASQUE static pool
+# --------------------------------------------------------------------------
+
+MASQUE_PRIV = base64.b64encode(b'\x30\x82' + b'\x01' * 78).decode()
+MASQUE_PUB = base64.b64encode(b'\x30\x59' + b'\x02' * 60).decode()
+
+
+def masque_proxy(name='WARP-1', **overrides):
+    proxy = {'name': name, 'type': 'masque', 'server': '162.159.198.1', 'port': 443,
+             'private-key': MASQUE_PRIV, 'public-key': MASQUE_PUB, 'ip': '172.16.0.2',
+             'mtu': 1280, 'udp': True, 'remote-dns-resolve': True, 'dns': ['1.1.1.1']}
+    proxy.update(overrides)
+    return proxy
+
+
+def test_load_masque_nodes_reads_pool_and_dedupes(tmp_path):
+    import yaml
+    path = tmp_path / 'proxies.yaml'
+    path.write_text(yaml.safe_dump({'proxies': [
+        masque_proxy('a'),
+        masque_proxy('a-dup'),                                     # same endpoint + credential -> collapse
+        masque_proxy('b', sni='zt-masque.cloudflareclient.com'),   # different SNI -> kept
+        masque_proxy('c', **{'private-key': 'bad-key'}),           # bad key -> dropped
+        {'name': 'v', 'type': 'vless', 'server': '1.2.3.4', 'port': 443},  # non-masque -> ignored
+    ]}), encoding='utf-8')
+    nodes = scrip.load_masque_nodes(str(path))
+    assert [n['name'] for n in nodes] == ['a', 'b']
+    assert all(n['type'] == 'masque' for n in nodes)
+
+
+def test_load_masque_nodes_missing_file_returns_empty(tmp_path):
+    assert scrip.load_masque_nodes(str(tmp_path / 'nope.yaml')) == []
+
+
+def test_masque_nodes_are_not_tcp_probed(monkeypatch):
+    """MASQUE is QUIC/UDP only; a TCP probe would drop working nodes, so health.check leaves them unprobed."""
+    async def explode(nodes):
+        raise AssertionError('masque nodes must not reach the TCP probe')
+
+    monkeypatch.setattr(health, 'ENABLED', True)
+    monkeypatch.setattr(health, 'probe_nodes', explode)
+    nodes = [{'type': 'masque', 'server': '162.159.198.1', 'port': 443}]
+    kept, summary, latency = asyncio.run(health.check(nodes))
+    assert kept == nodes
+    assert summary['checked'] == 0
+    assert summary['probe_skipped'] == 1
+
+
+def test_masque_nodes_survive_while_stable_nodes_are_probed(monkeypatch):
+    probed = []
+
+    async def fake_probe(nodes):
+        probed.extend(node['server'] for node in nodes)
+        results = {i: 'alive' for i in range(len(nodes))}
+        return results, {i: 10 for i in range(len(nodes))}
+
+    monkeypatch.setattr(health, 'ENABLED', True)
+    monkeypatch.setattr(health, 'probe_nodes', fake_probe)
+    stable = [{'type': 'vless', 'server': '1.2.3.4', 'port': 443}]
+    masque = [{'type': 'masque', 'server': '162.159.198.1', 'port': 443}]
+    kept, summary, latency = asyncio.run(health.check(stable + masque))
+    assert probed == ['1.2.3.4']
+    assert {node['type'] for node in kept} == {'vless', 'masque'}
+    assert summary['checked'] == 1
+    assert summary['probe_skipped'] == 1

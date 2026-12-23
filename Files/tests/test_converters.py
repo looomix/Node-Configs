@@ -347,3 +347,97 @@ def test_hysteria2_keeps_alpn_for_quic():
     node = cv.parse_uri('hysteria2://pass@1.2.3.4:443?sni=a.com&alpn=h3#h')
     proxy = make_clash(node)
     assert proxy['alpn'] == ['h3']
+
+
+# --------------------------------------------------------------------------
+# WARP MASQUE
+# --------------------------------------------------------------------------
+
+# base64 of DER-looking blobs: mihomo parses keys at load time, so only SEQUENCE-prefixed bytes pass
+MASQUE_PRIV = base64.b64encode(b'\x30\x82' + b'\x01' * 78).decode()
+MASQUE_PUB = base64.b64encode(b'\x30\x59' + b'\x02' * 60).decode()
+
+
+def make_masque_link(fragment='WARP-198.1-443', host='162.159.198.1', port=443, **overrides):
+    params = {'publicKey': MASQUE_PUB, 'privateKey': MASQUE_PRIV, 'ip': '172.16.0.2',
+              'dns': '1.1.1.1,2606:4700:4700::1111', 'udp': '1', 'mtu': '1280'}
+    params.update(overrides)
+    query = '&'.join(f'{k}={v}' for k, v in params.items() if v is not None)
+    return f'masque://{host}:{port}?{query}#{fragment}'
+
+
+def test_masque_link_parses_and_maps_to_clash():
+    node = cv.parse_uri(make_masque_link())
+    assert node['type'] == 'masque'
+    assert node['server'] == '162.159.198.1' and node['port'] == 443
+    assert node['private_key'] == MASQUE_PRIV and node['public_key'] == MASQUE_PUB
+    assert node['dns'] == ['1.1.1.1', '2606:4700:4700::1111']
+
+    proxy = make_clash(node)
+    assert proxy['type'] == 'masque'
+    assert proxy['private-key'] == MASQUE_PRIV
+    assert proxy['public-key'] == MASQUE_PUB
+    assert proxy['ip'] == '172.16.0.2'
+    assert proxy['mtu'] == 1280
+    assert proxy['udp'] is True
+    assert proxy['remote-dns-resolve'] is True
+    assert proxy['dns'] == ['1.1.1.1', '2606:4700:4700::1111']
+
+
+def test_masque_link_round_trip_keeps_every_field():
+    node = cv.parse_uri(make_masque_link(sni='zt-masque.cloudflareclient.com', udp='0'))
+    rebuilt = cv.parse_uri(cv.masque_node_to_uri(node))
+    assert rebuilt == node
+
+
+def test_masque_ipv6_server_round_trip():
+    node = cv.parse_uri(make_masque_link(host='[2606:4700:103::2]'))
+    assert node['server'] == '2606:4700:103::2'
+    uri = cv.masque_node_to_uri(node)
+    assert 'masque://[2606:4700:103::2]:443?' in uri
+    assert cv.parse_uri(uri)['server'] == '2606:4700:103::2'
+
+
+def test_parse_masque_proxy_matches_link_parser():
+    mapping = {
+        'name': 'WARP-198.1-443', 'type': 'masque', 'server': '162.159.198.1', 'port': 443,
+        'private-key': MASQUE_PRIV, 'public-key': MASQUE_PUB, 'ip': '172.16.0.2',
+        'mtu': 1280, 'udp': True, 'remote-dns-resolve': True,
+        'dns': ['1.1.1.1', '2606:4700:4700::1111'],
+    }
+    node = cv.parse_masque_proxy(mapping)
+    assert make_clash(node)['private-key'] == MASQUE_PRIV
+    assert cv.parse_uri(cv.masque_node_to_uri(node))['server'] == '162.159.198.1'
+
+
+def test_masque_bad_key_is_dropped():
+    """mihomo base64-decodes mk keys while loading; one bad key fails the whole config."""
+    for field in ('privateKey', 'publicKey'):
+        node = cv.parse_uri(make_masque_link(**{field: 'not-a-key'}))
+        assert node is not None
+        proxy, reason = cv.sanitize_clash_proxy(cv.clash_proxy(node), node)
+        assert proxy is None and reason == 'masque-key'
+
+
+def test_masque_needs_local_address():
+    node = cv.parse_uri(make_masque_link(ip=None))
+    proxy, reason = cv.sanitize_clash_proxy(cv.clash_proxy(node), node)
+    assert proxy is None and reason == 'masque-ip'
+
+    node = cv.parse_uri(make_masque_link(ip='172.16.0.2', ipv6=None))
+    assert make_clash(node)['ip'] == '172.16.0.2'
+
+
+def test_masque_invalid_optional_values_are_pruned():
+    node = cv.parse_uri(make_masque_link(network='kcp', cc='bogus', dns='1.1.1.1,bogus', mtu='10'))
+    proxy = make_clash(node)
+    assert 'network' not in proxy
+    assert 'congestion-controller' not in proxy
+    assert 'mtu' not in proxy
+    assert proxy['dns'] == ['1.1.1.1']
+
+
+def test_masque_link_without_keys_is_rejected_at_parse():
+    assert cv.parse_uri('masque://1.2.3.4:443?ip=172.16.0.2#n') is None
+    assert cv.parse_uri('masque://') is None
+    assert cv.parse_uri('masque://1.2.3.4:99999?privateKey=a&publicKey=b#n') is None

@@ -15,6 +15,7 @@ Usage: python Files/check_config.py [repo-root]
 
 import base64
 import glob
+import ipaddress
 import json
 import os
 import re
@@ -27,9 +28,10 @@ sys.path.insert(0, SCRIPT_DIR)
 
 from converters import (  # noqa: E402  (imported after sys.path adjustment)
     CLASH_FINGERPRINTS, CLASH_FLOWS, CLASH_NETWORKS, CLASH_SS_CIPHERS,
-    HY2_OBFS_TYPES, SCHEME_TO_CATEGORY, SHORT_ID_RE, SSR_OBFS, SSR_PROTOCOLS,
-    SUPPORTED_TYPES, TUIC_CONGESTION, TUIC_UDP_RELAY, UUID_DASHED,
-    V2RAY_SECURITY, XHTTP_MODES, base64_byte_len, parse_uri, ss_key_len_ok,
+    HY2_OBFS_TYPES, MASQUE_NETWORKS, SCHEME_TO_CATEGORY, SHORT_ID_RE, SSR_OBFS,
+    SSR_PROTOCOLS, SUPPORTED_TYPES, TUIC_CONGESTION, TUIC_UDP_RELAY,
+    UUID_DASHED, V2RAY_SECURITY, XHTTP_MODES, base64_byte_len, masque_key_ok,
+    parse_uri, ss_key_len_ok,
 )
 from yaml_utils import RISKY_SCALAR  # noqa: E402
 
@@ -46,7 +48,7 @@ STRING_FIELDS = {
     'method', 'network', 'flow', 'client-fingerprint', 'obfs',
     'obfs-password', 'plugin', 'public-key', 'short-id', 'public_key',
     'short_id', 'fingerprint', 'path', 'host', 'service-name', 'security',
-    'mode',
+    'mode', 'private-key', 'uri',
 }
 
 # File name under protocols/ -> schemes allowed in that file.
@@ -124,7 +126,11 @@ def validate_clash_proxy(proxy, where, seen_names):
             fail(f'{where}: password is empty')
 
     network = proxy.get('network')
-    if network is not None and network not in CLASH_NETWORKS:
+    if ptype == 'masque':
+        # masque's `network` is a transport choice (h3 / h2 / h3-l4proxy), not a V2Ray transport.
+        if network is not None and network not in MASQUE_NETWORKS:
+            fail(f'{where}: invalid masque network {network!r}')
+    elif network is not None and network not in CLASH_NETWORKS:
         fail(f'{where}: invalid network {network!r}')
     if network == 'xhttp':
         opts = proxy.get('xhttp-opts') or {}
@@ -175,6 +181,38 @@ def validate_clash_proxy(proxy, where, seen_names):
         cipher = str(proxy.get('cipher') or 'auto')
         if cipher not in V2RAY_SECURITY:
             fail(f'{where}: invalid vmess cipher {cipher!r}')
+    if ptype == 'masque':
+        if not masque_key_ok(proxy.get('private-key')):
+            fail(f'{where}: invalid masque private-key')
+        if not masque_key_ok(proxy.get('public-key')):
+            fail(f'{where}: invalid masque public-key')
+        local = [proxy.get(field) for field in ('ip', 'ipv6') if proxy.get(field)]
+        if not local:
+            fail(f'{where}: masque needs ip or ipv6 (local address)')
+        for field in ('ip', 'ipv6'):
+            value = proxy.get(field)
+            if value is None:
+                continue
+            try:
+                ipaddress.ip_address(str(value).split('/')[0])
+            except ValueError:
+                fail(f'{where}: invalid {field} {value!r}')
+        mtu = proxy.get('mtu')
+        if mtu is not None and (not isinstance(mtu, int) or not 576 <= mtu <= 65535):
+            fail(f'{where}: invalid masque mtu {mtu!r}')
+        controller = proxy.get('congestion-controller')
+        if controller is not None and controller not in TUIC_CONGESTION:
+            fail(f'{where}: invalid masque congestion-controller {controller!r}')
+        dns = proxy.get('dns')
+        if dns is not None:
+            if not isinstance(dns, list):
+                fail(f'{where}: masque dns must be a list')
+            else:
+                for item in dns:
+                    try:
+                        ipaddress.ip_address(str(item).split('/')[0])
+                    except ValueError:
+                        fail(f'{where}: invalid masque dns entry {item!r}')
 
 
 def load_clash(path, label):
@@ -310,10 +348,76 @@ def check_index(clash_count):
         fail(f"index.json: clash={index.get('clash')} does not match config.yaml ({clash_count})")
 
 
+# --------------------------------------------------------------------------
+# WARP MASQUE standalone folder (own subscription, not part of configs/)
+# --------------------------------------------------------------------------
+
+def check_warp_masque():
+    """Validate the separate warp-masque/ folder; return its node count (0 if absent)."""
+    masque_dir = os.path.join(ROOT, 'warp-masque')
+    config_path = os.path.join(masque_dir, 'config.yaml')
+    if not os.path.exists(config_path):
+        return 0
+
+    count, _ = check_clash_file(config_path, 'warp-masque/config.yaml',
+                               require_groups=True)
+    config = load_clash(config_path, 'warp-masque/config.yaml') or {}
+    for proxy in config.get('proxies') or []:
+        if isinstance(proxy, dict) and proxy.get('type') != 'masque':
+            fail(f'warp-masque/config.yaml: non-masque node {proxy.get("name")!r} '
+                 f'type={proxy.get("type")!r}')
+
+    provider = os.path.join(masque_dir, 'proxies.yaml')
+    if os.path.exists(provider):
+        provider_count, _ = check_clash_file(provider, 'warp-masque/proxies.yaml')
+        if provider_count != count:
+            fail('warp-masque/proxies.yaml and config.yaml have different node counts')
+
+    split_paths = sorted(glob.glob(os.path.join(masque_dir, 'split', '*.yaml')))
+    split_count = 0
+    for path in split_paths:
+        sub_count, _ = check_clash_file(
+            path, f'warp-masque/split/{os.path.basename(path)}')
+        split_count += sub_count
+    if split_paths and split_count != count:
+        fail(f'warp-masque/split/: covers {split_count} nodes, expected {count}')
+
+    links_path = os.path.join(masque_dir, 'Masque.txt')
+    if not os.path.exists(links_path):
+        fail('missing warp-masque/Masque.txt')
+    else:
+        with open(links_path, 'r', encoding='utf-8') as f:
+            links = {line.strip() for line in f if line.strip()}
+        for link in sorted(links):
+            if not link.startswith('masque://') or parse_uri(link) is None:
+                fail(f'warp-masque/Masque.txt contains an invalid masque link: {link[:60]}')
+        if len(links) != count:
+            fail(f'warp-masque/Masque.txt: {len(links)} links, expected {count}')
+
+    index_path = os.path.join(masque_dir, 'index.json')
+    if not os.path.exists(index_path):
+        fail('missing warp-masque/index.json')
+    else:
+        try:
+            with open(index_path, 'r', encoding='utf-8') as f:
+                index = json.load(f)
+        except (OSError, ValueError) as e:
+            fail(f'failed to parse warp-masque/index.json: {e}')
+        else:
+            if index.get('nodes') != count:
+                fail(f"warp-masque/index.json: nodes={index.get('nodes')} "
+                     f'does not match config.yaml ({count})')
+            if index.get('splits') != len(split_paths):
+                fail(f"warp-masque/index.json: splits={index.get('splits')} "
+                     f'does not match split/ ({len(split_paths)})')
+    return count
+
+
 def main():
     clash_count = check_clash()
     check_protocol_files()
     check_index(clash_count)
+    masque_count = check_warp_masque()
 
     if errors:
         print(f'Config validation failed with {len(errors)} error(s):')
@@ -323,7 +427,10 @@ def main():
             print(f'  ... and {len(errors) - 40} more')
         return 1
 
-    print(f'Config validation passed: {clash_count} Clash nodes')
+    summary = f'Config validation passed: {clash_count} Clash nodes'
+    if masque_count:
+        summary += f', {masque_count} WARP MASQUE nodes (warp-masque/)'
+    print(summary)
     return 0
 
 

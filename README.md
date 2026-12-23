@@ -8,7 +8,7 @@
 
 <p align="center">
   Aggregates public proxy nodes and converts them into ready-to-import <b>Clash / mihomo</b> configs<br>
-  Auto-updated every 12 hours · Last updated <b>2026-12-23 13:45</b><br>
+  Auto-updated every 12 hours · Last updated <b>2026-12-23 15:20</b><br>
   <sub>Latest TCP probe: 3859/4167 reachable (<b>93%</b>), 103 refused addresses removed</sub>
 </p>
 
@@ -32,11 +32,22 @@ Nodes only, no rules: use [`proxies.yaml`](https://raw.githubusercontent.com/loo
 
 > If `raw.githubusercontent.com` reports `EOF` / `connection reset`, switch to the mirror address in the table above.
 
+## WARP MASQUE (separate subscription)
+
+250 deduplicated Cloudflare WARP-over-MASQUE nodes (6 WARP accounts) live in their own [`warp-masque/`](https://github.com/looomix/Node-Configs/tree/main/warp-masque) folder: the raw source files (`sources/`), the normalized node pool (`pool.yaml`) and the generated files below are kept completely separate from the main subscription above.
+
+| Purpose | Link | Notes |
+|:---|:---|:---|
+| **Clash / mihomo** (250 nodes) | [`warp-masque/config.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/warp-masque/config.yaml) · [Mirror](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/warp-masque/config.yaml) | Full config: 250 nodes + proxy groups + rules |
+| Nodes only | [`warp-masque/proxies.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/warp-masque/proxies.yaml) · [Mirror](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/warp-masque/proxies.yaml) | Usable as a `proxy-provider` |
+| Raw links | [`warp-masque/Masque.txt`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/warp-masque/Masque.txt) · [Mirror](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/warp-masque/Masque.txt) | `masque://` links for Shadowrocket / ClashMi |
+| Split | [`warp-masque/split/masque-1.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/warp-masque/split/masque-1.yaml) | ≤300 nodes per file |
+
+> Requires **mihomo ≥ 1.19.20** (`type: masque` has been parsed by stable kernels since v1.19.20; older kernels reject the file with `unsupported proxy type: masque`). MASQUE runs over QUIC/UDP and is not part of the TCP probe. The `private-key` inside these files is the WARP account credential — treat it as public.
+
 ## Client settings
 
 - Port `7890`, control panel `127.0.0.1:9090`. Proxy groups: `🚀 Proxy` (manual node selection), `♻️ Auto` (global speed test picks the fastest), and region groups (such as `🇭🇰 HK`, shown only when a region has enough nodes).
-
-> The config contains <b>249</b> `network: xhttp` nodes, which require mihomo ≥ 1.19 (Clash Verge Rev 1.7+ / FlClash 0.8+). Older versions will reject the entire config with `unsupported network`; switch to the light edition instead.
 
 ## Output files
 
@@ -48,10 +59,11 @@ Nodes only, no rules: use [`proxies.yaml`](https://raw.githubusercontent.com/loo
 | `configs/clash/split/` | Split by protocol, ≤300 nodes per file |
 | `configs/protocols/` | Raw share links grouped by protocol |
 | `configs/status.json` · `configs/index.json` | Probe results · node and region statistics |
+| `warp-masque/` | Separate WARP MASQUE pool: `sources/` raw inputs, `pool.yaml`, generated `config.yaml` · `proxies.yaml` · `Masque.txt` · `split/` (own subscription links, mihomo ≥ 1.19.20) |
 
 ## Update mechanism
 
-Fetch `Files/urls.txt` → extract links using `Files/key.json` → parse and deduplicate → TCP probe → generate configs using the mihomo field whitelist.
+Fetch `Files/urls.txt` → extract links using `Files/key.json` → parse and deduplicate → TCP probe → generate configs using the mihomo field whitelist. The separate WARP MASQUE pool is read from `warp-masque/pool.yaml` and written back into `warp-masque/`.
 
 Before every commit, `pytest`, `check_config.py`, and a real mihomo core load check are run; if any step fails, nothing is committed. If the number of working nodes drops by more than 40% from the previous run, the upstream sources are considered faulty and the run fails without writing any files.
 
