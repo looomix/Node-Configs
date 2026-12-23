@@ -4,14 +4,14 @@
 
 <p align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/looomix/Node-Configs/main.yml?style=flat-square&label=update" alt="Update" />
-  <img src="https://img.shields.io/badge/nodes-4061-blue?style=flat-square" alt="Nodes" />
+  <img src="https://img.shields.io/badge/nodes-4342-blue?style=flat-square" alt="Nodes" />
   <img src="https://img.shields.io/github/last-commit/looomix/Node-Configs?style=flat-square" alt="Last Commit" />
 </p>
 
 <p align="center">
   공개 프록시 노드를 집계하여 바로 가져올 수 있는 <b>Clash / mihomo</b> 설정으로 변환합니다<br>
-  12시간마다 자동 업데이트 · 마지막 업데이트 <b>2026-12-23 16:05</b><br>
-  <sub>최신 TCP 프로브: 4167개 중 3859개 연결 가능(<b>93%</b>), 거부된 주소 103개 제거</sub>
+  12시간마다 자동 업데이트 · 마지막 업데이트 <b>2026-12-23 16:06</b><br>
+  <sub>최신 TCP 프로브: 4457개 중 4104개 연결 가능(<b>92%</b>), 거부된 주소 112개 제거</sub>
 </p>
 
 > **사용 전에 [면책 조항](https://github.com/looomix/Node-Configs/blob/main/DISCLAIMER.md)을 읽어 주세요.**
@@ -27,7 +27,7 @@
 |:---|:---|:---|
 | **Clash / mihomo** | [`config.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) · [Mirror](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) | 노드 + 프록시 그룹 + 중국 직결 규칙 |
 | **v2rayN / v2rayNG** | [`AllProtocols.txt`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.txt) · [`base64`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.b64.txt) | 원본 공유 링크 (Karing / Hiddify에서도 동작) |
-| **라이트** (1910) | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | hy2 / tuic / vless-reality 전용 |
+| **라이트** (1949) | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | hy2 / tuic / vless-reality 전용 |
 | **저지연** (200) | [`fast.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml) | 최근 TCP 핸드셰이크 기준 가장 빠른 노드 |
 
 노드만, 규칙 없음: [`proxies.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/proxies.yaml)을 `proxy-provider`로 사용하세요.
@@ -37,6 +37,8 @@
 ## 클라이언트 설정
 
 - 포트 `7890`, 제어판 `127.0.0.1:9090`. 그룹: `🚀 Proxy`(수동 선택), `♻️ Auto`(전체 속도 테스트로 가장 빠른 노드 자동 선택), 지역 그룹(예: `🇭🇰 HK`, 노드가 충분할 때만 표시).
+
+> 설정에는 <b>268</b>개의 `network: xhttp` 노드가 있으며 mihomo ≥ 1.19(Clash Verge Rev 1.7+ / FlClash 0.8+)가 필요합니다. 구버전은 `unsupported network` 오류로 전체 설정을 거부하므로 라이트 버전을 사용하세요.
 
 ## 출력 파일
 

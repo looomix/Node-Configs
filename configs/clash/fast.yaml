@@ -6,7 +6,13 @@ log-level: info
 ipv6: false
 external-controller: 127.0.0.1:9090
 proxies:
-- name: 🇨🇦 CA-Hy2-010
+- name: Hy2-002
+  type: hysteria2
+  server: 146.103.102.187
+  port: 443
+  password: 9acefc01-f649-42f8-a09e-9d62414f140b
+  sni: docs.blog-forme.ru
+- name: 🇨🇦 CA-Hy2-009
   type: hysteria2
   server: 201.24.203.196
   port: 443
@@ -14,149 +20,44 @@ proxies:
   sni: ca-adapt.static-s3.org
   alpn:
   - h3
-- name: 🇺🇸 US-SS-006
+- name: SS-007
   type: ss
-  server: 107.155.57.11
-  port: 8080
-  cipher: rc4-md5
-  password: 14fFPrbezE3HDZzsMOr6
-  udp: true
-- name: 🇺🇸 US-SS-011
-  type: ss
-  server: 108.181.9.202
+  server: 108.129.170.145
   port: 443
-  cipher: chacha20-ietf-poly1305
-  password: G5p6ww4o67HB
+  cipher: 2022-blake3-chacha20-poly1305
+  password: wZz7goSzOWaLvfTMtXcfkCmsXpRJA60yl6Reo8UzKMo=
   udp: true
-- name: 🇺🇸 US-SS-012
+- name: SS-021
   type: ss
-  server: 109.104.152.52
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  server: 13.40.84.144
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
   udp: true
-- name: 🇺🇸 US-SS-013
-  type: ss
-  server: 109.104.152.74
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US-SS-014
-  type: ss
-  server: 109.104.152.86
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US-SS-015
-  type: ss
-  server: 109.104.152.96
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US-SS-016
-  type: ss
-  server: 109.104.152.98
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇨🇦 CA-SS-022
+- name: 🇨🇦 CA-SS-023
   type: ss
   server: 134.195.198.163
   port: 443
   cipher: chacha20-ietf-poly1305
   password: PmCqK98WqhSC
   udp: true
-- name: 🇺🇸 US-SS-023
-  type: ss
-  server: 135.148.42.13
-  port: 8388
-  cipher: aes-256-gcm
-  password: itzvpn@321
-  udp: true
-- name: 🇳🇱 NL-SS-024
-  type: ss
-  server: 136.176.200.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇹🇼 TW-SS-025
-  type: ss
-  server: 136.176.200.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇷🇴 RO-SS-031
-  type: ss
-  server: 139.64.164.103
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇲🇪 ME-SS-032
-  type: ss
-  server: 139.64.164.118
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇹🇷 TR-SS-033
-  type: ss
-  server: 139.64.164.123
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇶🇦 QA-SS-038
-  type: ss
-  server: 139.64.165.174
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇫🇮 FI-SS-039
-  type: ss
-  server: 139.64.165.217
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-042
+- name: SS-043
   type: ss
   server: 139.64.165.6
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇮🇸 IS-SS-055
+- name: 🇧🇷 BR-SS-055
   type: ss
-  server: 142.202.48.118
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  server: 141.98.101.182
+  port: 443
+  cipher: aes-128-gcm
+  password: shadowsocks
   udp: true
-- name: 🇱🇺 LU-SS-056
+- name: 🇦🇲 AM-SS-059
   type: ss
-  server: 142.202.48.119
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇳🇱 NL-SS-057
-  type: ss
-  server: 142.202.48.12
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-060
-  type: ss
-  server: 142.202.48.23
+  server: 142.202.48.120
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -168,23 +69,9 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇲🇦 MA-SS-063
-  type: ss
-  server: 142.202.48.64
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: 🇦🇿 AZ-SS-064
   type: ss
   server: 142.202.49.103
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇹🇲 TM-SS-065
-  type: ss
-  server: 142.202.49.107
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -196,1213 +83,1325 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇵🇰 PK-SS-067
+- name: SS-069
   type: ss
-  server: 142.202.49.109
+  server: 142.202.51.113
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇭🇷 HR-SS-075
+- name: SS-071
   type: ss
-  server: 148.72.132.151
+  server: 142.202.51.52
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-084
+- name: 🇧🇾 BY-SS-075
   type: ss
-  server: 149.22.94.213
+  server: 147.90.31.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇳🇴 NO-SS-105
+- name: 🇧🇦 BA-SS-077
   type: ss
-  server: 15.204.106.165
+  server: 148.72.132.152
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇬🇷 GR-SS-106
+- name: 🇨🇭 CH-SS-088
   type: ss
-  server: 15.204.106.185
+  server: 149.50.214.2
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇷🇸 RS-SS-107
+- name: 🇨🇭 CH-SS-090
   type: ss
-  server: 15.204.109.149
+  server: 149.50.214.5
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇪🇪 EE-SS-108
+- name: SS-105
   type: ss
-  server: 15.204.246.108
-  port: 8881
-  cipher: aes-256-gcm
-  password: kDWvXYZoTBcGkC4
+  server: 15.188.78.162
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
   udp: true
-- name: 🇲🇽 MX-SS-116
+- name: SS-112
   type: ss
-  server: 151.242.20.18
+  server: 15.224.203.46
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+- name: 🇦🇪 AE-SS-113
+  type: ss
+  server: 151.241.19.29
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇲🇽 MX-SS-117
+- name: 🇦🇪 AE-SS-114
   type: ss
-  server: 151.242.20.27
+  server: 151.241.19.36
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇲🇽 MX-SS-118
+- name: SS-121
   type: ss
-  server: 151.242.20.9
+  server: 151.242.31.117
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-142
+- name: SS-130
   type: ss
-  server: 152.233.17.98
+  server: 151.242.31.81
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇱🇹 LT-SS-154
+- name: 🇦🇱 AL-SS-132
   type: ss
-  server: 157.254.251.18
+  server: 151.245.149.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇫🇮 FI-SS-176
+- name: SS-133
   type: ss
-  server: 162.251.60.117
+  server: 151.245.168.8
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-178
+- name: SS-140
+  type: ss
+  server: 152.233.20.225
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-177
   type: ss
   server: 162.251.60.30
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-179
+- name: 🇦🇱 AL-SS-180
   type: ss
-  server: 162.251.60.45
+  server: 162.251.61.162
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇹🇯 TJ-SS-183
+- name: 🇦🇷 AR-SS-183
   type: ss
-  server: 162.251.61.205
+  server: 162.251.61.225
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇹🇭 TH-SS-184
-  type: ss
-  server: 162.251.61.222
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-190
+- name: SS-188
   type: ss
   server: 162.251.62.31
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-191
-  type: ss
-  server: 162.251.62.38
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-200
+- name: SS-198
   type: ss
   server: 167.17.69.214
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-211
+- name: SS-213
   type: ss
-  server: 167.88.62.121
+  server: 167.88.62.69
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-220
+- name: 🇨🇭 CH-SS-228
   type: ss
-  server: 169.150.221.193
+  server: 169.197.141.139
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇷🇸 RS-SS-227
-  type: ss
-  server: 169.197.141.121
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇮🇱 IL-SS-228
-  type: ss
-  server: 169.197.141.126
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇨🇿 CZ-SS-230
-  type: ss
-  server: 169.197.141.130
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇶🇦 QA-SS-232
-  type: ss
-  server: 169.197.141.140
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇧🇾 BY-SS-234
+- name: 🇧🇾 BY-SS-231
   type: ss
   server: 169.197.141.143
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-235
+- name: SS-232
   type: ss
   server: 169.197.141.182
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-237
-  type: ss
-  server: 169.197.141.189
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-239
+- name: SS-235
   type: ss
   server: 169.197.141.210
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇮🇩 ID-SS-240
-  type: ss
-  server: 169.197.141.214
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-241
+- name: SS-237
   type: ss
   server: 169.197.141.238
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇧🇬 BG-SS-242
+- name: 🇧🇬 BG-SS-238
   type: ss
   server: 169.197.141.29
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇲🇰 MK-SS-243
-  type: ss
-  server: 169.197.141.32
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇲🇾 MY-SS-246
-  type: ss
-  server: 169.197.141.57
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇮🇱 IL-SS-247
-  type: ss
-  server: 169.197.141.58
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇨🇳 CN-SS-248
+- name: 🇨🇳 CN-SS-244
   type: ss
   server: 169.197.141.62
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-252
+- name: SS-248
   type: ss
   server: 169.197.141.81
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇭 CH-SS-253
+- name: 🇨🇭 CH-SS-249
   type: ss
   server: 169.197.141.94
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇮🇹 IT-SS-255
+- name: 🇦🇺 AU-SS-262
   type: ss
-  server: 169.197.142.21
+  server: 172.111.36.162
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇲🇪 ME-SS-263
+- name: 🇨🇭 CH-SS-263
   type: ss
-  server: 172.111.36.151
+  server: 172.111.36.163
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇰🇬 KG-SS-264
+- name: 🇧🇦 BA-SS-265
   type: ss
-  server: 172.111.36.156
+  server: 172.111.36.217
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇮🇱 IL-SS-271
+- name: SS-277
   type: ss
-  server: 172.111.36.89
+  server: 172.99.189.227
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇷🇴 RO-SS-295
+- name: SS-278
   type: ss
-  server: 173.232.182.162
+  server: 172.99.189.36
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇪🇪 EE-SS-297
+- name: SS-279
   type: ss
-  server: 173.232.182.36
+  server: 172.99.189.79
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇩🇪 DE-SS-299
+- name: SS-282
   type: ss
-  server: 173.232.182.54
+  server: 172.99.190.19
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇰🇿 KZ-SS-300
+- name: 🇧🇪 BE-SS-293
   type: ss
-  server: 173.232.182.81
+  server: 173.232.182.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇾 CY-SS-302
+- name: 🇨🇾 CY-SS-299
   type: ss
   server: 173.232.182.90
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇦🇲 AM-SS-304
+- name: SS-311
   type: ss
-  server: 173.232.186.36
+  server: 174.140.226.228
+  port: 45341
+  cipher: chacha20-ietf-poly1305
+  password: 8Xv8eT5THS7ciPUVPrrT6TbhQkJPp1VjN2Bm2qnCQFbpwJAA2HrBkWDK9k5oaAYipzDT3EpvXWQB2hzPLhW28Y1Esq1bkY2v
+  udp: true
+- name: SS-315
+  type: ss
+  server: 176.116.34.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇹🇯 TJ-SS-306
-  type: ss
-  server: 173.232.201.27
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇫🇮 FI-SS-308
-  type: ss
-  server: 173.232.201.54
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇮🇪 IE-SS-309
-  type: ss
-  server: 173.232.201.63
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇨🇦 CA-SS-336
+- name: 🇨🇦 CA-SS-333
   type: ss
   server: 178.93.212.117
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-337
+- name: 🇦🇿 AZ-SS-334
   type: ss
   server: 178.93.212.126
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-338
+- name: 🇨🇦 CA-SS-335
   type: ss
   server: 178.93.212.144
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-339
+- name: 🇨🇦 CA-SS-336
   type: ss
   server: 178.93.212.153
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-340
+- name: 🇨🇦 CA-SS-337
   type: ss
   server: 178.93.212.162
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-341
+- name: 🇨🇦 CA-SS-338
   type: ss
   server: 178.93.212.171
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-342
+- name: 🇨🇦 CA-SS-339
   type: ss
   server: 178.93.212.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-343
+- name: SS-340
   type: ss
   server: 178.93.212.180
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-344
+- name: 🇨🇦 CA-SS-341
   type: ss
   server: 178.93.212.189
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-345
+- name: 🇨🇦 CA-SS-342
   type: ss
   server: 178.93.212.198
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-346
-  type: ss
-  server: 178.93.212.207
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇨🇦 CA-SS-347
+- name: 🇨🇦 CA-SS-343
   type: ss
   server: 178.93.212.216
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-348
+- name: SS-344
   type: ss
   server: 178.93.212.234
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-349
+- name: 🇨🇦 CA-SS-345
   type: ss
   server: 178.93.212.27
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-350
+- name: 🇨🇦 CA-SS-346
   type: ss
   server: 178.93.212.36
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-351
+- name: 🇨🇦 CA-SS-347
   type: ss
   server: 178.93.212.45
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-352
+- name: 🇨🇦 CA-SS-348
   type: ss
   server: 178.93.212.63
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-353
+- name: 🇨🇦 CA-SS-349
   type: ss
   server: 178.93.212.72
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-354
+- name: 🇨🇦 CA-SS-350
   type: ss
   server: 178.93.212.81
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-355
+- name: 🇨🇦 CA-SS-351
+  type: ss
+  server: 178.93.212.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇦 CA-SS-352
   type: ss
   server: 178.93.212.99
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇲🇽 MX-SS-356
+- name: SS-362
   type: ss
-  server: 178.93.231.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  server: 18.134.64.125
+  port: 46547
+  cipher: chacha20-ietf-poly1305
+  password: YirA2MtX0yPRLa3WA1i73R
   udp: true
-- name: 🇪🇪 EE-SS-369
-  type: ss
-  server: 185.116.172.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇦🇹 AT-SS-379
+- name: 🇦🇹 AT-SS-378
   type: ss
   server: 185.204.92.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-380
+- name: SS-379
   type: ss
   server: 185.215.132.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇳🇬 NG-SS-400
+- name: SS-384
   type: ss
-  server: 192.154.254.18
+  server: 185.242.5.122
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 CA-SS-401
+- name: 🇧🇪 BE-SS-392
+  type: ss
+  server: 188.191.111.19
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇧🇪 BE-SS-393
+  type: ss
+  server: 188.191.111.29
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇧🇪 BE-SS-394
+  type: ss
+  server: 188.191.111.39
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇧🇪 BE-SS-395
+  type: ss
+  server: 188.191.111.49
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇳 CN-SS-397
+  type: ss
+  server: 188.221.171.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇦 CA-SS-399
   type: ss
   server: 192.99.151.230
   port: 8388
   cipher: aes-256-gcm
   password: itzvpn@321
   udp: true
-- name: SS-405
+- name: SS-402
+  type: ss
+  server: 193.151.161.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-403
   type: ss
   server: 193.151.161.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇱🇹 LT-SS-407
-  type: ss
-  server: 193.151.163.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-417
+- name: SS-413
   type: ss
   server: 198.98.53.130
   port: 443
   cipher: chacha20-ietf-poly1305
   password: eDfN7SODQceIOmIAbtJJtK
   udp: true
-- name: 🇬🇷 GR-SS-443
-  type: ss
-  server: 207.210.125.36
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇧🇾 BY-SS-444
+- name: 🇧🇾 BY-SS-440
   type: ss
   server: 207.210.125.45
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇹🇯 TJ-SS-451
+- name: 🇦🇺 AU-SS-441
   type: ss
-  server: 216.106.176.239
+  server: 207.210.125.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇲🇰 MK-SS-456
+- name: SS-444
   type: ss
-  server: 216.106.178.224
+  server: 212.60.154.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇳🇱 NL-SS-461
+- name: 🇦🇲 AM-SS-452
   type: ss
-  server: 216.106.178.242
+  server: 216.106.178.221
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇭 CH-SS-464
+- name: SS-457
+  type: ss
+  server: 216.106.178.238
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇭 CH-SS-461
   type: ss
   server: 216.106.182.111
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇳🇴 NO-SS-465
-  type: ss
-  server: 216.106.182.139
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇩🇪 DE-SS-466
-  type: ss
-  server: 216.106.182.141
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇦🇿 AZ-SS-467
+- name: 🇦🇿 AZ-SS-464
   type: ss
   server: 216.106.182.239
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇭🇺 HU-SS-468
-  type: ss
-  server: 216.106.182.85
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-470
+- name: SS-467
   type: ss
   server: 216.106.183.189
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇹🇼 TW-SS-472
+- name: 🇦🇺 AU-SS-470
   type: ss
-  server: 216.122.186.18
+  server: 216.122.186.27
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇦🇲 AM-SS-474
+- name: 🇦🇲 AM-SS-471
   type: ss
   server: 216.122.186.36
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇫🇮 FI-SS-476
-  type: ss
-  server: 216.122.186.54
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-478
+- name: SS-475
   type: ss
   server: 216.152.149.171
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇧🇾 BY-SS-482
-  type: ss
-  server: 216.152.155.204
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇧🇪 BE-SS-484
-  type: ss
-  server: 216.152.155.240
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇮🇹 IT-SS-502
-  type: ss
-  server: 23.154.136.13
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇲🇪 ME-SS-503
-  type: ss
-  server: 23.154.136.130
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-504
+- name: SS-501
   type: ss
   server: 23.154.136.231
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-506
+- name: SS-503
   type: ss
   server: 23.154.136.42
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-509
+- name: SS-506
   type: ss
   server: 23.154.136.86
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-510
+- name: SS-507
   type: ss
   server: 23.157.40.78
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇦🇪 AE-SS-511
+- name: SS-509
   type: ss
-  server: 23.157.40.85
+  server: 23.162.152.101
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇸🇪 SE-SS-538
+- name: 🇦🇹 AT-SS-523
   type: ss
-  server: 31.56.102.27
+  server: 23.175.145.172
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇵🇰 PK-SS-558
+- name: SS-524
   type: ss
-  server: 38.107.226.111
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  server: 3.10.143.129
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
   udp: true
-- name: 🇰🇷 KR-SS-559
+- name: SS-526
   type: ss
-  server: 38.107.226.124
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  server: 3.253.65.142
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: crz0PJ0KfkbFFGS1qV4btDrTubgvopCdpqfoKzd0fys=
   udp: true
-- name: 🇧🇦 BA-SS-560
+- name: SS-547
+  type: ss
+  server: 34.244.35.212
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: nWdY6+W55v8qf9A5jA6BuPbTzT7duXzwrH7h+aPDwSo=
+  udp: true
+- name: SS-550
+  type: ss
+  server: 34.250.56.198
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: j7Di48WGyRsTcyKs5VMtRYggFG8IF5Y4uE7IRo+Ko/A=
+  udp: true
+- name: 🇧🇦 BA-SS-559
   type: ss
   server: 38.107.226.133
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇦 UA-SS-562
+- name: SS-562
   type: ss
-  server: 38.107.226.194
+  server: 38.107.226.242
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇪🇸 ES-SS-573
+- name: SS-563
   type: ss
-  server: 38.110.1.151
+  server: 38.107.226.37
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇬🇧 GB-SS-581
+- name: SS-567
   type: ss
-  server: 38.114.121.152
+  server: 38.109.228.128
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇰🇬 KG-SS-582
+- name: SS-568
   type: ss
-  server: 38.114.121.171
+  server: 38.109.228.142
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-588
+- name: SS-571
   type: ss
-  server: 38.121.43.181
+  server: 38.109.228.189
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇵🇹 PT-SS-589
+- name: SS-572
   type: ss
-  server: 38.121.43.208
+  server: 38.109.228.202
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇰🇬 KG-SS-599
+- name: SS-574
   type: ss
-  server: 38.128.66.63
+  server: 38.109.228.223
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-610
+- name: SS-575
   type: ss
-  server: 38.64.138.25
+  server: 38.109.228.65
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇮🇹 IT-SS-615
+- name: SS-576
   type: ss
-  server: 38.68.134.29
+  server: 38.109.228.74
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-620
+- name: SS-581
   type: ss
-  server: 38.83.114.26
+  server: 38.114.120.172
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-621
+- name: SS-596
   type: ss
-  server: 38.83.114.39
+  server: 38.121.43.37
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇧🇪 BE-SS-604
+  type: ss
+  server: 38.128.66.211
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-606
+  type: ss
+  server: 38.128.66.32
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-616
+  type: ss
+  server: 38.64.138.119
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: SS-622
   type: ss
-  server: 38.83.114.98
+  server: 38.64.138.25
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-624
+- name: SS-628
   type: ss
-  server: 38.86.135.125
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇬🇧 GB-SS-628
-  type: ss
-  server: 38.91.100.146
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-631
-  type: ss
-  server: 38.91.100.222
+  server: 38.68.134.64
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: SS-633
   type: ss
-  server: 38.91.100.228
+  server: 38.83.114.39
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-636
+- name: SS-634
   type: ss
-  server: 38.91.100.77
+  server: 38.83.114.97
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-638
+- name: SS-635
   type: ss
-  server: 38.91.101.105
+  server: 38.83.114.98
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-639
+- name: SS-637
   type: ss
-  server: 38.91.101.116
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-640
-  type: ss
-  server: 38.91.101.15
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-641
-  type: ss
-  server: 38.91.101.150
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-642
-  type: ss
-  server: 38.91.101.201
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-643
-  type: ss
-  server: 38.91.101.50
+  server: 38.86.135.125
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: SS-644
   type: ss
-  server: 38.91.101.65
+  server: 38.91.100.222
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-648
+- name: SS-646
   type: ss
-  server: 38.91.107.244
+  server: 38.91.100.228
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇹🇭 TH-SS-651
+- name: SS-649
   type: ss
-  server: 38.99.82.131
+  server: 38.91.100.67
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-650
+  type: ss
+  server: 38.91.100.77
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: SS-652
   type: ss
+  server: 38.91.101.105
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-653
+  type: ss
+  server: 38.91.101.116
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-654
+  type: ss
+  server: 38.91.101.15
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-655
+  type: ss
+  server: 38.91.101.150
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-656
+  type: ss
+  server: 38.91.101.201
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-657
+  type: ss
+  server: 38.91.101.50
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-660
+  type: ss
+  server: 38.91.107.188
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-662
+  type: ss
+  server: 38.91.107.244
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-666
+  type: ss
   server: 38.99.82.154
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇩🇰 DK-SS-656
-  type: ss
-  server: 38.99.82.34
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: TyWIy6paiFUX
-  udp: true
-- name: SS-659
+- name: SS-672
   type: ss
   server: 40.27.216.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇪🇪 EE-SS-663
-  type: ss
-  server: 40.27.216.72
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-679
+- name: SS-692
   type: ss
   server: 45.86.49.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-684
-  type: ss
-  server: 45.89.173.226
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇨🇦 CA-SS-702
+- name: 🇨🇦 CA-SS-712
   type: ss
   server: 51.222.12.127
   port: 445
   cipher: aes-256-gcm
   password: zDNVedRFPQexG9v
   udp: true
-- name: SS-703
+- name: SS-713
   type: ss
   server: 51.222.200.165
   port: 5000
   cipher: aes-256-gcm
   password: Y6R9pAtvxxzmGC
   udp: true
-- name: SS-736
+- name: 🇨🇦 CA-SS-714
   type: ss
-  server: 66.163.114.236
+  server: 51.79.64.198
+  port: 8119
+  cipher: aes-256-gcm
+  password: cdBIDV42DCwnfIN
+  udp: true
+- name: SS-715
+  type: ss
+  server: 52.18.103.203
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: q/VAFNARCZzwgBo0hB1JiR4JfJ/lLK/4mikF9+BR67U=
+  udp: true
+- name: SS-717
+  type: ss
+  server: 52.213.209.57
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: R0yUnX7/0Rf2jnsuPLPYK+/TrNeoxW/2/XtfJ19rzqo=
+  udp: true
+- name: SS-724
+  type: ss
+  server: 54.195.167.96
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: v97Hz5ediHp2BrJcq5Vknn10Xw6w/Lz/q7xQ3+/mCj8=
+  udp: true
+- name: SS-725
+  type: ss
+  server: 54.247.203.32
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: mkLEys8rgf8ePfEAPrgOT9kDudOejLVyACUuGclzpDE=
+  udp: true
+- name: 🇦🇿 AZ-SS-729
+  type: ss
+  server: 57.131.27.21
+  port: 8388
+  cipher: aes-256-gcm
+  password: itzvpn@321
+  udp: true
+- name: SS-732
+  type: ss
+  server: 64.204.147.117
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-740
+- name: SS-733
   type: ss
-  server: 66.163.123.106
+  server: 64.204.147.126
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇬🇪 GE-SS-741
+- name: SS-735
   type: ss
-  server: 66.163.123.120
+  server: 64.204.147.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-738
+  type: ss
+  server: 64.204.147.198
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-739
+  type: ss
+  server: 64.204.147.207
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-741
+  type: ss
+  server: 64.204.147.27
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: SS-743
   type: ss
-  server: 66.163.123.20
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇱🇻 LV-SS-744
-  type: ss
-  server: 66.163.123.48
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇬🇧 GB-SS-746
-  type: ss
-  server: 66.163.125.167
+  server: 64.204.147.45
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: SS-747
   type: ss
-  server: 66.163.125.62
+  server: 64.204.147.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇦🇱 AL-SS-750
+- name: SS-749
   type: ss
-  server: 67.220.67.58
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇵🇱 PL-SS-754
-  type: ss
-  server: 67.220.71.53
+  server: 66.163.114.236
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: SS-758
   type: ss
-  server: 67.220.73.184
+  server: 66.163.125.62
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-766
+- name: SS-777
   type: ss
   server: 67.220.74.86
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-770
+- name: SS-780
   type: ss
   server: 67.220.85.84
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-771
-  type: ss
-  server: 67.220.95.127
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-783
-  type: ss
-  server: 68.67.199.126
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-787
+- name: SS-796
   type: ss
   server: 68.67.199.216
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-788
+- name: SS-797
   type: ss
   server: 68.67.199.234
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-789
+- name: SS-798
   type: ss
   server: 68.67.199.243
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-792
+- name: SS-801
   type: ss
   server: 68.67.199.45
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: SS-795
+- name: SS-804
   type: ss
   server: 68.67.199.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇲🇽 MX-SS-801
-  type: ss
-  server: 76.9.109.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇵🇱 PL-SS-802
-  type: ss
-  server: 76.9.109.27
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇹🇲 TM-SS-804
-  type: ss
-  server: 76.9.109.45
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇱🇻 LV-SS-805
-  type: ss
-  server: 76.9.109.54
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇮🇱 IL-SS-806
-  type: ss
-  server: 76.9.109.63
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇸🇬 SG-SS-807
-  type: ss
-  server: 76.9.109.72
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: SS-809
+- name: SS-818
   type: ss
   server: 76.9.109.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇪🇸 ES-SS-941
+- name: SS-819
   type: ss
-  server: 84.20.18.99
+  server: 78.105.114.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇯🇵 JP-SS-944
+- name: SS-828
   type: ss
-  server: 84.247.155.196
-  port: 80
+  server: 79.127.169.139
+  port: 19999
   cipher: aes-256-gcm
-  password: 3eOFeNssde7PYYMv
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇯🇵 JP-SS-945
+- name: 🇨🇭 CH-SS-829
   type: ss
-  server: 84.247.155.196
-  port: 443
+  server: 79.127.184.101
+  port: 19999
   cipher: aes-256-gcm
-  password: 3eOFeNssde7PYYMv
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇦🇲 AM-SS-978
+- name: 🇨🇭 CH-SS-830
+  type: ss
+  server: 79.127.184.110
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇭 CH-SS-831
+  type: ss
+  server: 79.127.184.112
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇭 CH-SS-833
+  type: ss
+  server: 79.127.184.118
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇭 CH-SS-835
+  type: ss
+  server: 79.127.184.76
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇭 CH-SS-836
+  type: ss
+  server: 79.127.184.78
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇭 CH-SS-837
+  type: ss
+  server: 79.127.184.82
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇭 CH-SS-838
+  type: ss
+  server: 79.127.184.90
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇧🇪 BE-SS-890
+  type: ss
+  server: 82.152.192.194
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇧🇪 BE-SS-891
+  type: ss
+  server: 82.152.192.60
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇧🇪 BE-SS-892
+  type: ss
+  server: 82.152.192.95
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇦🇹 AT-SS-893
+  type: ss
+  server: 82.153.233.27
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-894
+  type: ss
+  server: 82.153.233.36
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇭 CH-SS-896
+  type: ss
+  server: 82.153.233.63
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇭 CH-SS-897
+  type: ss
+  server: 82.153.233.72
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇭 CH-SS-898
+  type: ss
+  server: 82.153.233.81
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇭 CH-SS-899
+  type: ss
+  server: 82.153.233.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-901
+  type: ss
+  server: 82.153.62.117
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-924
+  type: ss
+  server: 82.38.31.195
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+- name: SS-941
+  type: ss
+  server: 82.38.31.46
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+- name: 🇨🇴 CO-SS-956
+  type: ss
+  server: 87.82.61.117
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-963
+  type: ss
+  server: 87.82.61.72
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-964
+  type: ss
+  server: 87.82.61.81
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-966
+  type: ss
+  server: 87.82.61.90
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-968
+  type: ss
+  server: 87.83.1.45
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-971
+  type: ss
+  server: 87.86.208.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇧🇷 BR-SS-973
+  type: ss
+  server: 89.222.112.193
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-978
+  type: ss
+  server: 89.222.112.203
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇦🇲 AM-SS-987
   type: ss
   server: 92.113.194.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: SS-1000
+  type: ss
+  server: 95.155.131.144
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1413,206 +1412,206 @@ proxy-groups:
   proxies:
   - ♻️ Auto
   - DIRECT
-  - 🇨🇦 CA-Hy2-010
-  - 🇺🇸 US-SS-006
-  - 🇺🇸 US-SS-011
-  - 🇺🇸 US-SS-012
-  - 🇺🇸 US-SS-013
-  - 🇺🇸 US-SS-014
-  - 🇺🇸 US-SS-015
-  - 🇺🇸 US-SS-016
-  - 🇨🇦 CA-SS-022
-  - 🇺🇸 US-SS-023
-  - 🇳🇱 NL-SS-024
-  - 🇹🇼 TW-SS-025
-  - 🇷🇴 RO-SS-031
-  - 🇲🇪 ME-SS-032
-  - 🇹🇷 TR-SS-033
-  - 🇶🇦 QA-SS-038
-  - 🇫🇮 FI-SS-039
-  - SS-042
-  - 🇮🇸 IS-SS-055
-  - 🇱🇺 LU-SS-056
-  - 🇳🇱 NL-SS-057
-  - SS-060
+  - Hy2-002
+  - 🇨🇦 CA-Hy2-009
+  - SS-007
+  - SS-021
+  - 🇨🇦 CA-SS-023
+  - SS-043
+  - 🇧🇷 BR-SS-055
+  - 🇦🇲 AM-SS-059
   - SS-062
-  - 🇲🇦 MA-SS-063
   - 🇦🇿 AZ-SS-064
-  - 🇹🇲 TM-SS-065
   - 🇧🇾 BY-SS-066
-  - 🇵🇰 PK-SS-067
-  - 🇭🇷 HR-SS-075
-  - SS-084
-  - 🇳🇴 NO-SS-105
-  - 🇬🇷 GR-SS-106
-  - 🇷🇸 RS-SS-107
-  - 🇪🇪 EE-SS-108
-  - 🇲🇽 MX-SS-116
-  - 🇲🇽 MX-SS-117
-  - 🇲🇽 MX-SS-118
-  - SS-142
-  - 🇱🇹 LT-SS-154
-  - 🇫🇮 FI-SS-176
-  - SS-178
-  - SS-179
-  - 🇹🇯 TJ-SS-183
-  - 🇹🇭 TH-SS-184
-  - SS-190
-  - SS-191
-  - SS-200
-  - SS-211
-  - SS-220
-  - 🇷🇸 RS-SS-227
-  - 🇮🇱 IL-SS-228
-  - 🇨🇿 CZ-SS-230
-  - 🇶🇦 QA-SS-232
-  - 🇧🇾 BY-SS-234
+  - SS-069
+  - SS-071
+  - 🇧🇾 BY-SS-075
+  - 🇧🇦 BA-SS-077
+  - 🇨🇭 CH-SS-088
+  - 🇨🇭 CH-SS-090
+  - SS-105
+  - SS-112
+  - 🇦🇪 AE-SS-113
+  - 🇦🇪 AE-SS-114
+  - SS-121
+  - SS-130
+  - 🇦🇱 AL-SS-132
+  - SS-133
+  - SS-140
+  - SS-177
+  - 🇦🇱 AL-SS-180
+  - 🇦🇷 AR-SS-183
+  - SS-188
+  - SS-198
+  - SS-213
+  - 🇨🇭 CH-SS-228
+  - 🇧🇾 BY-SS-231
+  - SS-232
   - SS-235
   - SS-237
-  - SS-239
-  - 🇮🇩 ID-SS-240
-  - SS-241
-  - 🇧🇬 BG-SS-242
-  - 🇲🇰 MK-SS-243
-  - 🇲🇾 MY-SS-246
-  - 🇮🇱 IL-SS-247
-  - 🇨🇳 CN-SS-248
-  - SS-252
-  - 🇨🇭 CH-SS-253
-  - 🇮🇹 IT-SS-255
-  - 🇲🇪 ME-SS-263
-  - 🇰🇬 KG-SS-264
-  - 🇮🇱 IL-SS-271
-  - 🇷🇴 RO-SS-295
-  - 🇪🇪 EE-SS-297
-  - 🇩🇪 DE-SS-299
-  - 🇰🇿 KZ-SS-300
-  - 🇨🇾 CY-SS-302
-  - 🇦🇲 AM-SS-304
-  - 🇹🇯 TJ-SS-306
-  - 🇫🇮 FI-SS-308
-  - 🇮🇪 IE-SS-309
+  - 🇧🇬 BG-SS-238
+  - 🇨🇳 CN-SS-244
+  - SS-248
+  - 🇨🇭 CH-SS-249
+  - 🇦🇺 AU-SS-262
+  - 🇨🇭 CH-SS-263
+  - 🇧🇦 BA-SS-265
+  - SS-277
+  - SS-278
+  - SS-279
+  - SS-282
+  - 🇧🇪 BE-SS-293
+  - 🇨🇾 CY-SS-299
+  - SS-311
+  - SS-315
+  - 🇨🇦 CA-SS-333
+  - 🇦🇿 AZ-SS-334
+  - 🇨🇦 CA-SS-335
   - 🇨🇦 CA-SS-336
   - 🇨🇦 CA-SS-337
   - 🇨🇦 CA-SS-338
   - 🇨🇦 CA-SS-339
-  - 🇨🇦 CA-SS-340
+  - SS-340
   - 🇨🇦 CA-SS-341
   - 🇨🇦 CA-SS-342
-  - SS-343
-  - 🇨🇦 CA-SS-344
+  - 🇨🇦 CA-SS-343
+  - SS-344
   - 🇨🇦 CA-SS-345
   - 🇨🇦 CA-SS-346
   - 🇨🇦 CA-SS-347
-  - SS-348
+  - 🇨🇦 CA-SS-348
   - 🇨🇦 CA-SS-349
   - 🇨🇦 CA-SS-350
   - 🇨🇦 CA-SS-351
   - 🇨🇦 CA-SS-352
-  - 🇨🇦 CA-SS-353
-  - 🇨🇦 CA-SS-354
-  - 🇨🇦 CA-SS-355
-  - 🇲🇽 MX-SS-356
-  - 🇪🇪 EE-SS-369
-  - 🇦🇹 AT-SS-379
-  - SS-380
-  - 🇳🇬 NG-SS-400
-  - 🇨🇦 CA-SS-401
-  - SS-405
-  - 🇱🇹 LT-SS-407
-  - SS-417
-  - 🇬🇷 GR-SS-443
-  - 🇧🇾 BY-SS-444
-  - 🇹🇯 TJ-SS-451
-  - 🇲🇰 MK-SS-456
-  - 🇳🇱 NL-SS-461
-  - 🇨🇭 CH-SS-464
-  - 🇳🇴 NO-SS-465
-  - 🇩🇪 DE-SS-466
-  - 🇦🇿 AZ-SS-467
-  - 🇭🇺 HU-SS-468
-  - SS-470
-  - 🇹🇼 TW-SS-472
-  - 🇦🇲 AM-SS-474
-  - 🇫🇮 FI-SS-476
-  - SS-478
-  - 🇧🇾 BY-SS-482
-  - 🇧🇪 BE-SS-484
-  - 🇮🇹 IT-SS-502
-  - 🇲🇪 ME-SS-503
-  - SS-504
+  - SS-362
+  - 🇦🇹 AT-SS-378
+  - SS-379
+  - SS-384
+  - 🇧🇪 BE-SS-392
+  - 🇧🇪 BE-SS-393
+  - 🇧🇪 BE-SS-394
+  - 🇧🇪 BE-SS-395
+  - 🇨🇳 CN-SS-397
+  - 🇨🇦 CA-SS-399
+  - SS-402
+  - SS-403
+  - SS-413
+  - 🇧🇾 BY-SS-440
+  - 🇦🇺 AU-SS-441
+  - SS-444
+  - 🇦🇲 AM-SS-452
+  - SS-457
+  - 🇨🇭 CH-SS-461
+  - 🇦🇿 AZ-SS-464
+  - SS-467
+  - 🇦🇺 AU-SS-470
+  - 🇦🇲 AM-SS-471
+  - SS-475
+  - SS-501
+  - SS-503
   - SS-506
+  - SS-507
   - SS-509
-  - SS-510
-  - 🇦🇪 AE-SS-511
-  - 🇸🇪 SE-SS-538
-  - 🇵🇰 PK-SS-558
-  - 🇰🇷 KR-SS-559
-  - 🇧🇦 BA-SS-560
-  - 🇺🇦 UA-SS-562
-  - 🇪🇸 ES-SS-573
-  - 🇬🇧 GB-SS-581
-  - 🇰🇬 KG-SS-582
-  - SS-588
-  - 🇵🇹 PT-SS-589
-  - 🇰🇬 KG-SS-599
-  - SS-610
-  - 🇮🇹 IT-SS-615
-  - SS-620
-  - SS-621
+  - 🇦🇹 AT-SS-523
+  - SS-524
+  - SS-526
+  - SS-547
+  - SS-550
+  - 🇧🇦 BA-SS-559
+  - SS-562
+  - SS-563
+  - SS-567
+  - SS-568
+  - SS-571
+  - SS-572
+  - SS-574
+  - SS-575
+  - SS-576
+  - SS-581
+  - SS-596
+  - 🇧🇪 BE-SS-604
+  - SS-606
+  - SS-616
   - SS-622
-  - SS-624
-  - 🇬🇧 GB-SS-628
-  - SS-631
+  - SS-628
   - SS-633
-  - SS-636
-  - SS-638
-  - SS-639
-  - SS-640
-  - SS-641
-  - SS-642
-  - SS-643
+  - SS-634
+  - SS-635
+  - SS-637
   - SS-644
-  - SS-648
-  - 🇹🇭 TH-SS-651
+  - SS-646
+  - SS-649
+  - SS-650
   - SS-652
-  - 🇩🇰 DK-SS-656
-  - SS-659
-  - 🇪🇪 EE-SS-663
-  - SS-679
-  - SS-684
-  - 🇨🇦 CA-SS-702
-  - SS-703
-  - SS-736
-  - SS-740
-  - 🇬🇪 GE-SS-741
+  - SS-653
+  - SS-654
+  - SS-655
+  - SS-656
+  - SS-657
+  - SS-660
+  - SS-662
+  - SS-666
+  - SS-672
+  - SS-692
+  - 🇨🇦 CA-SS-712
+  - SS-713
+  - 🇨🇦 CA-SS-714
+  - SS-715
+  - SS-717
+  - SS-724
+  - SS-725
+  - 🇦🇿 AZ-SS-729
+  - SS-732
+  - SS-733
+  - SS-735
+  - SS-738
+  - SS-739
+  - SS-741
   - SS-743
-  - 🇱🇻 LV-SS-744
-  - 🇬🇧 GB-SS-746
   - SS-747
-  - 🇦🇱 AL-SS-750
-  - 🇵🇱 PL-SS-754
+  - SS-749
   - SS-758
-  - SS-766
-  - SS-770
-  - SS-771
-  - SS-783
-  - SS-787
-  - SS-788
-  - SS-789
-  - SS-792
-  - SS-795
-  - 🇲🇽 MX-SS-801
-  - 🇵🇱 PL-SS-802
-  - 🇹🇲 TM-SS-804
-  - 🇱🇻 LV-SS-805
-  - 🇮🇱 IL-SS-806
-  - 🇸🇬 SG-SS-807
-  - SS-809
-  - 🇪🇸 ES-SS-941
-  - 🇯🇵 JP-SS-944
-  - 🇯🇵 JP-SS-945
-  - 🇦🇲 AM-SS-978
+  - SS-777
+  - SS-780
+  - SS-796
+  - SS-797
+  - SS-798
+  - SS-801
+  - SS-804
+  - SS-818
+  - SS-819
+  - SS-828
+  - 🇨🇭 CH-SS-829
+  - 🇨🇭 CH-SS-830
+  - 🇨🇭 CH-SS-831
+  - 🇨🇭 CH-SS-833
+  - 🇨🇭 CH-SS-835
+  - 🇨🇭 CH-SS-836
+  - 🇨🇭 CH-SS-837
+  - 🇨🇭 CH-SS-838
+  - 🇧🇪 BE-SS-890
+  - 🇧🇪 BE-SS-891
+  - 🇧🇪 BE-SS-892
+  - 🇦🇹 AT-SS-893
+  - SS-894
+  - 🇨🇭 CH-SS-896
+  - 🇨🇭 CH-SS-897
+  - 🇨🇭 CH-SS-898
+  - 🇨🇭 CH-SS-899
+  - SS-901
+  - SS-924
+  - SS-941
+  - 🇨🇴 CO-SS-956
+  - SS-963
+  - SS-964
+  - SS-966
+  - SS-968
+  - SS-971
+  - 🇧🇷 BR-SS-973
+  - SS-978
+  - 🇦🇲 AM-SS-987
+  - SS-1000
 - name: ♻️ Auto
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -1620,206 +1619,206 @@ proxy-groups:
   tolerance: 50
   lazy: true
   proxies:
-  - 🇨🇦 CA-Hy2-010
-  - 🇺🇸 US-SS-006
-  - 🇺🇸 US-SS-011
-  - 🇺🇸 US-SS-012
-  - 🇺🇸 US-SS-013
-  - 🇺🇸 US-SS-014
-  - 🇺🇸 US-SS-015
-  - 🇺🇸 US-SS-016
-  - 🇨🇦 CA-SS-022
-  - 🇺🇸 US-SS-023
-  - 🇳🇱 NL-SS-024
-  - 🇹🇼 TW-SS-025
-  - 🇷🇴 RO-SS-031
-  - 🇲🇪 ME-SS-032
-  - 🇹🇷 TR-SS-033
-  - 🇶🇦 QA-SS-038
-  - 🇫🇮 FI-SS-039
-  - SS-042
-  - 🇮🇸 IS-SS-055
-  - 🇱🇺 LU-SS-056
-  - 🇳🇱 NL-SS-057
-  - SS-060
+  - Hy2-002
+  - 🇨🇦 CA-Hy2-009
+  - SS-007
+  - SS-021
+  - 🇨🇦 CA-SS-023
+  - SS-043
+  - 🇧🇷 BR-SS-055
+  - 🇦🇲 AM-SS-059
   - SS-062
-  - 🇲🇦 MA-SS-063
   - 🇦🇿 AZ-SS-064
-  - 🇹🇲 TM-SS-065
   - 🇧🇾 BY-SS-066
-  - 🇵🇰 PK-SS-067
-  - 🇭🇷 HR-SS-075
-  - SS-084
-  - 🇳🇴 NO-SS-105
-  - 🇬🇷 GR-SS-106
-  - 🇷🇸 RS-SS-107
-  - 🇪🇪 EE-SS-108
-  - 🇲🇽 MX-SS-116
-  - 🇲🇽 MX-SS-117
-  - 🇲🇽 MX-SS-118
-  - SS-142
-  - 🇱🇹 LT-SS-154
-  - 🇫🇮 FI-SS-176
-  - SS-178
-  - SS-179
-  - 🇹🇯 TJ-SS-183
-  - 🇹🇭 TH-SS-184
-  - SS-190
-  - SS-191
-  - SS-200
-  - SS-211
-  - SS-220
-  - 🇷🇸 RS-SS-227
-  - 🇮🇱 IL-SS-228
-  - 🇨🇿 CZ-SS-230
-  - 🇶🇦 QA-SS-232
-  - 🇧🇾 BY-SS-234
+  - SS-069
+  - SS-071
+  - 🇧🇾 BY-SS-075
+  - 🇧🇦 BA-SS-077
+  - 🇨🇭 CH-SS-088
+  - 🇨🇭 CH-SS-090
+  - SS-105
+  - SS-112
+  - 🇦🇪 AE-SS-113
+  - 🇦🇪 AE-SS-114
+  - SS-121
+  - SS-130
+  - 🇦🇱 AL-SS-132
+  - SS-133
+  - SS-140
+  - SS-177
+  - 🇦🇱 AL-SS-180
+  - 🇦🇷 AR-SS-183
+  - SS-188
+  - SS-198
+  - SS-213
+  - 🇨🇭 CH-SS-228
+  - 🇧🇾 BY-SS-231
+  - SS-232
   - SS-235
   - SS-237
-  - SS-239
-  - 🇮🇩 ID-SS-240
-  - SS-241
-  - 🇧🇬 BG-SS-242
-  - 🇲🇰 MK-SS-243
-  - 🇲🇾 MY-SS-246
-  - 🇮🇱 IL-SS-247
-  - 🇨🇳 CN-SS-248
-  - SS-252
-  - 🇨🇭 CH-SS-253
-  - 🇮🇹 IT-SS-255
-  - 🇲🇪 ME-SS-263
-  - 🇰🇬 KG-SS-264
-  - 🇮🇱 IL-SS-271
-  - 🇷🇴 RO-SS-295
-  - 🇪🇪 EE-SS-297
-  - 🇩🇪 DE-SS-299
-  - 🇰🇿 KZ-SS-300
-  - 🇨🇾 CY-SS-302
-  - 🇦🇲 AM-SS-304
-  - 🇹🇯 TJ-SS-306
-  - 🇫🇮 FI-SS-308
-  - 🇮🇪 IE-SS-309
+  - 🇧🇬 BG-SS-238
+  - 🇨🇳 CN-SS-244
+  - SS-248
+  - 🇨🇭 CH-SS-249
+  - 🇦🇺 AU-SS-262
+  - 🇨🇭 CH-SS-263
+  - 🇧🇦 BA-SS-265
+  - SS-277
+  - SS-278
+  - SS-279
+  - SS-282
+  - 🇧🇪 BE-SS-293
+  - 🇨🇾 CY-SS-299
+  - SS-311
+  - SS-315
+  - 🇨🇦 CA-SS-333
+  - 🇦🇿 AZ-SS-334
+  - 🇨🇦 CA-SS-335
   - 🇨🇦 CA-SS-336
   - 🇨🇦 CA-SS-337
   - 🇨🇦 CA-SS-338
   - 🇨🇦 CA-SS-339
-  - 🇨🇦 CA-SS-340
+  - SS-340
   - 🇨🇦 CA-SS-341
   - 🇨🇦 CA-SS-342
-  - SS-343
-  - 🇨🇦 CA-SS-344
+  - 🇨🇦 CA-SS-343
+  - SS-344
   - 🇨🇦 CA-SS-345
   - 🇨🇦 CA-SS-346
   - 🇨🇦 CA-SS-347
-  - SS-348
+  - 🇨🇦 CA-SS-348
   - 🇨🇦 CA-SS-349
   - 🇨🇦 CA-SS-350
   - 🇨🇦 CA-SS-351
   - 🇨🇦 CA-SS-352
-  - 🇨🇦 CA-SS-353
-  - 🇨🇦 CA-SS-354
-  - 🇨🇦 CA-SS-355
-  - 🇲🇽 MX-SS-356
-  - 🇪🇪 EE-SS-369
-  - 🇦🇹 AT-SS-379
-  - SS-380
-  - 🇳🇬 NG-SS-400
-  - 🇨🇦 CA-SS-401
-  - SS-405
-  - 🇱🇹 LT-SS-407
-  - SS-417
-  - 🇬🇷 GR-SS-443
-  - 🇧🇾 BY-SS-444
-  - 🇹🇯 TJ-SS-451
-  - 🇲🇰 MK-SS-456
-  - 🇳🇱 NL-SS-461
-  - 🇨🇭 CH-SS-464
-  - 🇳🇴 NO-SS-465
-  - 🇩🇪 DE-SS-466
-  - 🇦🇿 AZ-SS-467
-  - 🇭🇺 HU-SS-468
-  - SS-470
-  - 🇹🇼 TW-SS-472
-  - 🇦🇲 AM-SS-474
-  - 🇫🇮 FI-SS-476
-  - SS-478
-  - 🇧🇾 BY-SS-482
-  - 🇧🇪 BE-SS-484
-  - 🇮🇹 IT-SS-502
-  - 🇲🇪 ME-SS-503
-  - SS-504
+  - SS-362
+  - 🇦🇹 AT-SS-378
+  - SS-379
+  - SS-384
+  - 🇧🇪 BE-SS-392
+  - 🇧🇪 BE-SS-393
+  - 🇧🇪 BE-SS-394
+  - 🇧🇪 BE-SS-395
+  - 🇨🇳 CN-SS-397
+  - 🇨🇦 CA-SS-399
+  - SS-402
+  - SS-403
+  - SS-413
+  - 🇧🇾 BY-SS-440
+  - 🇦🇺 AU-SS-441
+  - SS-444
+  - 🇦🇲 AM-SS-452
+  - SS-457
+  - 🇨🇭 CH-SS-461
+  - 🇦🇿 AZ-SS-464
+  - SS-467
+  - 🇦🇺 AU-SS-470
+  - 🇦🇲 AM-SS-471
+  - SS-475
+  - SS-501
+  - SS-503
   - SS-506
+  - SS-507
   - SS-509
-  - SS-510
-  - 🇦🇪 AE-SS-511
-  - 🇸🇪 SE-SS-538
-  - 🇵🇰 PK-SS-558
-  - 🇰🇷 KR-SS-559
-  - 🇧🇦 BA-SS-560
-  - 🇺🇦 UA-SS-562
-  - 🇪🇸 ES-SS-573
-  - 🇬🇧 GB-SS-581
-  - 🇰🇬 KG-SS-582
-  - SS-588
-  - 🇵🇹 PT-SS-589
-  - 🇰🇬 KG-SS-599
-  - SS-610
-  - 🇮🇹 IT-SS-615
-  - SS-620
-  - SS-621
+  - 🇦🇹 AT-SS-523
+  - SS-524
+  - SS-526
+  - SS-547
+  - SS-550
+  - 🇧🇦 BA-SS-559
+  - SS-562
+  - SS-563
+  - SS-567
+  - SS-568
+  - SS-571
+  - SS-572
+  - SS-574
+  - SS-575
+  - SS-576
+  - SS-581
+  - SS-596
+  - 🇧🇪 BE-SS-604
+  - SS-606
+  - SS-616
   - SS-622
-  - SS-624
-  - 🇬🇧 GB-SS-628
-  - SS-631
+  - SS-628
   - SS-633
-  - SS-636
-  - SS-638
-  - SS-639
-  - SS-640
-  - SS-641
-  - SS-642
-  - SS-643
+  - SS-634
+  - SS-635
+  - SS-637
   - SS-644
-  - SS-648
-  - 🇹🇭 TH-SS-651
+  - SS-646
+  - SS-649
+  - SS-650
   - SS-652
-  - 🇩🇰 DK-SS-656
-  - SS-659
-  - 🇪🇪 EE-SS-663
-  - SS-679
-  - SS-684
-  - 🇨🇦 CA-SS-702
-  - SS-703
-  - SS-736
-  - SS-740
-  - 🇬🇪 GE-SS-741
+  - SS-653
+  - SS-654
+  - SS-655
+  - SS-656
+  - SS-657
+  - SS-660
+  - SS-662
+  - SS-666
+  - SS-672
+  - SS-692
+  - 🇨🇦 CA-SS-712
+  - SS-713
+  - 🇨🇦 CA-SS-714
+  - SS-715
+  - SS-717
+  - SS-724
+  - SS-725
+  - 🇦🇿 AZ-SS-729
+  - SS-732
+  - SS-733
+  - SS-735
+  - SS-738
+  - SS-739
+  - SS-741
   - SS-743
-  - 🇱🇻 LV-SS-744
-  - 🇬🇧 GB-SS-746
   - SS-747
-  - 🇦🇱 AL-SS-750
-  - 🇵🇱 PL-SS-754
+  - SS-749
   - SS-758
-  - SS-766
-  - SS-770
-  - SS-771
-  - SS-783
-  - SS-787
-  - SS-788
-  - SS-789
-  - SS-792
-  - SS-795
-  - 🇲🇽 MX-SS-801
-  - 🇵🇱 PL-SS-802
-  - 🇹🇲 TM-SS-804
-  - 🇱🇻 LV-SS-805
-  - 🇮🇱 IL-SS-806
-  - 🇸🇬 SG-SS-807
-  - SS-809
-  - 🇪🇸 ES-SS-941
-  - 🇯🇵 JP-SS-944
-  - 🇯🇵 JP-SS-945
-  - 🇦🇲 AM-SS-978
+  - SS-777
+  - SS-780
+  - SS-796
+  - SS-797
+  - SS-798
+  - SS-801
+  - SS-804
+  - SS-818
+  - SS-819
+  - SS-828
+  - 🇨🇭 CH-SS-829
+  - 🇨🇭 CH-SS-830
+  - 🇨🇭 CH-SS-831
+  - 🇨🇭 CH-SS-833
+  - 🇨🇭 CH-SS-835
+  - 🇨🇭 CH-SS-836
+  - 🇨🇭 CH-SS-837
+  - 🇨🇭 CH-SS-838
+  - 🇧🇪 BE-SS-890
+  - 🇧🇪 BE-SS-891
+  - 🇧🇪 BE-SS-892
+  - 🇦🇹 AT-SS-893
+  - SS-894
+  - 🇨🇭 CH-SS-896
+  - 🇨🇭 CH-SS-897
+  - 🇨🇭 CH-SS-898
+  - 🇨🇭 CH-SS-899
+  - SS-901
+  - SS-924
+  - SS-941
+  - 🇨🇴 CO-SS-956
+  - SS-963
+  - SS-964
+  - SS-966
+  - SS-968
+  - SS-971
+  - 🇧🇷 BR-SS-973
+  - SS-978
+  - 🇦🇲 AM-SS-987
+  - SS-1000
 - name: 🐟 Fallback
   type: select
   proxies:
