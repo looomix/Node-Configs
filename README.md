@@ -2,14 +2,14 @@
 
 <p align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/looomix/Node-Configs/main.yml?style=flat-square&label=update" alt="Update" />
-  <img src="https://img.shields.io/badge/nodes-4291-blue?style=flat-square" alt="Nodes" />
+  <img src="https://img.shields.io/badge/nodes-4293-blue?style=flat-square" alt="Nodes" />
   <img src="https://img.shields.io/github/last-commit/looomix/Node-Configs?style=flat-square" alt="Last Commit" />
 </p>
 
 <p align="center">
   Aggregates public proxy nodes and converts them into ready-to-import <b>Clash / mihomo</b> configs<br>
-  Auto-updated every 12 hours · Last updated <b>2026-12-23 15:25</b><br>
-  <sub>Latest TCP probe: 3873/4395 reachable (<b>88%</b>), 101 refused addresses removed</sub>
+  Auto-updated every 12 hours · Last updated <b>2026-12-23 15:32</b><br>
+  <sub>Latest TCP probe: 4042/4396 reachable (<b>92%</b>), 100 refused addresses removed</sub>
 </p>
 
 > **Please read the [Disclaimer](https://github.com/looomix/Node-Configs/blob/main/DISCLAIMER.md) before use.**
@@ -25,7 +25,7 @@ Paste the link into your client's "Subscription / Remote Config" field.
 |:---|:---|:---|
 | **Clash / mihomo** | [`config.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) · [Mirror](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) | Nodes + proxy groups + direct rules for China |
 | **v2rayN / v2rayNG** | [`AllProtocols.txt`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.txt) · [`base64`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.b64.txt) | Raw share links (also works with Karing / Hiddify) |
-| **Light** (1905 nodes) | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | hy2 / tuic / vless-reality only |
+| **Light** (1903 nodes) | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | hy2 / tuic / vless-reality only |
 | **Low-latency** (200 nodes) | [`fast.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml) | Fastest nodes by the latest TCP handshake |
 
 Nodes only, no rules: use [`proxies.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/proxies.yaml) as a `proxy-provider`.
@@ -49,7 +49,7 @@ Nodes only, no rules: use [`proxies.yaml`](https://raw.githubusercontent.com/loo
 
 - Port `7890`, control panel `127.0.0.1:9090`. Proxy groups: `🚀 Proxy` (manual node selection), `♻️ Auto` (global speed test picks the fastest), and region groups (such as `🇭🇰 HK`, shown only when a region has enough nodes).
 
-> The config contains <b>266</b> `network: xhttp` nodes, which require mihomo ≥ 1.19 (Clash Verge Rev 1.7+ / FlClash 0.8+). Older versions will reject the entire config with `unsupported network`; switch to the light edition instead.
+> The config contains <b>269</b> `network: xhttp` nodes, which require mihomo ≥ 1.19 (Clash Verge Rev 1.7+ / FlClash 0.8+). Older versions will reject the entire config with `unsupported network`; switch to the light edition instead.
 
 ## Output files
 
@@ -65,7 +65,7 @@ Nodes only, no rules: use [`proxies.yaml`](https://raw.githubusercontent.com/loo
 
 ## Update mechanism
 
-Fetch `Files/urls.txt` → extract links using `Files/key.json` → parse and deduplicate → TCP probe → generate configs using the mihomo field whitelist. The separate WARP MASQUE pool is read from `warp-masque/pool.yaml` and written back into `warp-masque/`.
+Fetch `Files/urls.txt` → extract links using `Files/key.json` → parse and deduplicate → TCP probe → generate configs using the mihomo field whitelist. The separate WARP MASQUE folder (`warp-masque/`) is **not** touched by these scheduled runs: it is generated once from `warp-masque/pool.yaml` and only rebuilt on demand (`python Files/scrip.py --sync-masque`, or the `WARP MASQUE sync` workflow when `pool.yaml` changes).
 
 Before every commit, `pytest`, `check_config.py`, and a real mihomo core load check are run; if any step fails, nothing is committed. If the number of working nodes drops by more than 40% from the previous run, the upstream sources are considered faulty and the run fails without writing any files.
 
