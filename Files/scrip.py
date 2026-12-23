@@ -770,31 +770,9 @@ def generate_readme(convert_stats, github_repo_path=GITHUB_REPO_PATH,
     raw = (f"https://raw.githubusercontent.com/{github_repo_path}"
            f"/refs/heads/{github_branch}/configs")
     mirror = f"https://gh-proxy.com/{raw}"
-    raw_masque = (f"https://raw.githubusercontent.com/{github_repo_path}"
-                  f"/refs/heads/{github_branch}/warp-masque")
-    mirror_masque = f"https://gh-proxy.com/{raw_masque}"
     light_count = convert_stats.get('light') or 0
     fast_count = convert_stats.get('fast') or 0
-    masque_count = convert_stats.get('masque') or 0
     xhttp_count = convert_stats.get('xhttp') or 0
-
-    # WARP MASQUE keeps its own folder and its own subscription links; nothing here
-    # is mixed into the main configs/ files.
-    masque_section = ''
-    if masque_count:
-        masque_section = f"""
-## WARP MASQUE (separate subscription)
-
-{masque_count} deduplicated Cloudflare WARP-over-MASQUE nodes (6 WARP accounts) live in their own [`warp-masque/`](https://github.com/{github_repo_path}/tree/{github_branch}/warp-masque) folder: the raw source files (`sources/`), the normalized node pool (`pool.yaml`) and the generated files below are kept completely separate from the main subscription above.
-
-| Purpose | Link | Notes |
-|:---|:---|:---|
-| **Clash / mihomo** ({masque_count} nodes) | [`warp-masque/config.yaml`]({raw_masque}/config.yaml) · [Mirror]({mirror_masque}/config.yaml) | Full config: {masque_count} nodes + proxy groups + rules |
-| Nodes only | [`warp-masque/proxies.yaml`]({raw_masque}/proxies.yaml) · [Mirror]({mirror_masque}/proxies.yaml) | Usable as a `proxy-provider` |
-| Raw links | [`warp-masque/Masque.txt`]({raw_masque}/Masque.txt) · [Mirror]({mirror_masque}/Masque.txt) | `masque://` links for Shadowrocket / ClashMi |
-| Split | [`warp-masque/split/masque-1.yaml`]({raw_masque}/split/masque-1.yaml) | ≤300 nodes per file |
-
-> Requires **mihomo ≥ 1.19.20** (`type: masque` has been parsed by stable kernels since v1.19.20; older kernels reject the file with `unsupported proxy type: masque`). MASQUE runs over QUIC/UDP and is not part of the TCP probe. The `private-key` inside these files is the WARP account credential — treat it as public."""
 
     # When no probe ran (or everything timed out), fast.* is an empty file; leave it
     # out of the subscription table to avoid misleading users.
@@ -843,7 +821,6 @@ Paste the link into your client's "Subscription / Remote Config" field.
 Nodes only, no rules: use [`proxies.yaml`]({raw}/clash/proxies.yaml) as a `proxy-provider`.
 
 > If `raw.githubusercontent.com` reports `EOF` / `connection reset`, switch to the mirror address in the table above.
-{masque_section}
 
 ## Client settings
 
@@ -859,11 +836,12 @@ Nodes only, no rules: use [`proxies.yaml`]({raw}/clash/proxies.yaml) as a `proxy
 | `configs/clash/split/` | Split by protocol, ≤300 nodes per file |
 | `configs/protocols/` | Raw share links grouped by protocol |
 | `configs/status.json` · `configs/index.json` | Probe results · node and region statistics |
-| `warp-masque/` | Separate WARP MASQUE pool: `sources/` raw inputs, `pool.yaml`, generated `config.yaml` · `proxies.yaml` · `Masque.txt` · `split/` (own subscription links, mihomo ≥ 1.19.20) |
 
 ## Update mechanism
 
-Fetch `Files/urls.txt` → extract links using `Files/key.json` → parse and deduplicate → TCP probe → generate configs using the mihomo field whitelist. The separate WARP MASQUE folder (`warp-masque/`) is **not** touched by these scheduled runs: it is generated once from `warp-masque/pool.yaml` and only rebuilt on demand (`python Files/scrip.py --sync-masque`, or the `WARP MASQUE sync` workflow when `pool.yaml` changes).
+Fetch `Files/urls.txt` → extract links using `Files/key.json` → parse and deduplicate → TCP probe → generate configs using the mihomo field whitelist.
+
+> WARP MASQUE (`type: masque`) nodes are distributed separately through a private endpoint and are **not** part of this repository; nothing here is scraped or served from GitHub.
 
 Before every commit, `pytest`, `check_config.py`, and a real mihomo core load check are run; if any step fails, nothing is committed. If the number of working nodes drops by more than 40% from the previous run, the upstream sources are considered faulty and the run fails without writing any files.
 

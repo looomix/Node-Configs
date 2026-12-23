@@ -68,7 +68,6 @@ jobs:
                   f"| Extracted links | {stats.get('extracted', 0)} |",
                   f"| Usable links | {stats.get('links', 0)} |",
                   f"| Clash nodes | {stats.get('clash', 0)} |",
-                  f"| WARP MASQUE nodes | {stats.get('masque', 0)} |",
                   f"| Light / Low-latency | {stats.get('light', 0)} / {stats.get('fast', 0)} |",
                   f"| Split files | {stats.get('splits', 0)} |",
                   f"| Sources | {stats.get('sources_ok', 0)}/{stats.get('sources_total', 0)} |",
@@ -113,40 +112,6 @@ jobs:
             done
           else
             echo "::warning::Failed to download mihomo; skipping real core validation (Python self-check passed)"
-          fi
-
-      - name: Validate WARP MASQUE folder with real kernels
-        run: |
-          set -u
-          [ -s warp-masque/config.yaml ] || { echo "no warp-masque/config.yaml; skipping"; exit 0; }
-
-          # `type: masque` has been in mihomo stable since v1.19.20, so the stable core downloaded
-          # above validates the standalone warp-masque/ files as well; Alpha is only a fallback.
-          if [ -x /tmp/mihomo ]; then
-            for f in warp-masque/config.yaml warp-masque/proxies.yaml warp-masque/split/masque-1.yaml; do
-              [ -s "$f" ] || continue
-              /tmp/mihomo -t -d /tmp/mihomo-home -f "$f" \
-                || { echo "mihomo core rejected $f"; exit 1; }
-              echo "mihomo validation passed: $f"
-            done
-            exit 0
-          fi
-
-          ALPHA_URL=$(curl -fsSL --retry 3 --retry-delay 2 \
-            https://api.github.com/repos/MetaCubeX/mihomo/releases/tags/Prerelease-Alpha \
-            | grep -oE 'https://[^"]*mihomo-linux-amd64-compatible-alpha-[0-9a-f]+\.gz' | head -1)
-
-          if [ -n "$ALPHA_URL" ] && curl -fsSL --retry 3 --retry-delay 2 -o /tmp/mihomo-alpha.gz "$ALPHA_URL"; then
-            gunzip -f /tmp/mihomo-alpha.gz && chmod +x /tmp/mihomo-alpha
-            mkdir -p /tmp/mihomo-alpha-home
-            for f in warp-masque/config.yaml warp-masque/proxies.yaml; do
-              [ -s "$f" ] || continue
-              /tmp/mihomo-alpha -t -d /tmp/mihomo-alpha-home -f "$f" \
-                || { echo "mihomo alpha rejected $f"; exit 1; }
-              echo "mihomo alpha validation passed: $f (kernel: $ALPHA_URL)"
-            done
-          else
-            echo "::warning::Failed to download mihomo alpha; skipping warp-masque/ real core validation (Python self-check passed)"
           fi
 
       - name: Configure Git
