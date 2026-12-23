@@ -28,6 +28,9 @@ import health
 from converters import (SCHEME_TO_CATEGORY, clash_proxy, is_valid_ss,
                         masque_key_ok, masque_node_to_uri, parse_masque_proxy,
                         parse_uri, sanitize_clash_proxy)
+from readme_i18n import LANGS as README_LANGS
+from readme_i18n import TEXTS as README_TEXTS
+from readme_i18n import language_bar
 from yaml_utils import dump_yaml
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -741,130 +744,158 @@ def write_json(path, payload):
 # README
 # --------------------------------------------------------------------------
 
-HEALTH_LINES = {
-    'disabled': "Health probe was not enabled for this run",
-    'probe-unreliable': "Reachability was too low this run; the probe environment was deemed unreliable, so no nodes were dropped based on probe results",
-    'too-many-dead': "Too many addresses refused connections this run; the probe environment was deemed unreliable, so no nodes were dropped based on probe results",
-    'too-few-nodes': "Node sample was too small; no nodes were dropped based on probe results this run",
-}
-
-
-def health_line(health_summary):
+def health_line(health_summary, text):
     reason = health_summary.get('skipped_reason')
-    if reason in HEALTH_LINES:
-        return HEALTH_LINES[reason]
+    skipped = text.get('health_skipped') or {}
+    if reason in skipped:
+        return skipped[reason]
     checked = health_summary.get('checked')
     if not checked:
-        return "Health probe was not enabled for this run"
+        return text['health_off']
     ratio = health_summary.get('alive_ratio') or 0
-    return (f"Latest TCP probe: {health_summary.get('alive', 0)}/{checked} reachable"
-            f" (<b>{ratio:.0%}</b>), {health_summary.get('dropped', 0)} refused addresses removed")
+    return (text['health_ok']
+            .replace('{{alive}}', str(health_summary.get('alive', 0)))
+            .replace('{{checked}}', str(checked))
+            .replace('{{ratio}}', f'{ratio:.0%}')
+            .replace('{{dropped}}', str(health_summary.get('dropped', 0))))
 
 
-def generate_readme(convert_stats, github_repo_path=GITHUB_REPO_PATH,
-                    github_branch=GITHUB_BRANCH):
-    """Generate the README. It documents usage only; implementation details stay in code comments."""
-    tz = pytz.timezone('Asia/Shanghai')
-    now = datetime.now(tz)
+def pages_url(github_repo_path):
+    """GitHub Pages landing page that picks a README language from the browser settings."""
+    owner, _, name = github_repo_path.partition('/')
+    return f'https://{owner}.github.io/{name}/'
 
+
+def render_readme(lang, convert_stats, github_repo_path, github_branch, now_str):
+    """Render one language version of the README from Files/readme_i18n.py."""
+    t = README_TEXTS[lang]
     raw = (f"https://raw.githubusercontent.com/{github_repo_path}"
            f"/refs/heads/{github_branch}/configs")
     mirror = f"https://gh-proxy.com/{raw}"
     light_count = convert_stats.get('light') or 0
     fast_count = convert_stats.get('fast') or 0
     xhttp_count = convert_stats.get('xhttp') or 0
+    clash_count = convert_stats.get('clash', 0)
 
-    # When no probe ran (or everything timed out), fast.* is an empty file; leave it
-    # out of the subscription table to avoid misleading users.
+    values = {
+        'repo': github_repo_path,
+        'branch': github_branch,
+        'raw': raw,
+        'mirror': mirror,
+        'now': now_str,
+        'light_count': str(light_count),
+        'fast_count': str(fast_count),
+        'xhttp_count': str(xhttp_count),
+        'clash_count': str(clash_count),
+    }
+
+    def fill(text):
+        for key, value in values.items():
+            text = text.replace('{{' + key + '}}', value)
+        return text
+
     fast_row = ''
     if fast_count:
-        fast_row = (f"\n| **Low-latency** ({fast_count} nodes) | "
-                    f"[`fast.yaml`]({raw}/clash/fast.yaml) | "
-                    f"Fastest nodes by the latest TCP handshake |")
+        fast_row = (f"\n| **{t['fast_label']}** ({fast_count}) | "
+                    f"[`fast.yaml`]({raw}/clash/fast.yaml) | {t['fast_note']} |")
 
     xhttp_note = ''
     if xhttp_count:
-        xhttp_note = (f"\n\n> The config contains <b>{xhttp_count}</b> `network: xhttp` nodes, "
-                      f"which require mihomo ≥ 1.19 (Clash Verge Rev 1.7+ / FlClash 0.8+). "
-                      f"Older versions will reject the entire config with `unsupported network`; "
-                      f"switch to the light edition instead.")
+        xhttp_note = '\n\n' + fill(t['xhttp_note'])
+
+    bar = language_bar(lang, pages_url(github_repo_path))
+    health = health_line(convert_stats.get('health') or {}, t)
 
     md = f"""# 🧩 Node-Configs
 
+{bar}
+
 <p align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/{github_repo_path}/main.yml?style=flat-square&label=update" alt="Update" />
-  <img src="https://img.shields.io/badge/nodes-{convert_stats.get('clash', 0)}-blue?style=flat-square" alt="Nodes" />
+  <img src="https://img.shields.io/badge/nodes-{clash_count}-blue?style=flat-square" alt="Nodes" />
   <img src="https://img.shields.io/github/last-commit/{github_repo_path}?style=flat-square" alt="Last Commit" />
 </p>
 
 <p align="center">
-  Aggregates public proxy nodes and converts them into ready-to-import <b>Clash / mihomo</b> configs<br>
-  Auto-updated every 12 hours · Last updated <b>{now:%Y-%m-%d %H:%M}</b><br>
-  <sub>{health_line(convert_stats.get('health') or {})}</sub>
+  {t['tagline']}<br>
+  {fill(t['updated'])}<br>
+  <sub>{health}</sub>
 </p>
 
-> **Please read the [Disclaimer](https://github.com/{github_repo_path}/blob/{github_branch}/DISCLAIMER.md) before use.**
-> This project only aggregates data and converts formats. It does not operate any nodes and charges no fees, and it provides **no warranty of any kind**;
-> freely published nodes are operated by unknown third parties, which can log, tamper with, or inject into your traffic.
-> **Do not use these nodes to sign in to online banking, payment systems, government services, corporate intranets, or any other sensitive system.**
+{fill(t['banner'])}
 
-## Subscription
+{t['sub_title']}
 
-Paste the link into your client's "Subscription / Remote Config" field.
+{t['sub_intro']}
 
-| Client | Link | Notes |
+| {t['th_client']} | {t['th_link']} | {t['th_notes']} |
 |:---|:---|:---|
-| **Clash / mihomo** | [`config.yaml`]({raw}/clash/config.yaml) · [Mirror]({mirror}/clash/config.yaml) | Nodes + proxy groups + direct rules for China |
-| **v2rayN / v2rayNG** | [`AllProtocols.txt`]({raw}/protocols/AllProtocols.txt) · [`base64`]({raw}/protocols/AllProtocols.b64.txt) | Raw share links (also works with Karing / Hiddify) |
-| **Light** ({light_count} nodes) | [`light.yaml`]({raw}/clash/light.yaml) | hy2 / tuic / vless-reality only |{fast_row}
+| **Clash / mihomo** | [`config.yaml`]({raw}/clash/config.yaml) · [Mirror]({mirror}/clash/config.yaml) | {t['clash_note']} |
+| **v2rayN / v2rayNG** | [`AllProtocols.txt`]({raw}/protocols/AllProtocols.txt) · [`base64`]({raw}/protocols/AllProtocols.b64.txt) | {t['v2ray_note']} |
+| **{t['light_label']}** ({light_count}) | [`light.yaml`]({raw}/clash/light.yaml) | {t['light_note']} |{fast_row}
 
-Nodes only, no rules: use [`proxies.yaml`]({raw}/clash/proxies.yaml) as a `proxy-provider`.
+{fill(t['proxies_only'])}
 
-> If `raw.githubusercontent.com` reports `EOF` / `connection reset`, switch to the mirror address in the table above.
+{fill(t['mirror_note'])}
 
-## Client settings
+{t['client_title']}
 
-- Port `7890`, control panel `127.0.0.1:9090`. Proxy groups: `🚀 Proxy` (manual node selection), `♻️ Auto` (global speed test picks the fastest), and region groups (such as `🇭🇰 HK`, shown only when a region has enough nodes).{xhttp_note}
+{t['client_text']}{xhttp_note}
 
-## Output files
+{t['output_title']}
 
-| Path | Contents |
+| {t['th_path']} | {t['th_contents']} |
 |:---|:---|
-| `configs/clash/config.yaml` | Full config |
-| `configs/clash/{{light,fast}}.yaml` | Light / low-latency editions |
-| `configs/clash/proxies.yaml` | Nodes only; usable as a `proxy-provider` |
-| `configs/clash/split/` | Split by protocol, ≤300 nodes per file |
-| `configs/protocols/` | Raw share links grouped by protocol |
-| `configs/status.json` · `configs/index.json` | Probe results · node and region statistics |
+| `configs/clash/config.yaml` | {t['out_full']} |
+| `configs/clash/{{light,fast}}.yaml` | {t['out_lightfast']} |
+| `configs/clash/proxies.yaml` | {t['out_nodes']} |
+| `configs/clash/split/` | {t['out_split']} |
+| `configs/protocols/` | {t['out_proto']} |
+| `configs/status.json` · `configs/index.json` | {t['out_stats']} |
 
-## Update mechanism
+{t['update_title']}
 
-Fetch `Files/urls.txt` → extract links using `Files/key.json` → parse and deduplicate → TCP probe → generate configs using the mihomo field whitelist.
+{t['update_text']}
 
-> WARP MASQUE (`type: masque`) nodes are distributed separately through a private endpoint and are **not** part of this repository; nothing here is scraped or served from GitHub.
+{t['masque_note']}
 
-Before every commit, `pytest`, `check_config.py`, and a real mihomo core load check are run; if any step fails, nothing is committed. If the number of working nodes drops by more than 40% from the previous run, the upstream sources are considered faulty and the run fails without writing any files.
+{t['checks_text']}
 
-## Disclaimer
+{t['dis_title']}
 
-**This project only aggregates public data and converts formats**: it does not operate, host, or provide any nodes or network channels, and charges no fees. All output is scraped from publicly available third-party sources on the internet and has not undergone any security audit.
+{t['dis_1']}
 
-This project is provided "as is", **without any express or implied warranty**, and does not guarantee that nodes are usable, safe, stable, or continuously updated. The alive ratio on this page and in `configs/status.json` is only the TCP handshake result of one probe point at one moment and **does not mean the nodes are usable**.
+{t['dis_2']}
 
-Use it only in **compliance with the laws and regulations of your jurisdiction (including those on cross-border networking and network security)**; you bear all consequences. This project is not intended for minors.
+{t['dis_3']}
 
-For the full terms — including intellectual property and redistribution restrictions, third-party source notices, security and privacy risk disclosures, limitation of liability and its legal boundaries, and notice-and-takedown procedures — see [`DISCLAIMER.md`](https://github.com/{github_repo_path}/blob/{github_branch}/DISCLAIMER.md). **Accessing, cloning, subscribing to, or using this project constitutes acceptance of all of its terms.**
+{fill(t['dis_4'])}
 
-Please report issues via [Issues](https://github.com/{github_repo_path}/issues).
+{fill(t['issues'])}
+
+---
+
+<sub>{t['alt_note']}</sub>
 """
+    return md
 
-    try:
-        with open(README_FILE, 'w', encoding='utf-8', newline='\n') as f:
-            f.write(md)
-        logging.info(f"Successfully generated {README_FILE}")
-    except OSError as e:
-        logging.critical(f"Failed to write {README_FILE}: {e}")
-        raise SystemExit(1)
+
+def generate_readme(convert_stats, github_repo_path=GITHUB_REPO_PATH,
+                    github_branch=GITHUB_BRANCH):
+    """Generate every language version of the README (README.md + README.<lang>.md)."""
+    tz = pytz.timezone('Asia/Shanghai')
+    now_str = datetime.now(tz).strftime('%Y-%m-%d %H:%M')
+
+    for code, _, filename in README_LANGS:
+        path = os.path.join(os.path.dirname(README_FILE), filename)
+        try:
+            md = render_readme(code, convert_stats, github_repo_path, github_branch, now_str)
+            with open(path, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(md)
+        except OSError as e:
+            logging.critical(f"Failed to write {path}: {e}")
+            raise SystemExit(1)
+    logging.info("Successfully generated README in %d languages", len(README_LANGS))
 
 
 # --------------------------------------------------------------------------

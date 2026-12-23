@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node-Configs</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+         background: #f6f8fa; color: #1f2328; }
+  @media (prefers-color-scheme: dark) { body { background: #0d1117; color: #e6edf3; } a { color: #58a6ff; } }
+  main { max-width: 680px; padding: 32px; text-align: center; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { margin: 6px 0; opacity: .8; }
+  ul { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; }
+  a { color: #0969da; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🧩 Node-Configs</h1>
+  <p id="hint">Detecting your browser language…</p>
+  <ul id="langs">
+    <li><a href="https://github.com/looomix/Node-Configs/blob/main/README.md">English</a></li>
+    <li><a href="https://github.com/looomix/Node-Configs/blob/main/README.zh-CN.md">简体中文</a></li>
+    <li><a href="https://github.com/looomix/Node-Configs/blob/main/README.zh-TW.md">繁體中文</a></li>
+    <li><a href="https://github.com/looomix/Node-Configs/blob/main/README.fr.md">Français</a></li>
+    <li><a href="https://github.com/looomix/Node-Configs/blob/main/README.de.md">Deutsch</a></li>
+    <li><a href="https://github.com/looomix/Node-Configs/blob/main/README.es.md">Español</a></li>
+    <li><a href="https://github.com/looomix/Node-Configs/blob/main/README.pt.md">Português</a></li>
+    <li><a href="https://github.com/looomix/Node-Configs/blob/main/README.ja.md">日本語</a></li>
+    <li><a href="https://github.com/looomix/Node-Configs/blob/main/README.ko.md">한국어</a></li>
+    <li><a href="https://github.com/looomix/Node-Configs/blob/main/README.ru.md">Русский</a></li>
+    <li><a href="https://github.com/looomix/Node-Configs/blob/main/README.hi.md">हिन्दी</a></li>
+  </ul>
+</main>
+<script>
+/* Pick the README language from the browser's language preferences and redirect to the
+   GitHub-rendered README on the blob page (which renders Markdown with the language bar).
+   ?lang=xx overrides detection, e.g. /Node-Configs/?lang=zh-CN */
+(function () {
+  var BASE = 'https://github.com/looomix/Node-Configs/blob/main/';
+  var SUPPORTED = [
+    ['en', 'README.md'],
+    ['zh-CN', 'README.zh-CN.md'],
+    ['zh-TW', 'README.zh-TW.md'],
+    ['fr', 'README.fr.md'],
+    ['de', 'README.de.md'],
+    ['es', 'README.es.md'],
+    ['pt', 'README.pt.md'],
+    ['ja', 'README.ja.md'],
+    ['ko', 'README.ko.md'],
+    ['ru', 'README.ru.md'],
+    ['hi', 'README.hi.md']
+  ];
+  var BY_CODE = {};
+  SUPPORTED.forEach(function (pair) { BY_CODE[pair[0].toLowerCase()] = pair[1]; });
+
+  function normalize(tag) {
+    var parts = String(tag || '').toLowerCase().replace('_', '-').split('-');
+    var lang = parts[0];
+    var rest = parts.slice(1).join('-');
+    // Chinese: script/region variants -> Traditional for Hant/TW/HK/MO, else Simplified.
+    if (lang === 'zh') {
+      if (/(hant|tw|hk|mo)/.test(rest)) return 'zh-tw';
+      return 'zh-cn';
+    }
+    // Portuguese / Spanish variants share one file each.
+    if (lang === 'pt' || lang === 'es' || lang === 'fr' || lang === 'de' || lang === 'ja' ||
+        lang === 'ko' || lang === 'ru' || lang === 'hi') return lang;
+    return 'en';
+  }
+
+  var query = new URLSearchParams(location.search).get('lang');
+  var candidates = [];
+  if (query) candidates.push(query);
+  if (navigator.languages && navigator.languages.length) {
+    candidates = candidates.concat(navigator.languages);
+  } else if (navigator.language) {
+    candidates.push(navigator.language);
+  }
+
+  var chosen = 'en';
+  for (var i = 0; i < candidates.length; i++) {
+    var code = normalize(candidates[i]);
+    if (BY_CODE[code]) { chosen = code; break; }
+  }
+  var file = BY_CODE[chosen] || 'README.md';
+  var target = BASE + file;
+  // Keep the manual list visible for a moment, then navigate.
+  var hint = document.getElementById('hint');
+  if (hint) hint.textContent = 'Redirecting to ' + file + ' …';
+  location.replace(target);
+})();
+</script>
+</body>
+</html>
