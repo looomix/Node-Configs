@@ -337,3 +337,40 @@ def test_masque_nodes_survive_while_stable_nodes_are_probed(monkeypatch):
     assert {node['type'] for node in kept} == {'vless', 'masque'}
     assert summary['checked'] == 1
     assert summary['probe_skipped'] == 1
+
+
+def test_sync_masque_rebuilds_masque_folder_deterministically(tmp_path, monkeypatch):
+    """`--sync-masque` rebuilds warp-masque/ from pool.yaml only (static output, no scrape involved)."""
+    import argparse
+    import yaml
+
+    masque_dir = tmp_path / 'warp-masque'
+    masque_dir.mkdir()
+    pool = masque_dir / 'pool.yaml'
+    pool.write_text(yaml.safe_dump({'proxies': [masque_proxy('WARP-1')]}), encoding='utf-8')
+    monkeypatch.setattr(scrip, 'MASQUE_DIR', str(masque_dir))
+    monkeypatch.setattr(scrip, 'MASQUE_FILE', str(pool))
+
+    asyncio.run(scrip.main(argparse.Namespace(sync_masque=True)))
+    for name in ('config.yaml', 'proxies.yaml', 'Masque.txt', 'index.json', 'split/masque-1.yaml'):
+        assert (masque_dir / name).exists(), name
+    assert 'type: masque' in (masque_dir / 'config.yaml').read_text(encoding='utf-8')
+    links = [line for line in (masque_dir / 'Masque.txt').read_text(encoding='utf-8').splitlines()
+             if line.strip()]
+    assert len(links) == 1 and links[0].startswith('masque://')
+    generated = ('config.yaml', 'proxies.yaml', 'Masque.txt', 'split/masque-1.yaml')
+    first = {name: (masque_dir / name).read_bytes() for name in generated}
+
+    asyncio.run(scrip.main(argparse.Namespace(sync_masque=True)))
+    for name in generated:
+        assert (masque_dir / name).read_bytes() == first[name], name
+
+
+def test_count_masque_nodes_is_read_only(tmp_path, monkeypatch):
+    import json as _json
+
+    masque_dir = tmp_path / 'warp-masque'
+    masque_dir.mkdir()
+    (masque_dir / 'index.json').write_text(_json.dumps({'nodes': 7}), encoding='utf-8')
+    monkeypatch.setattr(scrip, 'MASQUE_DIR', str(masque_dir))
+    assert scrip.count_masque_nodes() == 7

@@ -43,6 +43,13 @@ warp-masque/
 - mihomo 遇到未知的代理类型 / 字段值会拒绝整个配置，因此生成器只输出其 `MasqueOption` 白名单字段：`private-key, public-key, ip, ipv6, uri, sni, mtu, udp, network, congestion-controller, remote-dns-resolve, dns`。
 - MASQUE 走 QUIC/UDP，`Files/health.py` 的 TCP 探测会跳过这些节点（`probe_skipped`），不会误删。
 
+## 更新方式（静态产物，按需重建）
+
+主流程每 12 小时抓取并重写 `configs/` 时**不会触碰本目录**：`config.yaml`、`proxies.yaml`、`split/`、`Masque.txt`、`index.json` 都是基于 `pool.yaml` 一次生成后长期可用的静态文件。只有两种情况会重建：
+
+- 你修改了 `warp-masque/pool.yaml` 并推送 → 自动触发 `WARP MASQUE sync` 工作流（只提交本目录）；
+- 在 Actions 里手动运行 `WARP MASQUE sync`，或本地执行 `python Files/scrip.py --sync-masque`。
+
 ## ⚠️ 凭据说明
 
 `private-key` 就是 WARP 账号凭据：能读到订阅的人都能使用同一 WARP 账号。仓库是公开的，这些 key 也会公开。要轮换或缩减节点池，直接改 `pool.yaml`（保持字段名不变）即可；删掉 `pool.yaml` 后脚本不再生成任何 masque 产物。

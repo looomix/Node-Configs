@@ -411,7 +411,7 @@ def collect_nodes(final_configs):
     return nodes, skipped, valid_links
 
 
-def load_masque_nodes(path=MASQUE_FILE):
+def load_masque_nodes(path=None):
     """Load the static WARP MASQUE pool (mihomo proxy mappings) into unified nodes.
 
     MASQUE has no share-link pool to scrape: nodes carry an EC private key and
@@ -419,6 +419,7 @@ def load_masque_nodes(path=MASQUE_FILE):
     warp-masque/pool.yaml and deduplicated by endpoint + credential + SNI/URI,
     so the same account scraped from several exports collapses into one node.
     """
+    path = path or MASQUE_FILE
     if not os.path.exists(path):
         return []
     try:
@@ -486,6 +487,23 @@ def write_masque_outputs():
     logging.info(f"WARP MASQUE: {len(masque_proxies)} nodes written to "
                  f"{os.path.relpath(MASQUE_DIR, PROJECT_ROOT)}/")
     return len(masque_proxies)
+
+
+def count_masque_nodes():
+    """Read-only node count of the standalone pool.
+
+    The scheduled scrape never rewrites warp-masque/: those files are static output
+    generated once (and only refreshed on demand via `--sync-masque`).
+    """
+    index_path = os.path.join(MASQUE_DIR, 'index.json')
+    try:
+        with open(index_path, 'r', encoding='utf-8') as f:
+            count = json.load(f).get('nodes')
+        if isinstance(count, int) and count >= 0:
+            return count
+    except (OSError, ValueError, AttributeError):
+        pass
+    return len(load_masque_nodes())
 
 
 def country_code(name):
@@ -845,7 +863,7 @@ Nodes only, no rules: use [`proxies.yaml`]({raw}/clash/proxies.yaml) as a `proxy
 
 ## Update mechanism
 
-Fetch `Files/urls.txt` → extract links using `Files/key.json` → parse and deduplicate → TCP probe → generate configs using the mihomo field whitelist. The separate WARP MASQUE pool is read from `warp-masque/pool.yaml` and written back into `warp-masque/`.
+Fetch `Files/urls.txt` → extract links using `Files/key.json` → parse and deduplicate → TCP probe → generate configs using the mihomo field whitelist. The separate WARP MASQUE folder (`warp-masque/`) is **not** touched by these scheduled runs: it is generated once from `warp-masque/pool.yaml` and only rebuilt on demand (`python Files/scrip.py --sync-masque`, or the `WARP MASQUE sync` workflow when `pool.yaml` changes).
 
 Before every commit, `pytest`, `check_config.py`, and a real mihomo core load check are run; if any step fails, nothing is committed. If the number of working nodes drops by more than 40% from the previous run, the upstream sources are considered faulty and the run fails without writing any files.
 
@@ -974,6 +992,12 @@ def filter_subset(proxy_list, wanted_names, key):
 
 
 async def main(args):
+    if getattr(args, 'sync_masque', False):
+        # On-demand regeneration of warp-masque/ only; nothing else is scraped or written.
+        masque_count = write_masque_outputs()
+        logging.info(f"WARP MASQUE sync finished: {masque_count} nodes")
+        return
+
     if not os.path.exists(URLS_FILE) or not os.path.exists(KEYWORDS_FILE):
         # Returning silently would let CI "pass" validation with the stale configs
         # already in the repository and commit an empty no-op run.
@@ -1096,8 +1120,9 @@ async def main(args):
     splits = write_clash_splits(proxies)
     health.save_status(health_summary, STATUS_FILE)
 
-    # WARP MASQUE is generated into its own folder (warp-masque/) and never mixed into configs/.
-    masque_count = write_masque_outputs()
+    # WARP MASQUE stays untouched: its folder is static output and is only rebuilt
+    # on demand (`--sync-masque`, run by the separate warp-masque-sync workflow).
+    masque_count = count_masque_nodes()
 
     regions, type_counts = {}, {}
     for node in nodes:
@@ -1165,6 +1190,9 @@ def parse_args():
     parser = argparse.ArgumentParser(description='Scrape public nodes and generate Clash configs')
     parser.add_argument('--skip-health', action='store_true',
                         help='Skip the TCP health probe (for local debugging; the fast edition will be empty)')
+    parser.add_argument('--sync-masque', action='store_true',
+                        help='Only rebuild the standalone warp-masque/ folder from pool.yaml and exit '
+                             '(not run by the scheduled scrape; warp-masque/ is static output)')
     return parser.parse_args()
 
 

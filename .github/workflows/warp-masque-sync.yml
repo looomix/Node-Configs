@@ -1,0 +1,97 @@
+name: WARP MASQUE sync
+
+# warp-masque/ is static output: the scheduled Node-Configs scrape never rewrites it.
+# It is rebuilt only when the node pool changes (or when triggered manually).
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'warp-masque/pool.yaml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: warp-masque-sync
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r Files/requirements-dev.txt
+
+      - name: Run unit tests
+        run: python -m pytest Files/tests -q
+
+      - name: Rebuild warp-masque folder from pool.yaml
+        run: python Files/scrip.py --sync-masque
+
+      - name: Validate generated configs
+        run: python Files/check_config.py
+
+      - name: Validate WARP MASQUE with real kernel
+        run: |
+          set -u
+          MIHOMO_TAG=v1.19.34
+          if curl -fsSL --retry 3 --retry-delay 2 -o /tmp/mihomo.gz \
+            "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_TAG}/mihomo-linux-amd64-compatible-${MIHOMO_TAG}.gz"; then
+            gunzip -f /tmp/mihomo.gz && chmod +x /tmp/mihomo
+            mkdir -p /tmp/mihomo-home
+            for f in warp-masque/config.yaml warp-masque/proxies.yaml warp-masque/split/masque-1.yaml; do
+              [ -s "$f" ] || continue
+              /tmp/mihomo -t -d /tmp/mihomo-home -f "$f" \
+                || { echo "mihomo core rejected $f"; exit 1; }
+              echo "mihomo validation passed: $f"
+            done
+          else
+            echo "::warning::Failed to download mihomo; skipping real core validation (Python self-check passed)"
+          fi
+
+      - name: Configure Git
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+
+      - name: Commit and push warp-masque
+        run: |
+          git add warp-masque
+          if git diff --staged --quiet; then
+            echo "warp-masque/ is already up to date. Skipping commit."
+            exit 0
+          fi
+
+          MSG="chore: rebuild WARP MASQUE outputs $(date '+%Y-%m-%d %H:%M:%S')"
+          git commit -m "$MSG"
+
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "Push rejected; rebasing on origin/main, retry $attempt"
+            git pull --rebase origin main || { echo "Rebase failed"; exit 1; }
+            sleep 5
+          done
+          echo "Push failed 3 consecutive times"; exit 1
