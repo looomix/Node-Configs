@@ -4,14 +4,14 @@
 
 <p align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/looomix/Node-Configs/main.yml?style=flat-square&label=update" alt="Update" />
-  <img src="https://img.shields.io/badge/nodes-4245-blue?style=flat-square" alt="Nodes" />
+  <img src="https://img.shields.io/badge/nodes-4749-blue?style=flat-square" alt="Nodes" />
   <img src="https://img.shields.io/github/last-commit/looomix/Node-Configs?style=flat-square" alt="Last Commit" />
 </p>
 
 <p align="center">
   Agrega nós proxy públicos e os converte em configurações <b>Clash / mihomo</b> prontas para importar<br>
-  Atualizado automaticamente a cada 12 horas · Última atualização <b>2026-12-24 02:55</b><br>
-  <sub>Último teste TCP: 4047/4332 alcançáveis (<b>93%</b>), 83 endereços recusados removidos</sub>
+  Atualizado automaticamente a cada 12 horas · Última atualização <b>2026-12-24 13:49</b><br>
+  <sub>Último teste TCP: 4569/4830 alcançáveis (<b>95%</b>), 77 endereços recusados removidos</sub>
 </p>
 
 > **Leia a [Isenção de responsabilidade](https://github.com/looomix/Node-Configs/blob/main/DISCLAIMER.md) antes de usar.**
@@ -27,7 +27,7 @@ Cole o link no campo “Assinatura / Configuração remota” do seu cliente.
 |:---|:---|:---|
 | **Clash / mihomo** | [`config.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) · [Mirror](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) | Nós + grupos de proxy + regras diretas para a China |
 | **v2rayN / v2rayNG** | [`AllProtocols.txt`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.txt) · [`base64`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.b64.txt) | Links de compartilhamento brutos (também funciona com Karing / Hiddify) |
-| **Leve** (1712) | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | apenas hy2 / tuic / vless-reality |
+| **Leve** (1856) | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | apenas hy2 / tuic / vless-reality |
 | **Baixa latência** (200) | [`fast.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml) | Nós mais rápidos segundo o último handshake TCP |
 
 Apenas nós, sem regras: use [`proxies.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/proxies.yaml) como `proxy-provider`.
@@ -38,7 +38,7 @@ Apenas nós, sem regras: use [`proxies.yaml`](https://raw.githubusercontent.com/
 
 - Porta `7890`, painel de controle `127.0.0.1:9090`. Grupos: `🚀 Proxy` (seleção manual), `♻️ Auto` (teste global escolhe o mais rápido) e grupos regionais (ex. `🇭🇰 HK`, exibidos só se a região tiver nós suficientes).
 
-> A configuração contém <b>238</b> nós `network: xhttp`, que exigem mihomo ≥ 1.19 (Clash Verge Rev 1.7+ / FlClash 0.8+). Versões antigas rejeitarão toda a configuração (`unsupported network`); use a edição leve.
+> A configuração contém <b>287</b> nós `network: xhttp`, que exigem mihomo ≥ 1.19 (Clash Verge Rev 1.7+ / FlClash 0.8+). Versões antigas rejeitarão toda a configuração (`unsupported network`); use a edição leve.
 
 ## Arquivos gerados
 
