@@ -4,14 +4,14 @@
 
 <p align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/looomix/Node-Configs/main.yml?style=flat-square&label=update" alt="Update" />
-  <img src="https://img.shields.io/badge/nodes-4712-blue?style=flat-square" alt="Nodes" />
+  <img src="https://img.shields.io/badge/nodes-4940-blue?style=flat-square" alt="Nodes" />
   <img src="https://img.shields.io/github/last-commit/looomix/Node-Configs?style=flat-square" alt="Last Commit" />
 </p>
 
 <p align="center">
   Собирает публичные прокси-узлы и преобразует их в готовые к импорту конфигурации <b>Clash / mihomo</b><br>
-  Автообновление каждые 12 часов · Последнее обновление <b>2026-12-25 02:37</b><br>
-  <sub>Последняя TCP-проверка: доступно 4546/4793 (<b>95%</b>), удалено 78 адресов с отказом</sub>
+  Автообновление каждые 12 часов · Последнее обновление <b>2026-12-25 13:39</b><br>
+  <sub>Последняя TCP-проверка: доступно 4747/5026 (<b>94%</b>), удалено 84 адресов с отказом</sub>
 </p>
 
 > **Перед использованием прочитайте [Отказ от ответственности](https://github.com/looomix/Node-Configs/blob/main/DISCLAIMER.md).**
@@ -27,7 +27,7 @@
 |:---|:---|:---|
 | **Clash / mihomo** | [`config.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) · [Mirror](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) | Узлы + группы прокси + прямые правила для Китая |
 | **v2rayN / v2rayNG** | [`AllProtocols.txt`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.txt) · [`base64`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.b64.txt) | Исходные ссылки (также работают с Karing / Hiddify) |
-| **Лёгкая** (1922) | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | только hy2 / tuic / vless-reality |
+| **Лёгкая** (2071) | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | только hy2 / tuic / vless-reality |
 | **Низкая задержка** (200) | [`fast.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml) | Самые быстрые узлы по последнему TCP-рукопожатию |
 
 Только узлы, без правил: используйте [`proxies.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/proxies.yaml) как `proxy-provider`.
@@ -38,7 +38,7 @@
 
 - Порт `7890`, панель управления `127.0.0.1:9090`. Группы: `🚀 Proxy` (ручной выбор), `♻️ Auto` (глобальный тест скорости выбирает самый быстрый) и региональные группы (например `🇭🇰 HK`, показываются только при достаточном числе узлов).
 
-> В конфигурации есть <b>331</b> узлов с `network: xhttp`, требующих mihomo ≥ 1.19 (Clash Verge Rev 1.7+ / FlClash 0.8+). Старые версии отклонят всю конфигурацию (`unsupported network`); используйте лёгкую версию.
+> В конфигурации есть <b>401</b> узлов с `network: xhttp`, требующих mihomo ≥ 1.19 (Clash Verge Rev 1.7+ / FlClash 0.8+). Старые версии отклонят всю конфигурацию (`unsupported network`); используйте лёгкую версию.
 
 ## Выходные файлы
 
