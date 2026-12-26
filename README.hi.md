@@ -4,14 +4,14 @@
 
 <p align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/looomix/Node-Configs/main.yml?style=flat-square&label=update" alt="Update" />
-  <img src="https://img.shields.io/badge/nodes-5185-blue?style=flat-square" alt="Nodes" />
+  <img src="https://img.shields.io/badge/nodes-4886-blue?style=flat-square" alt="Nodes" />
   <img src="https://img.shields.io/github/last-commit/looomix/Node-Configs?style=flat-square" alt="Last Commit" />
 </p>
 
 <p align="center">
   सार्वजनिक प्रॉक्सी नोड्स एकत्र कर उन्हें आयात-योग्य <b>Clash / mihomo</b> कॉन्फ़िगरेशन में बदलता है<br>
-  हर 12 घंटे में स्वतः अपडेट · अंतिम अपडेट <b>2026-12-26 02:38</b><br>
-  <sub>नवीनतम TCP जाँच: 5274 में से 4971 उपलब्ध (<b>94%</b>), 87 अस्वीकृत पते हटाए गए</sub>
+  हर 12 घंटे में स्वतः अपडेट · अंतिम अपडेट <b>2026-12-26 13:35</b><br>
+  <sub>नवीनतम TCP जाँच: 4988 में से 4708 उपलब्ध (<b>94%</b>), 99 अस्वीकृत पते हटाए गए</sub>
 </p>
 
 > **उपयोग से पहले [अस्वीकरण](https://github.com/looomix/Node-Configs/blob/main/DISCLAIMER.md) पढ़ें।**
@@ -27,7 +27,7 @@
 |:---|:---|:---|
 | **Clash / mihomo** | [`config.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) · [Mirror](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) | नोड्स + प्रॉक्सी समूह + चीन के लिए प्रत्यक्ष नियम |
 | **v2rayN / v2rayNG** | [`AllProtocols.txt`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.txt) · [`base64`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.b64.txt) | कच्चे शेयर लिंक (Karing / Hiddify के साथ भी काम करता है) |
-| **लाइट** (2289) | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | केवल hy2 / tuic / vless-reality |
+| **लाइट** (2139) | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | केवल hy2 / tuic / vless-reality |
 | **कम विलंब** (200) | [`fast.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml) | नवीनतम TCP हैंडशेक के अनुसार सबसे तेज़ नोड्स |
 
 केवल नोड्स, कोई नियम नहीं: [`proxies.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/proxies.yaml) को `proxy-provider` के रूप में उपयोग करें।
@@ -38,7 +38,7 @@
 
 - पोर्ट `7890`, कंट्रोल पैनल `127.0.0.1:9090`. समूह: `🚀 Proxy` (मैन्युअल चयन), `♻️ Auto` (वैश्विक स्पीड टेस्ट सबसे तेज़ चुनता है) और क्षेत्रीय समूह (जैसे `🇭🇰 HK`, पर्याप्त नोड होने पर ही दिखते हैं)।
 
-> कॉन्फ़िगरेशन में <b>284</b> `network: xhttp` नोड हैं, जिनके लिए mihomo ≥ 1.19 (Clash Verge Rev 1.7+ / FlClash 0.8+) आवश्यक है। पुराने संस्करण `unsupported network` के साथ पूरा कॉन्फ़िगरेशन अस्वीकार कर देंगे; लाइट संस्करण का उपयोग करें।
+> कॉन्फ़िगरेशन में <b>298</b> `network: xhttp` नोड हैं, जिनके लिए mihomo ≥ 1.19 (Clash Verge Rev 1.7+ / FlClash 0.8+) आवश्यक है। पुराने संस्करण `unsupported network` के साथ पूरा कॉन्फ़िगरेशन अस्वीकार कर देंगे; लाइट संस्करण का उपयोग करें।
 
 ## आउटपुट फ़ाइलें
 

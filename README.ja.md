@@ -4,14 +4,14 @@
 
 <p align="center">
   <img src="https://img.shields.io/github/actions/workflow/status/looomix/Node-Configs/main.yml?style=flat-square&label=update" alt="Update" />
-  <img src="https://img.shields.io/badge/nodes-5185-blue?style=flat-square" alt="Nodes" />
+  <img src="https://img.shields.io/badge/nodes-4886-blue?style=flat-square" alt="Nodes" />
   <img src="https://img.shields.io/github/last-commit/looomix/Node-Configs?style=flat-square" alt="Last Commit" />
 </p>
 
 <p align="center">
   公開プロキシノードを集約し、すぐにインポートできる <b>Clash / mihomo</b> 設定に変換します<br>
-  12 時間ごとに自動更新 · 最終更新 <b>2026-12-26 02:38</b><br>
-  <sub>最新の TCP プローブ：5274 件中 4971 件到達可能（<b>94%</b>）、拒否された 87 件を削除</sub>
+  12 時間ごとに自動更新 · 最終更新 <b>2026-12-26 13:35</b><br>
+  <sub>最新の TCP プローブ：4988 件中 4708 件到達可能（<b>94%</b>）、拒否された 99 件を削除</sub>
 </p>
 
 > **使用前に[免責事項](https://github.com/looomix/Node-Configs/blob/main/DISCLAIMER.md)をお読みください。**
@@ -27,7 +27,7 @@
 |:---|:---|:---|
 | **Clash / mihomo** | [`config.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) · [Mirror](https://gh-proxy.com/https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/config.yaml) | ノード + プロキシグループ + 中国向け直接ルール |
 | **v2rayN / v2rayNG** | [`AllProtocols.txt`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.txt) · [`base64`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/protocols/AllProtocols.b64.txt) | 生のシェアリンク（Karing / Hiddify でも動作） |
-| **ライト** (2289) | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | hy2 / tuic / vless-reality のみ |
+| **ライト** (2139) | [`light.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/light.yaml) | hy2 / tuic / vless-reality のみ |
 | **低遅延** (200) | [`fast.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/fast.yaml) | 直近の TCP ハンドシェイクで最速のノード |
 
 ノードのみ・ルールなし：[`proxies.yaml`](https://raw.githubusercontent.com/looomix/Node-Configs/refs/heads/main/configs/clash/proxies.yaml) を `proxy-provider` として利用してください。
@@ -38,7 +38,7 @@
 
 - ポート `7890`、コントロールパネル `127.0.0.1:9090`。グループ：`🚀 Proxy`（手動選択）、`♻️ Auto`（全体速度テストで最速を自動選択）、地域グループ（例：`🇭🇰 HK`、十分なノードがある場合のみ表示）。
 
-> 設定には <b>284</b> 個の `network: xhttp` ノードが含まれており、mihomo ≥ 1.19（Clash Verge Rev 1.7+ / FlClash 0.8+）が必要です。旧バージョンは `unsupported network` で設定全体を拒否します。ライト版を使用してください。
+> 設定には <b>298</b> 個の `network: xhttp` ノードが含まれており、mihomo ≥ 1.19（Clash Verge Rev 1.7+ / FlClash 0.8+）が必要です。旧バージョンは `unsupported network` で設定全体を拒否します。ライト版を使用してください。
 
 ## 出力ファイル
 
