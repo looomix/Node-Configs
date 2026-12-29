@@ -1,25 +1,12 @@
-# hysteria2 part 1, 10 nodes, usable as a proxy-provider
+# hysteria2 part 1, 8 nodes, usable as a proxy-provider
 proxies:
 - name: Hy2-001
-  type: hysteria2
-  server: 117.18.125.227
-  port: 33000
-  password: 21a94b87-449a-4542-8537-af5f97599d5b
-  sni: hy0.kipfel.dev
-- name: 🇹🇭 TH-Hy2-002
-  type: hysteria2
-  server: 117.18.125.227
-  port: 33000
-  password: 21a94b87-449a-4542-8537-af5f97599d5b
-  sni: maps.google.com
-  skip-cert-verify: true
-- name: Hy2-003
   type: hysteria2
   server: 146.103.102.187
   port: 443
   password: 9acefc01-f649-42f8-a09e-9d62414f140b
   sni: docs.blog-forme.ru
-- name: 🇳🇱 NL-Hy2-004
+- name: 🇳🇱 NL-Hy2-002
   type: hysteria2
   server: 147.45.149.88
   port: 8443
@@ -27,31 +14,33 @@ proxies:
   sni: nl.nobelchat.ru
   obfs: salamander
   obfs-password: SalamanderNL2026
-- name: Hy2-005
+- name: Hy2-003
   type: hysteria2
-  server: 217.60.65.99
+  server: 195.133.24.124
   port: 443
-  password: 12865098-f27f-4708-ab82-9d7e565ea930
-  sni: jo28.trjn-telecom.org
-- name: Hy2-006
+  password: OD6gGbGU9a
+  sni: hys26.wba-pn.ru
+- name: Hy2-004
+  type: hysteria2
+  server: 205.237.109.162
+  port: 8443
+  password: Oz_Kx9342gefwJ89x3_M9z32kzf9KJq003_s
+  sni: hopp-netherland-new.dynuddns.net
+  skip-cert-verify: true
+- name: Hy2-005
   type: hysteria2
   server: 50.7.38.243
   port: 443
   password: d4ca9415f0eac7897472e1e5b86d2e96
   sni: promo.betust.net
-- name: 🇸🇬 SG-Hy2-007
+- name: 🇫🇷 FR-Hy2-006
   type: hysteria2
-  server: 66.90.116.144
-  port: 443
-  password: ff7af332-575f-4078-b4cc-0c6945a90fa6
-  sni: app.streamru30.net
-- name: Hy2-008
-  type: hysteria2
-  server: 85.192.29.175
-  port: 443
-  password: cdd21509-9f2a-4835-a40f-448d2b4f1db7
-  sni: nl-301-hluq.tunel-to-russia.site
-- name: 🇺🇸 US-Hy2-009
+  server: 62.210.124.146
+  port: 22000
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  skip-cert-verify: true
+- name: 🇺🇸 US-Hy2-007
   type: hysteria2
   server: promo.betust.net
   port: 443
@@ -59,7 +48,7 @@ proxies:
   sni: promo.betust.net
   alpn:
   - h3
-- name: Hy2-010
+- name: Hy2-008
   type: hysteria2
   server: promo.betust.net
   port: 443
