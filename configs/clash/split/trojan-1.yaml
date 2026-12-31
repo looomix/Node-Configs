@@ -1,6 +1,17 @@
-# trojan part 1, 28 nodes, usable as a proxy-provider
+# trojan part 1, 51 nodes, usable as a proxy-provider
 proxies:
-- name: Trojan-001
+- name: 🇨🇦 CA-Trojan-001
+  type: trojan
+  server: 104.16.244.102
+  port: 443
+  password: 273e3ba1-ef63-47c1-88db-c368bf1e8736
+  udp: true
+  tls: true
+  servername: musetest.pages.dev
+  network: ws
+  ws-opts:
+    path: /
+- name: Trojan-002
   type: trojan
   server: 104.16.63.45
   port: 2053
@@ -14,7 +25,103 @@ proxies:
     path: /stream/DEVCOP/159ccd497137/loc-3?ed=2048
     headers:
       Host: vota-hp92.kabe-j644wz.workers.dev
-- name: Trojan-002
+- name: Trojan-003
+  type: trojan
+  server: 104.16.72.101
+  port: 443
+  password: 6c862415-30d2-4813-8e49-42e99a0bd415
+  udp: true
+  tls: true
+  servername: space.byu.id.yxls.eu.cc
+  network: ws
+  ws-opts:
+    path: /us-gllc@ThePackageCom
+    headers:
+      Host: space.byu.id.yxls.eu.cc
+- name: 🇧🇦 BA-Trojan-004
+  type: trojan
+  server: 104.17.128.1
+  port: 2096
+  password: auto
+  udp: true
+  tls: true
+  servername: azadnet-5o5.pages.dev
+  network: ws
+  ws-opts:
+    path: /azadnet-5o5.pages.dev/?ed=2560
+    headers:
+      Host: azadnet-5o5.pages.dev
+- name: 🇨🇦 CA-Trojan-005
+  type: trojan
+  server: 104.17.155.42
+  port: 443
+  password: 273e3ba1-ef63-47c1-88db-c368bf1e8736
+  udp: true
+  tls: true
+  servername: musetest.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: musetest.pages.dev
+- name: 🇨🇦 CA-Trojan-006
+  type: trojan
+  server: 104.17.22.231
+  port: 443
+  password: zhs000666
+  udp: true
+  tls: true
+  servername: 666-4sd.pages.dev
+  client-fingerprint: ios
+  network: ws
+  ws-opts:
+    path: /?ed=2560&proxyip=ts.hpc.tw
+    headers:
+      Host: 666-4sd.pages.dev
+- name: 🇨🇦 CA-Trojan-007
+  type: trojan
+  server: 104.17.30.86
+  port: 443
+  password: 273e3ba1-ef63-47c1-88db-c368bf1e8736
+  udp: true
+  tls: true
+  servername: musetest.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: musetest.pages.dev
+- name: 🇨🇦 CA-Trojan-008
+  type: trojan
+  server: 104.19.145.145
+  port: 443
+  password: 273e3ba1-ef63-47c1-88db-c368bf1e8736
+  udp: true
+  tls: true
+  servername: musetest.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: musetest.pages.dev
+- name: Trojan-009
+  type: trojan
+  server: 104.21.13.111
+  port: 443
+  password: SvCfTrojanbcdd0a945ddc
+  udp: true
+  tls: true
+  servername: proxy.csctvawtfagent.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /trojan-cf
+    headers:
+      Host: proxy.csctvawtfagent.com
+- name: Trojan-010
   type: trojan
   server: 104.25.239.113
   port: 2053
@@ -25,7 +132,7 @@ proxies:
   network: ws
   ws-opts:
     path: /
-- name: 🇬🇧 GB-Trojan-003
+- name: 🇬🇧 GB-Trojan-011
   type: trojan
   server: 13.143.171.36
   port: 8443
@@ -33,7 +140,7 @@ proxies:
   udp: true
   tls: true
   servername: be1.vpnjantit.com
-- name: Trojan-004
+- name: Trojan-012
   type: trojan
   server: 144.31.252.100
   port: 8443
@@ -46,7 +153,54 @@ proxies:
     path: /
     headers:
       Host: api.85s.me
-- name: Trojan-005
+- name: Trojan-013
+  type: trojan
+  server: 151.101.56.7
+  port: 443
+  password: MiTIVPN
+  udp: true
+  tls: true
+  servername: ssl.fastly.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/D-e2@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN
+    headers:
+      Host: mitivpn---ss--s---mitivpn-22e.global.ssl.fastly.net
+- name: 🇳🇴 NO-Trojan-014
+  type: trojan
+  server: 152.175.12.244
+  port: 55619
+  password: 4e9ba37c-f557-4f30-9603-7be27810b617
+  udp: true
+  tls: true
+  servername: www.biliimg.com
+  skip-cert-verify: true
+- name: 🇷🇺 RU-Trojan-015
+  type: trojan
+  server: 152.175.12.244
+  port: 55619
+  password: ec372a36-5e22-4901-84dc-a1b1f68bcb20
+  udp: true
+  tls: true
+  servername: www.biliimg.com
+  skip-cert-verify: true
+- name: Trojan-016
+  type: trojan
+  server: 159.69.245.32
+  port: 443
+  password: 0c075281-23c1-4e73-b52f-86e6991a537c
+  udp: true
+  tls: true
+  servername: gp3ws.wqky.2ap.ks.10081.cc.cd
+  network: ws
+  ws-opts:
+    path: /pg/li8571-f86256e9bb5299f2
+    headers:
+      Host: gp3ws.wqky.2ap.ks.10081.cc.cd
+- name: Trojan-017
   type: trojan
   server: 170.101.101.53
   port: 443
@@ -55,7 +209,7 @@ proxies:
   tls: true
   servername: www.explorecreativejobsandenhanceyourcareerportfolio.com
   client-fingerprint: chrome
-- name: Trojan-006
+- name: Trojan-018
   type: trojan
   server: 171.15.37.203
   port: 59443
@@ -63,7 +217,7 @@ proxies:
   udp: true
   tls: true
   servername: ja304.magiclampcloud.cn
-- name: Trojan-007
+- name: Trojan-019
   type: trojan
   server: 171.22.114.64
   port: 8443
@@ -76,7 +230,63 @@ proxies:
     path: /pg/li8571-f86256e9bb5299f2
     headers:
       Host: k5acb.jtpy.bwj.8g.edush.ccwu.cc
-- name: Trojan-008
+- name: 🇨🇦 CA-Trojan-020
+  type: trojan
+  server: 172.64.153.113
+  port: 2087
+  password: c08498df-c401-4371-b517-159ccd497137
+  udp: true
+  tls: true
+  servername: vota-hp92.kabe-j644wz.workers.dev
+  client-fingerprint: random
+  network: ws
+  ws-opts:
+    path: /stream/DEVCOP/159ccd497137/cf-direct?ed=2048
+    headers:
+      Host: vota-hp92.kabe-j644wz.workers.dev
+- name: 🇨🇦 CA-Trojan-021
+  type: trojan
+  server: 172.67.138.186
+  port: 443
+  password: 273e3ba1-ef63-47c1-88db-c368bf1e8736
+  udp: true
+  tls: true
+  servername: musetest.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: musetest.pages.dev
+- name: Trojan-022
+  type: trojan
+  server: 172.67.155.224
+  port: 443
+  password: SvCfTrojanbcdd0a945ddc
+  udp: true
+  tls: true
+  servername: proxy.csctvawtfagent.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /trojan-cf
+    headers:
+      Host: proxy.csctvawtfagent.com
+- name: 🇺🇦 UA-Trojan-023
+  type: trojan
+  server: 172.67.209.243
+  port: 443
+  password: 01bb2e90-b0a3-8fea-2e5e-111cea1e3e7a
+  udp: true
+  tls: true
+  servername: d1.charlie4871.workers.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /eyJqdW5rIjoiU1lRWEQyblRrSGUiLCJwcm90b2NvbCI6InRyIiwibW9kZSI6InByb3h5aXAiLCJwYW5lbElQcyI6W10sInJlbGF5SWR4Ijo0fQ==
+    headers:
+      Host: d1.charlie4871.workers.dev
+- name: Trojan-024
   type: trojan
   server: 178.105.105.182
   port: 8443
@@ -89,7 +299,20 @@ proxies:
     path: /pg/li8571-f86256e9bb5299f2
     headers:
       Host: k5acb.jtpy.bwj.8g.edush.ccwu.cc
-- name: Trojan-009
+- name: 🇱🇻 LV-Trojan-025
+  type: trojan
+  server: 190.93.246.83
+  port: 443
+  password: GanNiNiangJiBai-Gun
+  udp: true
+  tls: true
+  servername: ganniniang-hahaha.pages.dev
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: ganniniang-hahaha.pages.dev
+- name: Trojan-026
   type: trojan
   server: 216.152.147.152
   port: 443
@@ -97,7 +320,7 @@ proxies:
   udp: true
   tls: true
   servername: learn.connectingpeoplewithgreatjobs.com
-- name: Trojan-010
+- name: Trojan-027
   type: trojan
   server: 216.152.147.74
   port: 443
@@ -105,7 +328,7 @@ proxies:
   udp: true
   tls: true
   servername: api.connectingpeoplewithgreatjobs.com
-- name: Trojan-011
+- name: Trojan-028
   type: trojan
   server: 216.152.147.79
   port: 443
@@ -113,7 +336,7 @@ proxies:
   udp: true
   tls: true
   servername: blog.connectingpeoplewithgreatjobs.com
-- name: Trojan-012
+- name: Trojan-029
   type: trojan
   server: 216.238.80.100
   port: 443
@@ -122,7 +345,7 @@ proxies:
   tls: true
   servername: connectwithtopemployersandfindidealjobs.com
   client-fingerprint: chrome
-- name: 🇩🇪 DE-Trojan-013
+- name: 🇩🇪 DE-Trojan-030
   type: trojan
   server: 217.217.222.230
   port: 20003
@@ -130,15 +353,21 @@ proxies:
   udp: true
   tls: true
   servername: hk.catxstar.com
-- name: 🇰🇷 KR-Trojan-014
+- name: 🇱🇻 LV-Trojan-031
   type: trojan
-  server: 43.200.1.210
+  server: 31.58.46.233
   port: 443
-  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
+  password: YDMXZS3EHN7wJLMC_ZKF6URu9gBpNMbm
   udp: true
   tls: true
-  servername: 43.200.1.210
-- name: 🇸🇬 SG-Trojan-015
+  servername: lv.bloody-vpn.fun
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  network: grpc
+  grpc-opts:
+    grpc-service-name: reserve
+- name: 🇸🇬 SG-Trojan-032
   type: trojan
   server: 45.129.228.124
   port: 20003
@@ -146,15 +375,14 @@ proxies:
   udp: true
   tls: true
   servername: hk.catxstar.com
-- name: 🇸🇬 SG-Trojan-016
+- name: Trojan-033
   type: trojan
-  server: 45.135.228.80
+  server: 47.250.84.25
   port: 443
-  password: UX82473651
+  password: 5931134d1cde66bf83a54acdfebe7ab2
   udp: true
   tls: true
-  servername: faithful-lemming.otter826.click
-- name: Trojan-017
+- name: Trojan-034
   type: trojan
   server: 66.163.127.215
   port: 443
@@ -162,7 +390,30 @@ proxies:
   udp: true
   tls: true
   servername: courses.indyourperfectremotetechjobfromthecomfortofhome.com
-- name: Trojan-018
+- name: Trojan-035
+  type: trojan
+  server: 78.17.171.140
+  port: 2053
+  password: t5ZTZ0bYgRLNmJKv-Wg2wmsMx21s6RhX
+  udp: true
+  tls: true
+  servername: ra-p1.victorycloud.ru
+  alpn:
+  - http/1.1
+  network: ws
+  ws-opts:
+    path: /2fc2ec03a65d451dffa4592d68c43a29?
+    headers:
+      Host: ra-p1.victorycloud.ru
+- name: 🇸🇬 SG-Trojan-036
+  type: trojan
+  server: 86.38.247.109
+  port: 2087
+  password: sshs8_6481354771
+  udp: true
+  tls: true
+  servername: ul-singapore1.09vpn.com
+- name: Trojan-037
   type: trojan
   server: 91.228.155.198
   port: 443
@@ -175,7 +426,7 @@ proxies:
     path: /pg/li8571-f86256e9bb5299f2
     headers:
       Host: a6lcn.d1pu.3vx.yg.250602.cc.cd
-- name: Trojan-019
+- name: Trojan-038
   type: trojan
   server: 91.228.155.198
   port: 8443
@@ -188,7 +439,7 @@ proxies:
     path: /pg/li8571-f86256e9bb5299f2
     headers:
       Host: 62edj.njxo.xha.6a.10081.cc.cd
-- name: 🇸🇬 SG-Trojan-020
+- name: 🇸🇬 SG-Trojan-039
   type: trojan
   server: 91.243.81.119
   port: 443
@@ -196,7 +447,7 @@ proxies:
   udp: true
   tls: true
   servername: keen-mammal.otter826.click
-- name: 🇺🇸 US-Trojan-021
+- name: 🇺🇸 US-Trojan-040
   type: trojan
   server: be1.vpnjantit.com
   port: 8443
@@ -204,7 +455,7 @@ proxies:
   udp: true
   tls: true
   servername: be1.vpnjantit.com
-- name: 🇷🇺 RU-Trojan-022
+- name: 🇳🇱 NL-Trojan-041
   type: trojan
   server: bridge.cxhub.su
   port: 333
@@ -216,7 +467,21 @@ proxies:
   reality-opts:
     public-key: 6cYDkXctEe1jhWL0rT32HvFINZ4Al9tOingnw2nubW8
     short-id: 43dcff53849b81e6
-- name: 🇹🇼 TW-Trojan-023
+- name: Trojan-042
+  type: trojan
+  server: http.dev
+  port: 443
+  password: 01bb2e90-b0a3-8fea-2e5e-111cea1e3e7a
+  udp: true
+  tls: true
+  servername: d1.charlie4871.workers.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /eyJqdW5rIjoiU1lRWEQyblRrSGUiLCJwcm90b2NvbCI6InRyIiwibW9kZSI6InByb3h5aXAiLCJwYW5lbElQcyI6W10sInJlbGF5SWR4Ijo0fQ==
+    headers:
+      Host: d1.charlie4871.workers.dev
+- name: 🇹🇼 TW-Trojan-043
   type: trojan
   server: iikk.j7qe.47mb.a.rros.cc
   port: 9444
@@ -225,14 +490,29 @@ proxies:
   tls: true
   servername: iikk.j7qe.47mb.a.rros.cc
   skip-cert-verify: true
-- name: 🇨🇳 CN-Trojan-024
+- name: 🇨🇳 CN-Trojan-044
   type: trojan
   server: ja304.magiclampcloud.cn
   port: 59443
   password: 06cf12a7fab279375e55e2f0cfdef381
   udp: true
   tls: true
-- name: Trojan-025
+- name: Trojan-045
+  type: trojan
+  server: ja304.magiclampcloud.cn
+  port: 59443
+  password: 1a4dbf8b75346468b85c8d7f70c0cc75
+  udp: true
+  tls: true
+- name: Trojan-046
+  type: trojan
+  server: ja304.magiclampcloud.cn
+  port: 59443
+  password: 6eef2727659a8135ac79419c64aa2f87
+  udp: true
+  tls: true
+  servername: ja304.magiclampcloud.cn
+- name: Trojan-047
   type: trojan
   server: proxy.csctvawtfagent.com
   port: 443
@@ -242,7 +522,7 @@ proxies:
   network: ws
   ws-opts:
     path: /trojan-cf
-- name: 🇺🇸 US-Trojan-026
+- name: Trojan-048
   type: trojan
   server: proxy.csctvawtfagent.com
   port: 443
@@ -250,13 +530,10 @@ proxies:
   udp: true
   tls: true
   servername: proxy.csctvawtfagent.com
-  client-fingerprint: android
   network: ws
   ws-opts:
     path: /trojan-cf
-    headers:
-      Host: proxy.csctvawtfagent.com
-- name: Trojan-027
+- name: Trojan-049
   type: trojan
   server: proxy.csctvawtfagent.com
   port: 443
@@ -270,11 +547,20 @@ proxies:
     path: /trojan-cf
     headers:
       Host: proxy.csctvawtfagent.com
-- name: Trojan-028
+- name: Trojan-050
+  type: trojan
+  server: singapore.howdyvpn.com
+  port: 443
+  password: 1c4a6290-0462-11f2-8e88-1239d0255272
+  udp: true
+  tls: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: Trojan-051
   type: trojan
   server: tyy129.magiclampcloud.com
   port: 59443
-  password: 35d0b407d742f02e3aceaa9c28f60e15
+  password: 5f9b5bfbf52c85aeddefdca3abc694b1
   udp: true
   tls: true
   servername: tyy129.magiclampcloud.com

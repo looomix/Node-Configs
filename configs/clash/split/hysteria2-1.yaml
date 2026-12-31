@@ -1,6 +1,6 @@
-# hysteria2 part 1, 5 nodes, usable as a proxy-provider
+# hysteria2 part 1, 6 nodes, usable as a proxy-provider
 proxies:
-- name: Hy2-001
+- name: 🇳🇱 NL-Hy2-001
   type: hysteria2
   server: 147.45.149.88
   port: 8443
@@ -38,3 +38,10 @@ proxies:
   sni: promo.betust.net
   alpn:
   - h3
+- name: 🇺🇸 US-Hy2-006
+  type: hysteria2
+  server: promo.betust.net
+  port: 443
+  password: d4ca9415f0eac7897472e1e5b86d2e96
+  sni: promo.betust.net
+  skip-cert-verify: true
